@@ -33,8 +33,9 @@ Koş, zıpla, düşmanların üstüne bas, tamga bloklarına vur. Süre dolmadan
 • Bağa'nın üstüne bas, kabuğunu tekmele, yolundaki herkesi devirsin
 • Gizli can blokları ve akçe dolu tuğlalar
 • Klasik kurallar: koşma tuşu, 400'den geri sayan süre, art arda ezişlerde katlanan puan, 100 akçede bir can
-• 1923 bölüm, 4 dünya: Ötüken Ormanı, Bozkır Rüzgârı, Gök Katları, Demir Dağ
-• Her 25 bölümde bir üç başlı dev Yelbegen ile savaş
+• 1923 bölüm, 4'er bölümlük dünyalar: açık hava, Yeraltı Yolu, Gök Katları ve Demir Kale
+• Gündüz ormanı, bozkır, ay ışığı ve alacakaranlık; tuğla tünelleri, hareketli platformlar, dönen ateş çubukları, lavdan sıçrayan ateş topları
+• Her kalenin sonunda üç başlı dev Yelbegen ile savaş (Tulpar kale kapısında bekler)
 • Gök Katları'nda bulut platformları: Tulpar'la süzülmenin tam yeri
 • Otomatik koşu modu: tek parmakla oyna
 • Gamepad desteği
@@ -70,8 +71,9 @@ Run, jump, stomp enemies and hit tamga blocks. Reach the standard before time ru
 • Stomp a Bağa and kick its shell to knock down everything in its path
 • Hidden extra-life blocks and coin-filled bricks
 • Classic rules: run button, 400-second timer, chained stomp bonuses, an extra life every 100 coins
-• 1923 levels across 4 worlds
-• Face the three-headed giant Yelbegen every 25 levels
+• 1923 levels in 4-stage worlds: outdoors, underground, sky platforms and an iron castle
+• Day forests, steppes, moonlit and dusk stages; brick tunnels, moving lifts, rotating fire bars and leaping lava balls
+• Face the three-headed giant Yelbegen at the end of every castle (Tulpar waits at the gate)
 • Cloud platforms in the Sky Realms, made for gliding on Tulpar
 • Auto-run mode for one-finger play
 • Gamepad support

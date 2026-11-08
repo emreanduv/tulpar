@@ -8,6 +8,7 @@ JS = r"""
   const solid=(x,y)=>y>=0&&y<12&&x>=0&&x<w&&(SOL.has(g[y][x])||g[y][x]==='=');
   const free=(x,y)=>y<0||(y<12&&!SOL.has(g[y][x])&&g[y][x]!=='L');
   const st=[]; for(let x=0;x<w;x++)for(let y=1;y<11;y++) if(free(x,y)&&free(x,y-1)&&solid(x,y+1)) st.push([x,y]);
+  for(const e of L.ents)if(e.t==='lf'){for(let tx=Math.floor(e.a/16);tx<=Math.floor(e.b/16)+2;tx++)st.push([tx,e.y-1]);}
   const key=(x,y)=>x*16+y; const S=new Set(st.map(([x,y])=>key(x,y)));
   const goal=L.ents.find(e=>e.t==='G').x; const boss=L.ents.find(e=>e.t==='E');
   const seen=new Set(); const q=[]; const sx=L.start; let sy=-1; for(let y=1;y<11;y++)if(S.has(key(sx,y))){sy=y;break;}

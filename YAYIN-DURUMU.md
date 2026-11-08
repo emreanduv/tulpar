@@ -3,7 +3,7 @@
 Fiyat her mağazada **1,99 $** (ücretli uygulama; reklam ve uygulama içi satın alma yok).
 
 ## Hazır olanlar
-- Oyun: 1923 bölüm. 1–3 el yapımı; 4–1923 tohumlu bölüm üreticisi (`GEN`), dünyalar 10'ar bölümlük sırayla: Ötüken Ormanı → Bozkır Rüzgârı → Gök Katları → Demir Dağ. Her 25. bölüm ve 1923. bölüm Yelbegen savaşı. Zorluk 500. bölüme kadar artar. `araclar/dogrula.py` 1923 bölümün hepsinin Tulpar'sız geçilebildiğini denetler., Tulpar'a binme ve süzülme, gamepad, otomatik koşu, internetsiz yazı tipi
+- Oyun: 1923 bölüm. 1–3 el yapımı; 4–1923 tohumlu bölüm üreticisi (`GEN`), Super Mario Bros düzeni: her dünya 4 bölüm (açık hava → yeraltı → gök/asansör → kale+Yelbegen); açık hava sırayla gündüz orman, bozkır, gece, alacakaranlık. Kaleye Tulpar girmez (SMW kuralı), çıkışta geri gelir. Zorluk 500. bölüme kadar artar. `araclar/dogrula.py` 1923 bölümün hepsinin Tulpar'sız geçilebildiğini denetler., Tulpar'a binme ve süzülme, gamepad, otomatik koşu, internetsiz yazı tipi
 - Capacitor projesi: Android `com.anduv.tulpar`, iOS `com.anduv.tulpar`, ikonlar ve açılış ekranları üretildi
 - İş akışları: iOS (TestFlight), Android (.aab), Masaüstü (Steam: Windows/macOS/Linux), Quest (APK)
 - Mağaza metinleri TR/EN, form cevapları, gizlilik politikası, ekran görüntüleri (iPhone 6.9", iPad 13", Android telefon), Play ikonu ve öne çıkan görsel
