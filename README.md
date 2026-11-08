@@ -1,6 +1,6 @@
 # Tulpar
 
-Piksel grafikli, yandan görünümlü platform oyunu. Genç bir alp, kanatlı tay Tulpar'la birlikte Ötüken Ormanı'ndan Bozkır'a, oradan Demir Dağ'a uzanan yola çıkar. 1923 bölümlük yolun ilk 3 bölümü. Reklamsız, internetsiz, veri toplamaz. Fiyat: 1,99 $.
+Piksel grafikli, yandan görünümlü platform oyunu. Genç bir alp, kanatlı tay Tulpar'la birlikte Ötüken Ormanı'ndan Bozkır'a, oradan Demir Dağ'a uzanan yola çıkar. 1923 bölüm: ilk 3 bölüm el yapımı, 4–1923 arası bölüm üreticiyle (4 dünya, her 25 bölümde Yelbegen). Reklamsız, internetsiz, veri toplamaz. Fiyat: 1,99 $.
 
 Bir Mr. Anduv! yapımıdır.
 
@@ -11,7 +11,7 @@ Bir Mr. Anduv! yapımıdır.
 - `desktop/` → Steam kabuğu (Electron + steamworks.js; Windows, macOS, Linux/Pardus)
 - `assets/` → İkon 1024, açılış ekranı, Google Play öne çıkan görsel
 - `store/` → Mağaza metinleri (TR/EN), form cevapları, gizlilik politikası, ekran görüntüleri
-- `araclar/` → `gorseller.py` (ikon/açılış/öne çıkan görseli oyunun kendi çizimleriyle üretir), `ekran-goruntuleri.py` (mağaza ekran görüntüleri)
+- `araclar/` → `dogrula.py` (1923 bölümün geçilebilirliği), `gorseller.py` (ikon/açılış/öne çıkan görseli oyunun kendi çizimleriyle üretir), `ekran-goruntuleri.py` (mağaza ekran görüntüleri)
 - `.github/workflows/` → iOS (TestFlight), Android (`.aab`), Masaüstü (Steam), Quest (APK)
 
 ## Bilgisayarda deneme

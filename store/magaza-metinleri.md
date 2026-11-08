@@ -22,7 +22,7 @@ Kanatlı tayın Tulpar'a bin, ormandan bozkıra, demir dağa kadar zıpla!
 Tulpar'a bin, demir dağı aş
 
 **Uzun açıklama**
-Genç bir alp, gizemli bir tamga bloğundan çıkan kanatlı tay Tulpar'la tanışır. Birlikte Ötüken Ormanı'nın çam gölgelerinden Bozkır Rüzgârı'nın altın tepelerine, oradan da lavların kaynadığı Demir Dağ'ın derinliklerine uzanan yola çıkarlar.
+Genç bir alp, gizemli bir tamga bloğundan çıkan kanatlı tay Tulpar'la tanışır. Birlikte Ötüken Ormanı'nın çam gölgelerinden Bozkır Rüzgârı'nın altın tepelerine, bulutların üstündeki Gök Katları'na, oradan da lavların kaynadığı Demir Dağ'ın derinliklerine uzanan 1923 bölümlük yola çıkarlar.
 
 Zıpla, düşmanların üstüne bas, tamga bloklarına vur. Tulpar'ın sırtındayken zıplama tuşunu basılı tut, kanatlarını aç ve uçurumların üstünden süzül. Tulpar dikenli düşmanların üstüne bile basabilir. Ama dikkat: darbe yersen tay ürküp kaçar, birkaç saniye içinde yakalayamazsan uçup gider.
 
@@ -31,8 +31,9 @@ Zıpla, düşmanların üstüne bas, tamga bloklarına vur. Tulpar'ın sırtınd
 • Kut ışığı seni kısa süre dokunulmaz yapar
 • Her bölümde 3 gizli büyük tamga
 • Tuğu ne kadar yüksekten yakalarsan o kadar akçe
-• Demir Dağ'ın sonunda üç başlı dev Yelbegen seni bekliyor
-• 1923 bölümlük yolun ilk durakları
+• 1923 bölüm, 4 dünya: Ötüken Ormanı, Bozkır Rüzgârı, Gök Katları, Demir Dağ
+• Her 25 bölümde bir üç başlı dev Yelbegen ile savaş
+• Gök Katları'nda bulut platformları: Tulpar'la süzülmenin tam yeri
 • Otomatik koşu modu: tek parmakla oyna
 • Gamepad desteği
 • Reklam yok, internet gerekmez, veri toplanmaz
@@ -43,7 +44,7 @@ Bir Mr. Anduv! yapımıdır.
 tulpar,platform,piksel,retro,zıpla,alp,bozkır,tamga,macera,klasik,8bit,koşu
 
 **Yenilikler (1.0.0)**
-İlk sürüm: 3 bölüm, Tulpar ile süzülme, Yelbegen savaşı.
+İlk sürüm: 1923 bölüm, 4 dünya, Tulpar ile süzülme, Yelbegen savaşları.
 
 ---
 
@@ -56,7 +57,7 @@ Ride Tulpar, the winged foal, and leap from forest to steppe to the iron mountai
 Ride the winged foal
 
 **Full description**
-A young hero meets Tulpar, a winged foal hidden inside a mysterious tamga block. Together they journey from the pine shadows of the Ötüken Forest across the golden hills of the windy steppe and deep into the lava-filled Iron Mountain.
+A young hero meets Tulpar, a winged foal hidden inside a mysterious tamga block. Together they set off on a 1923-level journey: from the pine shadows of the Ötüken Forest across the golden hills of the windy steppe, up to the Sky Realms above the clouds and deep into the lava-filled Iron Mountain.
 
 Jump, stomp enemies and hit tamga blocks. While riding Tulpar, hold jump to spread its wings and glide over chasms. Tulpar can even stomp spiky foes. But take a hit and the foal gets spooked: catch it within a few seconds or it flies away.
 
@@ -65,8 +66,9 @@ Jump, stomp enemies and hit tamga blocks. While riding Tulpar, hold jump to spre
 • The light of Kut makes you briefly invincible
 • 3 hidden great tamgas in every level
 • Grab the standard as high as you can for bonus coins
-• The three-headed giant Yelbegen waits at the end of the Iron Mountain
-• The first steps of a 1923-level journey
+• 1923 levels across 4 worlds
+• Face the three-headed giant Yelbegen every 25 levels
+• Cloud platforms in the Sky Realms, made for gliding on Tulpar
 • Auto-run mode for one-finger play
 • Gamepad support
 • No ads, no internet needed, no data collected

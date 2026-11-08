@@ -3,7 +3,7 @@
 Fiyat her mağazada **1,99 $** (ücretli uygulama; reklam ve uygulama içi satın alma yok).
 
 ## Hazır olanlar
-- Oyun: 3 bölüm (Ötüken Ormanı, Bozkır Rüzgârı, Demir Dağ + Yelbegen), Tulpar'a binme ve süzülme, gamepad, otomatik koşu, internetsiz yazı tipi
+- Oyun: 1923 bölüm. 1–3 el yapımı; 4–1923 tohumlu bölüm üreticisi (`GEN`), dünyalar 10'ar bölümlük sırayla: Ötüken Ormanı → Bozkır Rüzgârı → Gök Katları → Demir Dağ. Her 25. bölüm ve 1923. bölüm Yelbegen savaşı. Zorluk 500. bölüme kadar artar. `araclar/dogrula.py` 1923 bölümün hepsinin Tulpar'sız geçilebildiğini denetler., Tulpar'a binme ve süzülme, gamepad, otomatik koşu, internetsiz yazı tipi
 - Capacitor projesi: Android `com.anduv.tulpar`, iOS `com.anduv.tulpar`, ikonlar ve açılış ekranları üretildi
 - İş akışları: iOS (TestFlight), Android (.aab), Masaüstü (Steam: Windows/macOS/Linux), Quest (APK)
 - Mağaza metinleri TR/EN, form cevapları, gizlilik politikası, ekran görüntüleri (iPhone 6.9", iPad 13", Android telefon), Play ikonu ve öne çıkan görsel
@@ -22,7 +22,7 @@ Fiyat her mağazada **1,99 $** (ücretli uygulama; reklam ve uygulama içi satı
 - Yedek: Google Drive → "Tulpar — Yedekler"
 
 ## Yol haritası
-- 1.0: 3 bölüm (şimdiki)
-- 1.1: Bozkır ve Demir Dağ arasına 2 yeni dünya, İngilizce arayüz, Steam başarımları
+- 1.0: 1923 bölüm, 4 dünya (şimdiki)
+- 1.1: İngilizce arayüz, Steam başarımları, yeni dünya (Kutlu Göl: su altı bölümleri)
 - 1.2: "Tamga Ustası" bölüm editörü (1923 bölüm hedefi oyuncu bölümleriyle dolar)
 - Saat: "Tulpar Süzülüşü" (`store/saat-plani.md`)
