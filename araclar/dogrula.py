@@ -3,7 +3,7 @@ import asyncio, pathlib, json
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 JS = r"""
-() => { const t=window.__tulpar; const SOL=new Set(['#','B','X','T','M','K','Y','U']); const bad=[]; const stats={minW:1e9,maxW:0,enemies:0,tamgaShort:0};
+() => { const t=window.__tulpar; const SOL=new Set(['#','B','X','T','M','K','Y','U','Q']); const bad=[]; const stats={minW:1e9,maxW:0,enemies:0,tamgaShort:0};
  for(let i=0;i<1923;i++){ const L=t.getLevel(i); const g=L.g, w=L.w;
   const solid=(x,y)=>y>=0&&y<12&&x>=0&&x<w&&(SOL.has(g[y][x])||g[y][x]==='=');
   const free=(x,y)=>y<0||(y<12&&!SOL.has(g[y][x])&&g[y][x]!=='L');
@@ -16,7 +16,7 @@ JS = r"""
    for(const [x2,y2] of st){ if(seen.has(key(x2,y2)))continue; const dx=Math.abs(x2-x), dy=y2-y; if(dy< -3)continue; const mxd=dy<=-3?4:dy<0?5:5+dy; if(dx>mxd)continue; seen.add(key(x2,y2)); q.push([x2,y2]); } }
   if(!ok){let mx=0;for(const k of seen)mx=Math.max(mx,Math.floor(k/16));bad.push([i,L.name,mx,goal]);}
   stats.minW=Math.min(stats.minW,w); stats.maxW=Math.max(stats.maxW,w); stats.enemies+=L.ents.filter(e=>'adk'.includes(e.t)).length;
-  if(L.ents.filter(e=>e.t==='S').length!==3) stats.tamgaShort++;
+  if(L.ents.filter(e=>e.t==='S').length!==5) stats.tamgaShort++;
  } return {bad:bad.slice(0,30),nbad:bad.length,stats}; }"""
 async def main():
     async with async_playwright() as p:
