@@ -24,13 +24,13 @@ Tulpar'a bin, demir dağı aş
 **Uzun açıklama**
 Genç bir alp, gizemli bir tamga bloğundan çıkan kanatlı tay Tulpar'la tanışır. Birlikte Ötüken Ormanı'nın çam gölgelerinden Bozkır Rüzgârı'nın altın tepelerine, bulutların üstündeki Gök Katları'na, oradan da lavların kaynadığı Demir Dağ'ın derinliklerine uzanan 1923 bölümlük yola çıkarlar.
 
-Zıpla, düşmanların üstüne bas, tamga bloklarına vur. Tulpar'ın sırtındayken zıplama tuşunu basılı tut, kanatlarını aç ve uçurumların üstünden süzül. Tulpar dikenli düşmanların üstüne bile basabilir. Ama dikkat: darbe yersen tay ürküp kaçar, birkaç saniye içinde yakalayamazsan uçup gider.
+Koş, zıpla, düşmanların üstüne bas, tamga bloklarına vur. Süre dolmadan tuğa ulaş; ne kadar yüksekten yakalarsan o kadar puan. Tulpar'ın sırtındayken zıplama tuşunu basılı tut, kanatlarını aç ve uçurumların üstünden süzül. Tulpar dikenli düşmanların üstüne bile basabilir. Ama dikkat: darbe yersen tay ürküp kaçar, birkaç saniye içinde yakalayamazsan uçup gider.
 
 • Kımız tası seni büyütür, tuğlaları kırarsın
 • Od kıvılcımı ile ateş fırlatırsın
 • Kut ışığı seni kısa süre dokunulmaz yapar
 • Her bölümde 3 gizli büyük tamga
-• Tuğu ne kadar yüksekten yakalarsan o kadar akçe
+• Klasik kurallar: koşma tuşu, 400'den geri sayan süre, art arda ezişlerde katlanan puan, 100 akçede bir can
 • 1923 bölüm, 4 dünya: Ötüken Ormanı, Bozkır Rüzgârı, Gök Katları, Demir Dağ
 • Her 25 bölümde bir üç başlı dev Yelbegen ile savaş
 • Gök Katları'nda bulut platformları: Tulpar'la süzülmenin tam yeri
@@ -59,13 +59,13 @@ Ride the winged foal
 **Full description**
 A young hero meets Tulpar, a winged foal hidden inside a mysterious tamga block. Together they set off on a 1923-level journey: from the pine shadows of the Ötüken Forest across the golden hills of the windy steppe, up to the Sky Realms above the clouds and deep into the lava-filled Iron Mountain.
 
-Jump, stomp enemies and hit tamga blocks. While riding Tulpar, hold jump to spread its wings and glide over chasms. Tulpar can even stomp spiky foes. But take a hit and the foal gets spooked: catch it within a few seconds or it flies away.
+Run, jump, stomp enemies and hit tamga blocks. Reach the standard before time runs out; the higher you grab it, the more points you earn. While riding Tulpar, hold jump to spread its wings and glide over chasms. Tulpar can even stomp spiky foes. But take a hit and the foal gets spooked: catch it within a few seconds or it flies away.
 
 • A bowl of kımız makes you grow and break bricks
 • The fire spark lets you throw fireballs
 • The light of Kut makes you briefly invincible
 • 3 hidden great tamgas in every level
-• Grab the standard as high as you can for bonus coins
+• Classic rules: run button, 400-second timer, chained stomp bonuses, an extra life every 100 coins
 • 1923 levels across 4 worlds
 • Face the three-headed giant Yelbegen every 25 levels
 • Cloud platforms in the Sky Realms, made for gliding on Tulpar
