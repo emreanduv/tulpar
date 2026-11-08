@@ -1,0 +1,28 @@
+# Tulpar — Yayın durumu (8 Kasım 2026)
+
+Fiyat her mağazada **1,99 $** (ücretli uygulama; reklam ve uygulama içi satın alma yok).
+
+## Hazır olanlar
+- Oyun: 3 bölüm (Ötüken Ormanı, Bozkır Rüzgârı, Demir Dağ + Yelbegen), Tulpar'a binme ve süzülme, gamepad, otomatik koşu, internetsiz yazı tipi
+- Capacitor projesi: Android `com.anduv.tulpar`, iOS `com.anduv.tulpar`, ikonlar ve açılış ekranları üretildi
+- İş akışları: iOS (TestFlight), Android (.aab), Masaüstü (Steam: Windows/macOS/Linux), Quest (APK)
+- Mağaza metinleri TR/EN, form cevapları, gizlilik politikası, ekran görüntüleri (iPhone 6.9", iPad 13", Android telefon), Play ikonu ve öne çıkan görsel
+
+## Mr. Anduv!'un son adımları (anahtar / onay)
+1. **GitHub:** Depoda `ASC_KEY_P8` secret'ı (Malazgirt'teki Apple anahtarının aynısı).
+2. **App Store Connect:** Paid Apps sözleşmesi + banka/vergi bilgisi (bir kerelik) → "Yeni uygulama" Bundle ID `com.anduv.tulpar`, SKU `tulpar` → fiyat 1,99 $.
+3. **Google Play Console:** Ödeme profili (bir kerelik) → yeni uygulama "Tulpar", **Ücretli** → `.aab`'yi `imza-anahtari/tulpar-upload.jks` ile imzala ve Kapalı test'e yükle.
+4. **Steam:** Steam Direct ücreti (100 $) ödendiğinde gelen App ID ile "Masaüstü" iş akışını çalıştır.
+5. **Meta Horizon:** Geliştirici panelinde yeni 2D uygulama → Quest iş akışından çıkan APK'yı imzala ve yükle.
+
+## İmza anahtarları — KAYBETME
+- Android yükleme anahtarı: `imza-anahtari/tulpar-upload.jks` (git dışında). Oluşturmak için:
+  `keytool -genkeypair -v -keystore imza-anahtari/tulpar-upload.jks -alias tulpar -keyalg RSA -keysize 2048 -validity 10000`
+- Quest anahtarı: `imza-anahtari/tulpar-quest.jks`
+- Yedek: Google Drive → "Tulpar — Yedekler"
+
+## Yol haritası
+- 1.0: 3 bölüm (şimdiki)
+- 1.1: Bozkır ve Demir Dağ arasına 2 yeni dünya, İngilizce arayüz, Steam başarımları
+- 1.2: "Tamga Ustası" bölüm editörü (1923 bölüm hedefi oyuncu bölümleriyle dolar)
+- Saat: "Tulpar Süzülüşü" (`store/saat-plani.md`)

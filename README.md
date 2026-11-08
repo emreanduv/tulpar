@@ -1,0 +1,34 @@
+# Tulpar
+
+Piksel grafikli, yandan görünümlü platform oyunu. Genç bir alp, kanatlı tay Tulpar'la birlikte Ötüken Ormanı'ndan Bozkır'a, oradan Demir Dağ'a uzanan yola çıkar. 1923 bölümlük yolun ilk 3 bölümü. Reklamsız, internetsiz, veri toplamaz. Fiyat: 1,99 $.
+
+Bir Mr. Anduv! yapımıdır.
+
+## Klasörler
+- `www/` → Oyunun kendisi (tek dosya `index.html`, internetsiz çalışır; yazı tipi Pixelify Sans, SIL OFL, `www/fonts/`)
+- `android/` → Android Studio projesi (Capacitor, paket `com.anduv.tulpar`, dikey kilitli)
+- `ios/` → Xcode projesi (Capacitor, dikey kilitli)
+- `desktop/` → Steam kabuğu (Electron + steamworks.js; Windows, macOS, Linux/Pardus)
+- `assets/` → İkon 1024, açılış ekranı, Google Play öne çıkan görsel
+- `store/` → Mağaza metinleri (TR/EN), form cevapları, gizlilik politikası, ekran görüntüleri
+- `araclar/` → `gorseller.py` (ikon/açılış/öne çıkan görseli oyunun kendi çizimleriyle üretir), `ekran-goruntuleri.py` (mağaza ekran görüntüleri)
+- `.github/workflows/` → iOS (TestFlight), Android (`.aab`), Masaüstü (Steam), Quest (APK)
+
+## Bilgisayarda deneme
+```
+npm install
+npm run serve        # http://localhost:8771/www/
+```
+Klavye: ← → yürü · Z / Boşluk zıpla · X kıvılcım · Esc menü. Gamepad de çalışır.
+
+## Oyunu değiştirince
+`www/index.html` içinde düzenle → `npx cap sync` → GitHub'a gönder → Actions'tan ilgili iş akışını elle başlat.
+
+## Platformlar
+| Mağaza | Yol | Durum |
+|---|---|---|
+| App Store | Actions → "iOS (App Store Connect / TestFlight)" | `YAYIN-DURUMU.md` |
+| Google Play | Actions → "Android (Google Play paketi)" → `.aab` imzala | `YAYIN-DURUMU.md` |
+| Steam | Actions → "Masaüstü (Steam…)" | Steam App ID bekleniyor |
+| Meta Horizon (Quest) | Actions → "Tulpar (Meta Quest APK)" (emreanduv.github.io/tulpar PWA'sından) | 2D panel uygulaması |
+| Apple Watch / Wear OS | Ayrı yerel mini oyun: "Tulpar Süzülüşü" | Planlandı (`store/saat-plani.md`) |
