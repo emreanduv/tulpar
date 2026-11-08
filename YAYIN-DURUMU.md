@@ -23,6 +23,7 @@ Fiyat her mağazada **1,99 $** (ücretli uygulama; reklam ve uygulama içi satı
 
 ## Yol haritası
 - 1.0: 1923 bölüm, 4 dünya (şimdiki)
-- 1.1: İngilizce arayüz, Steam başarımları, yeni dünya (Kutlu Göl: su altı bölümleri)
+- 1.0 Meta Horizon: Quest'te 2D pencere (panel) sürümü, 1,99 $
+- 1.1: VR maket modu (bölüm masanın üstünde 3D maket, alp ve Tulpar içinde koşar, süzülürken kanatlar oyuncunun etrafında); İngilizce arayüz; Steam başarımları; yeni dünya (Kutlu Göl: su altı bölümleri)
 - 1.2: "Tamga Ustası" bölüm editörü (1923 bölüm hedefi oyuncu bölümleriyle dolar)
 - Saat: "Tulpar Süzülüşü" (`store/saat-plani.md`)
