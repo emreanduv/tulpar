@@ -650,7 +650,7 @@ function drawWorld(){const c=Math.round(cam);ctx.save();if(shake>0)ctx.translate
 function updParts(){for(const p of parts){p.x+=p.vx;p.y+=p.vy;if(!p.ng)p.vy+=.22;p.life--;}parts=parts.filter(p=>p.life>0);}
 function drawTitle(){drawBG('forest',titleCam);R(0,150,W,H-150,'#3d7d32');R(0,150,W,3,'#8ad468');for(let i=0;i<W;i+=16){R(i,156,16,36,'#8a5a32');R(i+3,162,2,2,'#6b4226');R(i+10,170,3,2,'#6b4226');}R(0,153,W,3,'#5cae48');
  const fy=78+Math.sin(frame*.05)*6,fx=md(frame*.6,W+80)-40;ctx.drawImage(TUL.glide.r,fx,fy+8);const rs=PS[0][0].stand;ctx.drawImage(rs.r,fx-3,fy+17-rs.height);
- R(36,22,184,46,'rgba(20,12,8,.55)');R(36,22,184,1,'#c99a4a');R(36,67,184,1,'#c99a4a');
+ {const pw=Math.min(184,W-12),px=(W-pw)/2;R(px,22,pw,46,'rgba(20,12,8,.55)');R(px,22,pw,1,'#c99a4a');R(px,67,pw,1,'#c99a4a');}
  ctx.font='700 30px '+FONT;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle='#24150e';for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1],[1,1],[2,2]])ctx.fillText('TULPAR',W/2+a,26+b);ctx.fillStyle='#e0b048';ctx.fillText('TULPAR',W/2,26);ctx.fillStyle='#fbe6a6';ctx.fillRect(W/2-52,35,104,1);
  txt('1923 bölümlük yol',W/2,56,'#f4ecd8',7,'center');
  const lt=(titleSel>0?'‹  ':'   ')+'Bölüm '+(titleSel+1)+' / 1923'+(titleSel<save.unlocked-1?'  ›':'   ');R(W/2-64,118,128,15,'rgba(20,12,8,.7)');txt(lt,W/2,121,'#e0b048',8,'center',true);
