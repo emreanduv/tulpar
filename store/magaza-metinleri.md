@@ -8,7 +8,7 @@
 - **Fiyat: 1,99 $, ücretli uygulama** (App Store, Google Play, Steam, Meta Horizon). Reklam yok, uygulama içi satın alma yok.
 - Yaş sınıflandırması: Çizgi film tarzı, kansız. Düşmanın üstüne basılır, düşman yassılır. Beklenen: PEGI 3–7, ESRB Everyone, Apple 4+/9+
 - Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
-- Dil: Türkçe (İngilizce arayüz sonraki sürümde)
+- Dil: Türkçe ve İngilizce (açılışta sorulur)
 - Destek / iletişim e-postası: emreanduvart@gmail.com
 
 ---
@@ -38,7 +38,9 @@ Koş, zıpla, düşmanların üstüne bas, tamga bloklarına vur. Süre dolmadan
 • Her kalenin sonunda üç başlı dev Yelbegen ile savaş (Tulpar kale kapısında bekler)
 • Gök Katları'nda bulut platformları: Tulpar'la süzülmenin tam yeri
 • Otomatik koşu modu: tek parmakla oyna
-• Gamepad desteği
+• Klasik kumanda: yön haçı, A, B ve MENÜ; yan çevirince iki yanda
+• Türkçe ve İngilizce
+• Gamepad ve klavye desteği
 • Reklam yok, internet gerekmez, veri toplanmaz
 
 Bir Mr. Anduv! yapımıdır.
@@ -76,7 +78,9 @@ Run, jump, stomp enemies and hit tamga blocks. Reach the standard before time ru
 • Face the three-headed giant Yelbegen at the end of every castle (Tulpar waits at the gate)
 • Cloud platforms in the Sky Realms, made for gliding on Tulpar
 • Auto-run mode for one-finger play
-• Gamepad support
+• Classic controller: D-pad, A, B and MENU; side layout in landscape
+• Turkish and English
+• Gamepad and keyboard support
 • No ads, no internet needed, no data collected
 
 A Mr. Anduv! production.
