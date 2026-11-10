@@ -48,6 +48,16 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated;image-rend
 #kb{font-size:11px;color:#7a6040;margin-top:8px;text-align:center}
 @media (pointer:coarse){#kb{display:none}}
 @media (pointer:fine){#app{max-width:min(1100px,calc((100dvh - 110px) * 1.333 + 40px));justify-content:center}#controls{display:none}#menuBtn{margin-top:14px}}
+@media (orientation:landscape) and (pointer:coarse){
+  #app{max-width:none!important;flex-direction:row;justify-content:center;padding-left:max(8px,env(safe-area-inset-left))!important;padding-right:max(8px,env(safe-area-inset-right))!important}
+  #frame{width:min(calc(100vw - 2 * (min(22vw,180px) + 26px) - env(safe-area-inset-left) - env(safe-area-inset-right)),calc((100dvh - 24px) * 4 / 3))}
+  #controls{position:fixed;inset:0;pointer-events:none;display:block;min-height:0}
+  #dpad{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:30px;width:min(22vw,170px);pointer-events:auto}
+  #ab{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:30px;width:min(22vw,180px);height:min(22vw,170px);pointer-events:auto}
+  .btn{width:min(10vw,78px);height:min(10vw,78px)}
+  #menuBtn{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top))}
+  #padImza{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));margin:0;width:min(22vw,180px);text-align:center;font-size:9px;line-height:1.6}
+}
 body.pad #controls{display:none}body.pad #app{max-width:min(1100px,calc((100dvh - 110px) * 1.333 + 40px));justify-content:center}
 </style>
 </head>
@@ -81,12 +91,12 @@ body.pad #controls{display:none}body.pad #app{max-width:min(1100px,calc((100dvh 
 'use strict';
 /* Görüş genişliği: telefonda dik tutulunca ekran, kumandanın üstünde kalan kutuyu boşluksuz dolduracak kadar (160–256, Game Boy 160).
    Onaylı ölçü (Kurt Yolu 1.3.5): ölçü yerleşim oturduktan sonra alınır, cihazda saklanır; ilk açılışta fark çıkarsa bir kez yeniden kurulur. */
-const KUTU=(()=>{const p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.documentElement.appendChild(p);
+const kutuOlc=()=>{const p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.documentElement.appendChild(p);
   const c=getComputedStyle(p),n=v=>parseFloat(v)||0,g={u:n(c.paddingTop),r:n(c.paddingRight),a:n(c.paddingBottom),l:n(c.paddingLeft)};p.remove();
   const bw=Math.min(innerWidth,500)-12-g.l-g.r-20,bh=innerHeight-Math.max(8,g.u+6)-Math.max(8,g.a)-232-20-8;
-  return Math.round(Math.min(256,Math.max(160,192*bw/Math.max(1,bh))));})();
+  return Math.round(Math.min(256,Math.max(160,192*bw/Math.max(1,bh))));};const KUTU=kutuOlc();
 const TELEFON=matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth;
-const W=TELEFON?(()=>{try{const k=+localStorage.getItem('tulpar.W');if(k>=160&&k<=256)return k;}catch(e){}return KUTU;})():256,H=192,T=16,SC=3;
+let W=TELEFON?(()=>{try{const k=+localStorage.getItem('tulpar.W');if(k>=160&&k<=256)return k;}catch(e){}return KUTU;})():256,H=192,T=16,SC=3;
 document.getElementById('screen').style.aspectRatio=W+'/'+H;
 if(TELEFON){try{if(KUTU!==W)localStorage.setItem('tulpar.W',String(KUTU));}catch(e){}
   addEventListener('load',()=>setTimeout(()=>{const yeni=(()=>{const sc=document.getElementById('screen').getBoundingClientRect(),ct=document.getElementById('controls').getBoundingClientRect();
@@ -94,6 +104,11 @@ if(TELEFON){try{if(KUTU!==W)localStorage.setItem('tulpar.W',String(KUTU));}catch
     if(Math.abs(yeni-W)>3){try{localStorage.setItem('tulpar.W',String(yeni));if(!sessionStorage.getItem('tulpar.Wy')){sessionStorage.setItem('tulpar.Wy','1');location.reload();}}catch(e){}}},700));}
 const cv=document.getElementById('cv');cv.width=W*SC;cv.height=H*SC;
 const ctx=cv.getContext('2d');ctx.setTransform(SC,0,0,SC,0,0);ctx.imageSmoothingEnabled=false;
+// telefon döndürülünce: dikte görüş kumandaya kadar (160–256), yatayda 256; oyun kaldığı yerden sürer
+let sonDik=TELEFON;
+addEventListener('resize',()=>setTimeout(()=>{const dik=matchMedia('(pointer:coarse)').matches&&innerHeight>innerWidth;if(dik===sonDik)return;sonDik=dik;
+  let w=256;if(dik){w=kutuOlc();try{const k=+localStorage.getItem('tulpar.W');if(k>=160&&k<=256)w=k;}catch(e){}}
+  W=w;cv.width=W*SC;cv.height=H*SC;document.getElementById('screen').style.aspectRatio=W+'/'+H;},150));
 const FONT='"Pixelify Sans",monospace';
 
 /* ---------- save ---------- */
