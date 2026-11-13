@@ -4,10 +4,11 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHOTS = [
  ("01-ana-ekran", None),
- ("02-orman", "t.startGame(0); setTimeout(()=>{t.pl.x=44*16; t.pl.mount=true; t.pl.h=23; t.pl.y=160-23;},2000)"),
- ("03-bozkir", "t.startGame(4); setTimeout(()=>{t.pl.x=116*16; t.pl.mount=true; t.pl.h=23; t.pl.y=96-23;},2000)"),
- ("04-demir-dag", "t.startGame(9); setTimeout(()=>{t.pl.x=40*16;},2000)"),
- ("05-yelbegen", "t.startGame(3); setTimeout(()=>{t.pl.x=176*16;},2000)"),
+ ("02-orman", "t.startGame(0); setTimeout(()=>{t.pl.x=44*16; t.pl.mount=true; t.pl.w=14; t.pl.h=23; t.pl.y=160-23;},2000)"),
+ ("03-bozkir", "t.startGame(4); setTimeout(()=>{t.pl.x=116*16; t.pl.mount=true; t.pl.w=14; t.pl.h=23; t.pl.y=96-23;},2000)"),
+ ("04-gok-katlari", "t.startGame(2); setTimeout(()=>{t.pl.x=30*16; t.pl.y=40;},2000)"),
+ ("05-gece", "t.startGame(8); setTimeout(()=>{t.pl.x=30*16; t.pl.y=60;},2000)"),
+ ("06-yelbegen", "t.startGame(3); setTimeout(()=>{t.pl.x=176*16;},2000)"),
 ]
 DEVICES = {"screenshots-ios/iphone-6.9": (440,956,3), "screenshots-ios/ipad-13": (1032,1376,2), "screenshots/telefon": (412,915,2.625)}
 async def main():
