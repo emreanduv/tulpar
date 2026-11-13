@@ -14,6 +14,11 @@ Saatte tam platform oyunu oynanmaz: ekran ve dokunma alanı çok küçük. Saat 
 - Wear OS: Kotlin + Compose for Wear OS. Android Tulpar'la aynı paket adı altında Play'e yüklenen ayrı bir "Wear" derlemesi olarak gelir.
 - Sprite'lar ana oyundaki piksel haritalardan (`www/index.html` → TULB, ALB…) PNG olarak dışa aktarılır.
 
+## Durum (13 Kasım 2026)
+- Oynanabilir ilk sürüm hazır: `saat/index.html` (web, saat kadranı oranında 99x121 piksel; dokunma, boşluk tuşu ve tekerlek = Digital Crown/döner çerçeve). Sprite'lar `python3 araclar/saat-uret.py` ile ana oyundan alınır.
+- İlk ekranda dil sorulur; ana ekranda "Bir Mr. Anduv! yapımıdır."; her 10 akçe bir bölüm, sayaç 1923'e ilerler.
+- Yerel saat uygulamaları (SwiftUI/SpriteKit ve Compose for Wear OS) bu prototipteki kurallar birebir taşınarak yazılacak.
+
 ## Sıra
 1. Telefon sürümleri mağazaya girsin (App Store + Google Play).
 2. Watch hedefini Xcode projesine ekle, iOS iş akışına watchOS arşivini kat.
