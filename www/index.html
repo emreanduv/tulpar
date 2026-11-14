@@ -804,8 +804,8 @@ function updatePlay(E){
  pl.gliding=false;
  if(pl.mount&&inp.a&&pl.vy>0&&pl.glide>0){pl.vy=Math.min(pl.vy+.06,.7);pl.glide--;pl.gliding=true;if(frame%8===0)SFX.flutter();}
  else pl.vy=Math.min(pl.vy+g,6);
- if(pl.mount&&E.bP&&!pl.bite){pl.bite=20;SFX.fire();}
- if(pl.bite>0){pl.bite--;const reach=pl.bite>10?(20-pl.bite)*3.2:pl.bite*3.2;pl.reach=reach;if(pl.bite>4&&pl.bite<17){const hb={x:pl.face>0?pl.x+pl.w:pl.x-reach,y:pl.y+pl.h-16,w:reach,h:12};for(const e of ents){if(e.gone||!e.active||e.flip)continue;if(['a','d','k','f','b','bowl','flame','kut','oneup','cpop'].includes(e.t)&&ov(hb,e)&&!(e.rise>0)){eat(e);pl.bite=Math.min(pl.bite,6);break;}}}}
+ if(pl.mount&&E.bP&&!pl.bite){pl.bite=28;tone(520,.16,'triangle',.05,260);}
+ if(pl.bite>0){pl.bite--;const b=pl.bite,reach=b>22?0:(b>12?(22-b)*4.4:b*3.6);pl.reach=reach;if(b===22)tone(300,.12,'sawtooth',.04,500);if(b>6&&b<=22){const hb={x:pl.face>0?pl.x+pl.w:pl.x-reach,y:pl.y+pl.h-20,w:reach+6,h:16};for(const e of ents){if(e.gone||!e.active||e.flip)continue;if(['a','d','k','f','b','bowl','flame','kut','oneup','cpop'].includes(e.t)&&ov(hb,e)&&!(e.rise>0)){const cx=e.x+e.w/2,cy=e.y+e.h/2;eat(e);burst(cx,cy,['#f4ecd8','#e0b048','#c9a46a','#ffffff'],14,2.2);pl.caught={x:cx,y:cy,t:12};pl.bite=Math.min(pl.bite,12);break;}}}}
  if(!pl.mount&&E.bP&&pl.size===2&&fires.length<2){fires.push({x:pl.x+(pl.face>0?pl.w:-6),y:pl.y+(pl.mount?8:6),w:6,h:6,vx:3.2*pl.face,vy:1,life:140});SFX.fire();}
  moveX(pl);
  const minX=lv.bossFight?lv.bossX0:Math.max(0,cam);if(pl.x<minX){pl.x=minX;pl.vx=0;}
@@ -1051,13 +1051,22 @@ function drawEnt(e,sx){const y=Math.round(e.y);
  case'tul':{if(e.st==='loose'&&e.timer<90&&(frame>>2)%2)return;const fr=e.st==='fly'?((frame>>3)%2?'glide2':'glide'):(!e.onG?'jump':(Math.abs(e.vx)>.1?['walk','stand','walk2','stand'][(e.anim>>2)%4]:'stand'));const s=TUL[fr];const bob=e.st==='wait'?Math.round(Math.sin(frame*.1)):0;ctx.drawImage(e.face>0?s.r:s.l,sx-3,y+bob-3);
   if(e.st==='wait'&&(frame>>4)%2)txt('!',sx+7,y-12,'#e0b048',8,'center',true);return;}
  }}
+// kement: alp ipi başının üstünde çevirir, sonra savurur; ucundaki ilmek düşmanı yakalar
+function drawKement(hx,hy,ey0){const f=pl.face,b=pl.bite;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+ const rope=(p,w)=>{ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.quadraticCurveTo(p[2],p[3],p[4],p[5]);ctx.strokeStyle='#3a2414';ctx.lineWidth=w+1.4;ctx.stroke();ctx.strokeStyle='#d8a85a';ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([1.5,1.5]);ctx.strokeStyle='#8a5a2a';ctx.lineWidth=w*.5;ctx.stroke();ctx.setLineDash([]);};
+ const loop=(x,y,rx,ry)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,7);ctx.strokeStyle='#3a2414';ctx.lineWidth=2.6;ctx.stroke();ctx.strokeStyle='#e8bc6a';ctx.lineWidth=1.3;ctx.stroke();};
+ if(b>22){const a=(28-b)*1.3,cx=hx,cy=hy-7;rope([hx,hy,hx,hy-5,cx+Math.cos(a)*6,cy+Math.sin(a)*2],1.2);loop(cx,cy,7,2.4);ctx.fillStyle='rgba(255,246,208,.6)';ctx.beginPath();ctx.arc(cx+Math.cos(a)*7,cy+Math.sin(a)*2.4,1.6,0,7);ctx.fill();}
+ else if(b>0){const r=pl.reach,ex=hx+f*(r+4),ey=ey0,sag=Math.max(0,8-r*.15);rope([hx,hy,(hx+ex)/2,Math.min(hy,ey)-sag,ex-f*4,ey],1.3);loop(ex,ey,4.5,5);
+  if(b>12){ctx.strokeStyle='rgba(255,246,208,.55)';ctx.lineWidth=1;for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(ex-f*(8+k*5),ey-5+k*4);ctx.lineTo(ex-f*(14+k*5),ey-5+k*4);ctx.stroke();}}}
+ if(pl.caught&&pl.caught.t>0){const k=pl.caught,p=k.t/12;ctx.globalAlpha=p;ctx.strokeStyle='#fff6d0';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(k.x-cam,k.y,9*(1.4-p),0,7);ctx.stroke();ctx.globalAlpha=1;if(state==='play')k.t--;}
+ ctx.restore();}
 function drawPlayer(c){if(pl.hidden)return;if(pl.inv>0&&(frame>>2)%2&&state==='play')return;
  const pi=pl.kut>0&&(frame>>2)%2?2:(pl.size===2?1:0);const big=pl.size>0?1:0;
  const fr=state==='dying'?'jump':(!pl.onG?'jump':(Math.abs(pl.vx)>.2?['walk1','stand','walk2','stand'][(pl.anim>>2)%4]:'stand'));
  const sx=Math.round(pl.x-c),sy=Math.round(pl.y);
  if(pl.mount){const ty=sy+pl.h-14;const tf=!pl.onG?(pl.gliding?((frame>>3)%2?'glide2':'glide'):'jump'):(Math.abs(pl.vx)>.2?['walk','stand','walk2','stand'][(pl.anim>>2)%4]:'stand');const ts=TUL[tf];
   const rs=PS[pi][big].stand;const img=pl.face>0?rs.r:rs.l;ctx.drawImage(img,sx+(pl.face>0?-5:4),ty+10-img.height);ctx.drawImage(pl.face>0?ts.r:ts.l,sx-3,ty-3);
-  if(pl.bite>0&&pl.reach>2){const rc=Math.round(pl.reach),hx=pl.face>0?sx+pl.w:sx-rc,hy=ty+5;R(hx,hy,rc,1,'#e0b048');R(hx,hy+1,rc,1,'#8a5a32');const lx=pl.face>0?hx+rc-2:hx-3;R(lx,hy-2,5,1,'#e0b048');R(lx,hy+2,5,1,'#e0b048');R(lx,hy-2,1,5,'#e0b048');R(lx+4,hy-2,1,5,'#e0b048');}}
+  if(pl.bite>0||(pl.caught&&pl.caught.t>0))drawKement(sx+(pl.face>0?8:5),ty+2,ty+6);}
  else{const s=PS[pi][big][fr];const img=pl.face>0?s.r:s.l;if(state==='dying'){ctx.save();ctx.translate(sx-1,sy+pl.h);ctx.scale(1,-1);ctx.drawImage(img,0,0);ctx.restore();}else ctx.drawImage(img,sx-1,sy+pl.h-img.height);}}
 function drawHUD(){R(0,0,W,19,'rgba(20,12,8,.72)');R(0,19,W,1,'#c99a4a');const p2=n=>String(n).padStart(2,'0');const u=(W-256)/4;
  txt(t('hero'),6,1,'#e0b048',7,'left',true);txt(String(score).padStart(6,'0'),6,9,'#f4ecd8',8);
@@ -1416,7 +1425,8 @@ drawPlayer=function(c){g=ctx;if(pl.hidden)return;if(pl.inv>0&&(frame>>2)%2&&stat
  const air=!pl.onG,dying=state==='dying';
  if(pl.kut>0)glow(cx,sy+pl.h/2,16,'255,220,100',0.45);
  if(pl.mount){const ty=sy+pl.h-14;const st=!pl.onG?(pl.gliding?'glide':'air'):(Math.abs(pl.vx)>0.2?'run':'stand');feetShadow(cx,sy+pl.h,9);
-  drawAlp(cx-pl.face*2,ty+(big?9.5:7),pl.face,{pal,big,anim:0,vx:0,air:false,sit:true,throwT:0});drawTulparHorse(sx-3,ty-2,pl.face,(pl.anim||0)*0.3+frame*(st==='glide'?0.15:0),st);return;}
+  const b=pl.bite||0,thr=b>22?21:(b>12?11:(b>0?1+b/12*10:0)),ax=cx-pl.face*2,ay=ty+(big?9.5:7);drawAlp(ax,ay,pl.face,{pal,big,anim:0,vx:0,air:false,sit:true,throwT:thr});drawTulparHorse(sx-3,ty-2,pl.face,(pl.anim||0)*0.3+frame*(st==='glide'?0.15:0),st);
+  if(b>0||(pl.caught&&pl.caught.t>0)){const ss=big?1:.74,sv=big?1:.68,ta=thr>0?-1.25+(1-thr/10)*1.2:0.35,lx=1.4-5.7*Math.sin(ta),ly=-14.9+5.7*Math.cos(ta);drawKement(ax+pl.face*ss*lx,ay+sv*ly,ty+3);}return;}
  if(!air&&!dying)feetShadow(cx,sy+pl.h,5.5);
  if(dying){g.save();g.translate(cx,sy+pl.h);g.scale(1,-1);drawAlp(0,0,pl.face,{pal,big,anim:0,vx:0,air:true});g.restore();return;}
  drawAlp(cx,sy+pl.h,pl.face,{pal,big,anim:(pl.anim||0)*0.32,vx:pl.vx,air,throwT:pl.thr||0});};
