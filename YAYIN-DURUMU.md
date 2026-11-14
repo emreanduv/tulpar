@@ -3,6 +3,7 @@
 Fiyat her mağazada **1,99 $** (ücretli uygulama; reklam ve uygulama içi satın alma yok).
 
 ## Hazır olanlar
+- Görsel yenileme (15 Kasım 2026, Mr. Anduv! Görsel Kayıt Defteri çizgisi): piksel kareler yerine konturlu, gölgeli, ışıklı çizgi film çizimleri — Alp, Tulpar, bütün düşmanlar, Yelbegen, karolar, 10 dünyanın boyalı arka planları, tuğ ve bayraklar, HUD, başlık/bölüm kartı/son ekran. Yazı tipi Pixelify yerine Bungee + Rubik (internetsiz, `www/fonts`). Kaynak: `www/gorsel.js` (index.html'e gömülü). Mağaza ekran görüntüleri yeni görünümle yeniden çekilecek.
 - Oyun: 1923 bölüm. 1–3 el yapımı; 4–1923 tohumlu bölüm üreticisi (`GEN`), Super Mario Bros düzeni: her dünya 4 bölüm (açık hava → yeraltı → gök/asansör → kale+Yelbegen); açık hava sırayla gündüz orman, bozkır, gece, alacakaranlık. Kaleye Tulpar girmez (SMW kuralı), çıkışta geri gelir. Zorluk 500. bölüme kadar artar. `araclar/dogrula.py` 1923 bölümün hepsinin Tulpar'sız geçilebildiğini denetler., Tulpar'a binme ve süzülme, gamepad, otomatik koşu, internetsiz yazı tipi
 - Capacitor projesi: Android `com.anduv.tulpar`, iOS `com.anduv.tulpar`, ikonlar ve açılış ekranları üretildi
 - İş akışları: iOS (TestFlight), Android (.aab), Masaüstü (Steam: Windows/macOS/Linux), Quest (APK)
