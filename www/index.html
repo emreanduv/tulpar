@@ -246,6 +246,10 @@ function castleL(c,ol,win){return raster(LW,192,(P)=>{const L=lit(c,.15),D=drk(c
   const tx=x0+44;for(let y=86;y<100;y++){P(tx,y,C('#4a2a14'));P(tx+1,y,C('#6a4426'));}}},true);}
 function lakeL(){return raster(LW,192,(P)=>{const top=124,deep=C('#1f7fa8'),mid=C('#3aa6c8'),lt=C('#7ad0e4'),sh=C('#c8eef4');for(let x=0;x<LW;x++){for(let y=top;y<192;y++){const f=(y-top)/40;P(x,y,y===top?sh:(f<.3?lt:(f<.7?mid:deep)));}}
  for(let i=0;i<70;i++){const x=hsh(i*13)*LW,y=top+3+hsh(i*7)*36,w=3+hsh(i*5)*8;for(let k=0;k<w;k++)P(x+k,y,sh);}
+ // Van Gölü Canavarı: uzakta suyun altından seçilen gölge (yaşayan efsane; düşman değil, evren kitabı)
+ {const g=C('#145a78'),gx=Math.round(LW*.62),gy=top+16;for(const [dx,r] of [[0,5],[11,4],[20,3]])for(let yy=-r;yy<=0;yy++)for(let xx=-r*2;xx<=r*2;xx++)if((xx*xx)/(4*r*r)+(yy*yy)/(r*r)<=1)P(gx+dx+xx,gy+yy,g);
+  for(let k=0;k<9;k++){P(gx-12-k*.6,gy-1-k,g);P(gx-11-k*.6,gy-1-k,g);P(gx-13-k*.6,gy-1-k,g);}for(let xx=-3;xx<=2;xx++)for(let yy=-2;yy<=0;yy++)P(gx-19+xx,gy-10+yy,g);
+  for(let k=-24;k<=26;k+=3)P(gx+k,gy+2,sh);}
  for(let x=0;x<LW;x++){const s=Math.round(150+Math.sin(x*2*Math.PI/LW*4)*3);for(let y=s;y<192;y++)P(x,y,y===s?C('#2e4a28'):(y<s+2?C('#7ab04a'):C('#5a8a3a')));}},true);}
 function chimneysL(c,ol,cap,base,seed,n,hMin,hSpan){return raster(LW,192,(P)=>{const L=lit(c,.22),D=drk(c,.2);for(let x=0;x<LW;x++)for(let y=base;y<192;y++)P(x,y,c);
  for(let i=0;i<n;i++){const cx=i*LW/n+hsh(i*17+seed)*20,hh=hMin+hsh(i*29+seed)*hSpan,w=8+hsh(i*7+seed)*8;const top=base-hh;
