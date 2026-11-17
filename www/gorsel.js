@@ -360,3 +360,4 @@ drawEnding=function(){g=ctx;g.fillStyle=lg(0,0,0,H,['#2a1830','#a85a6a','#e98a58
  const tot=Object.values(save.tamga).reduce((a,b)=>a+b,0);txt(t('end2')+tot+' / '+TOTAL*5,W/2,48,'#fff8e8',8,'center');txt(t('end3'),W/2,62,'#f3d58a',9,'center',true);
  g.fillStyle='rgba(20,12,8,0.8)';g.fillRect(0,H-15,W,15);txt('Bir Mr. Anduv! yapımıdır.',W/2,H-12,'#f3d58a',8,'center',true);postFX('dusk');};
 drawAlpHook=(x,y,f,o)=>{g=ctx;drawAlp(x,y,f,o);};
+drawArtHook=(cx,fn)=>{const old=g;g=cx;try{fn({drawAlp,drawTulparHorse,drawBGV,glow,circ,ell,rrect,lg,rg,fs,shade});}finally{g=old;}};
