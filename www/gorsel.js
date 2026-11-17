@@ -308,7 +308,8 @@ drawPlayer=function(c){g=ctx;if(pl.hidden)return;if(pl.inv>0&&(frame>>2)%2&&stat
  const air=!pl.onG,dying=state==='dying';
  if(pl.kut>0)glow(cx,sy+pl.h/2,16,'255,220,100',0.45);
  if(pl.mount){const ty=sy+pl.h-14;const st=!pl.onG?(pl.gliding?'glide':'air'):(Math.abs(pl.vx)>0.2?'run':'stand');feetShadow(cx,sy+pl.h,9);
-  drawAlp(cx-pl.face*2,ty+(big?9.5:7),pl.face,{pal,big,anim:0,vx:0,air:false,sit:true,throwT:0});drawTulparHorse(sx-3,ty-2,pl.face,(pl.anim||0)*0.3+frame*(st==='glide'?0.15:0),st);return;}
+  const b=pl.bite||0,thr=b>22?21:(b>12?11:(b>0?1+b/12*10:0)),ax=cx-pl.face*2,ay=ty+(big?9.5:7);drawAlp(ax,ay,pl.face,{pal,big,anim:0,vx:0,air:false,sit:true,throwT:thr});drawTulparHorse(sx-3,ty-2,pl.face,(pl.anim||0)*0.3+frame*(st==='glide'?0.15:0),st);
+  if(b>0||(pl.caught&&pl.caught.t>0)){const ss=big?1:.74,sv=big?1:.68,ta=thr>0?-1.25+(1-thr/10)*1.2:0.35,lx=1.4-5.7*Math.sin(ta),ly=-14.9+5.7*Math.cos(ta);drawKement(ax+pl.face*ss*lx,ay+sv*ly,ty+3);}return;}
  if(!air&&!dying)feetShadow(cx,sy+pl.h,5.5);
  if(dying){g.save();g.translate(cx,sy+pl.h);g.scale(1,-1);drawAlp(0,0,pl.face,{pal,big,anim:0,vx:0,air:true});g.restore();return;}
  drawAlp(cx,sy+pl.h,pl.face,{pal,big,anim:(pl.anim||0)*0.32,vx:pl.vx,air,throwT:pl.thr||0});};
@@ -342,3 +343,4 @@ drawEnding=function(){g=ctx;g.fillStyle=lg(0,0,0,H,['#2a1830','#a85a6a','#e98a58
  const fx=W/2-10+Math.sin(frame*0.04)*30,fy2=92+Math.sin(frame*0.07)*4;glow(fx+10,fy2+6,20,'200,230,255',0.35);drawAlp(fx+8,fy2+7,1,{pal:0,big:false,anim:0,vx:0,sit:true});drawTulparHorse(fx,fy2,1,frame*0.2,'glide');
  const tot=Object.values(save.tamga).reduce((a,b)=>a+b,0);txt(t('end2')+tot+' / '+TOTAL*5,W/2,48,'#fff8e8',8,'center');txt(t('end3'),W/2,62,'#f3d58a',9,'center',true);
  g.fillStyle='rgba(20,12,8,0.8)';g.fillRect(0,H-15,W,15);txt('Bir Mr. Anduv! yapımıdır.',W/2,H-12,'#f3d58a',8,'center',true);postFX('dusk');};
+drawAlpHook=(x,y,f,o)=>{g=ctx;drawAlp(x,y,f,o);};
