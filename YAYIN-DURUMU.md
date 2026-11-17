@@ -1,6 +1,6 @@
 # Tulpar — Yayın durumu (8 Kasım 2026)
 
-Fiyat her mağazada **1,99 $** (ücretli uygulama; reklam ve uygulama içi satın alma yok).
+Fiyat (Mr. Anduv! kuralı G70, 17 Kasım 2026): **ücretsiz indir**, Dünya 1 ücretsiz; devamı uygulama içi tek seferlik **Tam Sürüm 1,99 $** (`com.anduv.tulpar.tamsurum`, @capgo/native-purchases). Reklam yok.
 
 ## Hazır olanlar
 - Görsel yenileme (15 Kasım 2026, Mr. Anduv! Görsel Kayıt Defteri çizgisi): piksel kareler yerine konturlu, gölgeli, ışıklı çizgi film çizimleri — Alp, Tulpar, bütün düşmanlar, Yelbegen, karolar, 10 dünyanın boyalı arka planları, tuğ ve bayraklar, HUD, başlık/bölüm kartı/son ekran. Yazı tipi Pixelify yerine Bungee + Rubik (internetsiz, `www/fonts`). Kaynak: `www/gorsel.js` (index.html'e gömülü). Mağaza ekran görüntüleri yeni görünümle yeniden çekilecek.
@@ -11,7 +11,7 @@ Fiyat her mağazada **1,99 $** (ücretli uygulama; reklam ve uygulama içi satı
 
 ## Mr. Anduv!'un son adımları (anahtar / onay)
 1. **GitHub:** Depoda `ASC_KEY_P8` secret'ı (Malazgirt'teki Apple anahtarının aynısı).
-2. **App Store Connect:** Paid Apps sözleşmesi + banka/vergi bilgisi (bir kerelik) → "Yeni uygulama" Bundle ID `com.anduv.tulpar`, SKU `tulpar` → fiyat 1,99 $.
+2. **App Store Connect:** Paid Apps sözleşmesi + banka/vergi bilgisi (bir kerelik) → "Yeni uygulama" Bundle ID `com.anduv.tulpar`, SKU `tulpar` → fiyat 0; Uygulama İçi Satın Alma → Tüketilmeyen → `com.anduv.tulpar.tamsurum`, 1,99 $ (inceleme ekran görüntüsü: Tam Sürüm ekranı).
 3. **Google Play Console:** Ödeme profili (bir kerelik) → yeni uygulama "Tulpar", **Ücretli** → `.aab`'yi `imza-anahtari/tulpar-upload.jks` ile imzala ve Kapalı test'e yükle.
 4. **Steam:** Steam Direct ücreti (100 $) ödendiğinde gelen App ID ile "Masaüstü" iş akışını çalıştır.
 5. **Meta Horizon:** Geliştirici panelinde yeni 2D uygulama → Quest iş akışından çıkan APK'yı imzala ve yükle.

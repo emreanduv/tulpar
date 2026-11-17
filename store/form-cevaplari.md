@@ -1,12 +1,12 @@
 # Tulpar — Mağaza formlarının hazır cevapları
 
 ## Ücretli uygulama için bir kerelik şartlar (Mr. Anduv! hesabında daha önce yapılmadıysa)
-- **App Store Connect:** Business → "Paid Apps" sözleşmesi imzalanmış, banka ve vergi (W-8BEN) bilgileri girilmiş olmalı. Yoksa fiyat 1,99 $ seçilemez.
+- **App Store Connect:** Business → "Paid Apps" sözleşmesi imzalanmış, banka ve vergi (W-8BEN) bilgileri girilmiş olmalı (uygulama içi satın alma için de şart). Uygulama fiyatı **0 (ücretsiz)**; Uygulama içi satın alma: **Tam Sürüm** (`com.anduv.tulpar.tamsurum`, tüketilmeyen/non-consumable, 1,99 $). Dünya 1 (1-1…1-4) ücretsiz; Dünya 2 ve sonrası Tam Sürüm ile açılır. Ana ekranda ★ Tam Sürüm, Ayarlar'da satın al ve "Satın alımı geri yükle".
 - **Google Play Console:** Ödeme profili (Payments profile) açılmış ve hesaba bağlanmış olmalı.
-- **Google Play'de dikkat:** Ücretsiz yayınlanan bir uygulama sonradan ücretliye çevrilemez. Tulpar ilk günden "Ücretli" açılmalı.
+- **Google Play:** Uygulama **Ücretsiz** açılır (Mr. Anduv! kuralı G70: doğrudan paralı ürün yok). Ödemeler profili gerekir; Para kazanma → Uygulama içi ürünler → `com.anduv.tulpar.tamsurum` (1,99 $).
 
 ## Google Play Console → "Uygulamanızı ayarlayın"
-- **Uygulama mı oyun mu:** Oyun · **Ücretli** · Fiyat: 1,99 $ (Play diğer ülkeleri otomatik çevirir)
+- **Uygulama mı oyun mu:** Oyun · **Ücretsiz** · Uygulama içi ürün: Tam Sürüm 1,99 $ (Play diğer ülkeleri otomatik çevirir)
 - **Uygulama erişimi:** Tüm işlevler kısıtlamasız kullanılabilir (giriş yok).
 - **Reklamlar:** Hayır.
 - **İçerik derecelendirmesi (IARC):**
@@ -29,7 +29,7 @@
 
 ## App Store Connect
 - **Yeni uygulama:** Platform iOS · Ad: Tulpar · Dil: Türkçe · Bundle ID: `com.anduv.tulpar` · SKU: `tulpar`
-- **Fiyatlandırma:** 1,99 $ fiyat kademesi, tüm ülkeler
+- **Fiyatlandırma:** Ücretsiz; uygulama içi satın alma Tam Sürüm 1,99 $ kademesi, tüm ülkeler
 - **Kategori:** Oyunlar → Aksiyon (ikincil: Macera)
 - **Yaş derecesi anketi:** Çizgi film / fantastik şiddet: Seyrek/hafif. Diğerleri: Yok. Beklenen: 9+
 - **Uygulama gizliliği:** Data Not Collected
