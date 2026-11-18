@@ -1,5 +1,10 @@
 name: App Store Connect kontrol (uygulama kaydı var mı?)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      paket_kaydet:
+        description: 'com.anduv.tulpar paket kimliğini kaydet (evet/hayır)'
+        default: 'hayır'
 env:
   ASC_KEY_ID: DJSHKK6T3P
   ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
@@ -9,7 +14,7 @@ jobs:
     steps:
       - run: pip install -q pyjwt cryptography requests
       - name: Uygulamaları ve paket kimliklerini listele
-        env: { P8: "${{ secrets.ASC_KEY_P8 }}" }
+        env: { P8: "${{ secrets.ASC_KEY_P8 }}", KAYDET: "${{ inputs.paket_kaydet }}" }
         run: |
           python3 - <<'PY'
           import os,time,jwt,requests
@@ -19,5 +24,7 @@ jobs:
           for a in r.json().get("data",[]):print("UYGULAMA:",a["attributes"]["name"],"|",a["attributes"]["bundleId"])
           r=requests.get("https://api.appstoreconnect.apple.com/v1/bundleIds?limit=200&filter[identifier]=com.anduv.tulpar",headers=H);print("bundleIds",r.status_code)
           for b in r.json().get("data",[]):print("PAKET KIMLIGI:",b["attributes"]["identifier"],"|",b["attributes"]["name"])
+          if os.environ.get("KAYDET")=="evet":
+              r=requests.post("https://api.appstoreconnect.apple.com/v1/bundleIds",headers=H,json={"data":{"type":"bundleIds","attributes":{"identifier":"com.anduv.tulpar","name":"Tulpar","platform":"IOS"}}});print("KAYIT",r.status_code,r.text[:300])
           r=requests.get("https://api.appstoreconnect.apple.com/v1/agreements",headers=H);print("agreements",r.status_code)
           PY
