@@ -361,3 +361,29 @@ drawEnding=function(){g=ctx;g.fillStyle=lg(0,0,0,H,['#2a1830','#a85a6a','#e98a58
  g.fillStyle='rgba(20,12,8,0.8)';g.fillRect(0,H-15,W,15);txt('Bir Mr. Anduv! yapımıdır.',W/2,H-12,'#f3d58a',8,'center',true);postFX('dusk');};
 drawAlpHook=(x,y,f,o)=>{g=ctx;drawAlp(x,y,f,o);};
 drawArtHook=(cx,fn)=>{const old=g;g=cx;try{fn({drawAlp,drawTulparHorse,drawBGV,glow,circ,ell,rrect,lg,rg,fs,shade});}finally{g=old;}};
+/* ---------- çizimli afiş tabelası (Çizim Planı F3) ----------
+   Eski 48×18 yazılı tabela yerine iki ayaklı ahşap çerçevede 72×24 afiş: solda oyunun küçük sahnesi, ad, söz (pano.js, MrPano).
+   Afişi olmayan panolar (Twitch, Kick…) aynı çerçevede yazılı kalır. Alt kenar eskisiyle aynı yerde; yalnız süs, çarpışma yok. */
+const AFIS_AD={};AFISLER.forEach(a=>AFIS_AD[a[0]]=a);
+const _drawDecoEski=drawDeco;
+drawDeco=function(d,c){if(d.t!=='board')return _drawDecoEski(d,c);g=ctx;
+ const sx=d.x*T-c,by=d.y*T;if(sx>W+16||sx<-80)return;
+ const bw=72,bh=24,x0=sx+24-bw/2,y0=by+18-bh,gy=160,A=window.MrPano?AFIS_AD[d.text.replace(' / ',' · ')]:null;
+ // ayaklar ve çapraz destek
+ for(const px of[x0+13,x0+bw-16.5]){feetShadow(px+1.7,gy,4.2,0.28);rrect(px,y0+bh-2,3.4,gy-(y0+bh)+2,0.9);fs(lg(px,0,px+3.4,0,['#9a6a3a','#6a4426','#3a2414']),OL,0.5);
+  ln(px+1,y0+bh+6,px+1,gy-3,'rgba(255,230,190,0.18)',0.4);}
+ ln(x0+15,y0+bh+4,x0+bw-15,gy-12,'#5a3820',1.6);ln(x0+15,y0+bh+4,x0+bw-15,gy-12,'rgba(255,220,170,0.15)',0.4);
+ // çerçeve
+ rrect(x0-2,y0-2,bw+4,bh+4,1.8);fs(lg(0,y0-2,0,y0+bh+2,['#b07a44','#7a4e2a','#4a2c16']),OL,0.6);
+ g.save();rrect(x0,y0,bw,bh,0.8);g.clip();
+ if(A)MrPano.ciz(g,A,x0,y0,bw,bh,{olcek:BS,en:LANG==='en',yaziFont:FB,sozFont:FR});
+ else{const pr=PANO_RENK[d.text]||['#a8743c','#fff4d0'];g.fillStyle=lg(x0,y0,x0+bw,y0+bh,[pr[0],shade(pr[0],-0.35)]);g.fillRect(x0,y0,bw,bh);
+  const lns=d.text.includes(' / ')?d.text.split(' / '):[d.text];let s=lns.length>1?8:10;const f=()=>{g.font=s+'px '+FB;return lns.every(l=>g.measureText(l).width<=bw-8);};while(!f()&&s>4)s-=0.5;
+  g.textAlign='center';g.textBaseline='middle';lns.forEach((l,i)=>{const yy=y0+bh/2+(i-(lns.length-1)/2)*(s+1.5);g.fillStyle='rgba(0,0,0,0.45)';g.fillText(l,x0+bw/2+0.5,yy+0.5);g.fillStyle=pr[1];g.fillText(l,x0+bw/2,yy);});}
+ // üstten vuran ışık ve camsı parıltı
+ g.fillStyle=lg(0,y0,0,y0+bh,['rgba(255,240,200,0.22)','rgba(255,240,200,0)','rgba(0,0,0,0.18)']);g.fillRect(x0,y0,bw,bh);
+ const sw=((frame+d.x*37)%420)/420;if(sw<0.16){const xx=x0-20+(sw/0.16)*(bw+40);g.fillStyle=lg(xx-10,0,xx+10,0,['rgba(255,255,255,0)','rgba(255,255,255,0.35)','rgba(255,255,255,0)']);g.fillRect(x0,y0,bw,bh);}
+ g.restore();
+ // iki küçük lamba
+ for(const lx of[x0+14,x0+bw-14]){rrect(lx-2.6,y0-4.4,5.2,2.4,0.8);fs('#2a2a30',OL,0.4);glow(lx,y0-1.5,7,'255,226,150',0.45);}
+};

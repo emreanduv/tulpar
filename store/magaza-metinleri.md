@@ -48,8 +48,8 @@ Bir Mr. Anduv! yapımıdır.
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
 tulpar,platform,piksel,retro,zıpla,alp,bozkır,tamga,macera,klasik,8bit,koşu
 
-**Yenilikler (1.0.0)**
-İlk sürüm: 1923 bölüm, 4 dünya, Tulpar ile süzülme, Yelbegen savaşları.
+**Yenilikler (1.0.1)**
+İlk sürüm: 1923 bölüm, 4 dünya, Tulpar ile süzülme, Yelbegen savaşları; yol kenarında Mr. Anduv! oyunlarının çizimli tabelaları.
 
 ---
 
