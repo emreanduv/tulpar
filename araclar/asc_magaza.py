@@ -121,7 +121,14 @@ while yol:
     nx=(t.get('links') or {}).get('next'); yol=nx.split('https://api.appstoreconnect.apple.com/')[-1] if nx else None
 av=api('GET',f'v1/apps/{AID}/appAvailabilityV2')
 if av and av.get('data'):
-    t=api('GET',f'v2/appAvailabilities/{av["data"]["id"]}/territoryAvailabilities?limit=200')
+    t=api('GET',f'v2/appAvailabilities/{av["data"]["id"]}/territoryAvailabilities?limit=200&include=territory')
+    # Çin ana karası: oyunlar devlet onay numarası (ISBN) ve güvenlik değerlendirmesi olmadan satılamaz; dışarıda tutulur
+    HARIC=set((os.environ.get('HARIC') or 'CHN').split(','))
+    for x in (t or {}).get('data',[]):
+        tid=((x.get('relationships') or {}).get('territory') or {}).get('data',{}).get('id')
+        if tid in HARIC and x['attributes'].get('available'):
+            r=api('PATCH',f'v1/territoryAvailabilities/{x["id"]}',{'data':{'type':'territoryAvailabilities','id':x['id'],'attributes':{'available':False}}})
+            if r is not None: ok('satıştan çıkarıldı: '+tid); x['attributes']['available']=False
     if t: ok('satışta ülke: %d / %d'%(sum(1 for x in t['data'] if x['attributes'].get('available')),len(t['data'])))
 else:
     inc=[{'type':'territoryAvailabilities','id':'${t%d}'%i,'attributes':{'available':True},'relationships':{'territory':{'data':{'type':'territories','id':tid}}}} for i,tid in enumerate(ter)]
