@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Tulpar</string>
-    <string name="title_activity_main">Tulpar</string>
+    <string name="app_name">Karagöz Hacivat</string>
+    <string name="title_activity_main">Karagöz Hacivat</string>
     <string name="package_name">com.anduv.tulpar</string>
     <string name="custom_url_scheme">com.anduv.tulpar</string>
 </resources>

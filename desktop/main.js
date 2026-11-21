@@ -38,7 +38,7 @@ function createWindow() {
   const wa = screen.getPrimaryDisplay().workAreaSize;
   win = new BrowserWindow({
     width: Math.min(1280, wa.width), height: Math.min(800, wa.height), minWidth: 640, minHeight: 480,
-    backgroundColor: '#1c130d', title: 'Tulpar', show: false, autoHideMenuBar: true,
+    backgroundColor: '#1c130d', title: 'Karagöz ile Hacivat: Gök Yolu', show: false, autoHideMenuBar: true,
     icon: path.join(__dirname, 'www', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: false, spellcheck: false }
   });

@@ -1,8 +1,8 @@
 {
   "name": "tulpar-desktop",
-  "productName": "Tulpar",
+  "productName": "Karagöz ile Hacivat - Gök Yolu",
   "version": "1.0.1",
-  "description": "Tulpar — Steam (Windows, macOS, Linux) sürümü",
+  "description": "Karagöz ile Hacivat: Gök Yolu — Steam (Windows, macOS, Linux) sürümü",
   "author": {
     "name": "Mr. Anduv!",
     "email": "emreanduvart@gmail.com"
@@ -25,7 +25,7 @@
   },
   "build": {
     "appId": "com.anduv.tulpar.desktop",
-    "productName": "Tulpar",
+    "productName": "Karagöz ile Hacivat - Gök Yolu",
     "executableName": "Tulpar",
     "copyright": "© 2026 Mr. Anduv!",
     "directories": {

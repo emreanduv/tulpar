@@ -1,7 +1,9 @@
-# Tulpar — Mağaza Metinleri
+# Karagöz ile Hacivat: Gök Yolu — Mağaza Metinleri
+
+> Ad değişikliği (21 Kasım 2026): "Tulpar" adı oyun yazılımı sınıfında (Nice 09) Fokus Bilgisayar adına tescilli (TÜRKPATENT 2022/105250 ve öncekiler). Ürün adı bu yüzden "Karagöz ile Hacivat: Gök Yolu"; kanatlı at oyunun içinde Tulpar adıyla (destan karakteri) yaşar. Paket kimliği com.anduv.tulpar değişmez.
 
 ## Temel bilgiler
-- Uygulama adı: **Tulpar**
+- Uygulama adı: **Karagöz ile Hacivat: Gök Yolu** (İngilizce: Karagoz & Hacivat: Sky Road); ana ekran adı: Karagöz Hacivat
 - Paket / Bundle ID: `com.anduv.tulpar` · Steam masaüstü: `com.anduv.tulpar.desktop` · Quest: `com.anduv.tulpar.quest`
 - Geliştirici adı (mağazada görünen): **Mr. Anduv!**
 - Kategori: Oyun → Platform / Aksiyon (ikincil: Macera)
@@ -19,7 +21,7 @@
 Karagöz ile Hacivat kanatlı Tulpar'a biniyor: 1923 bölümlük platform macerası!
 
 **Alt başlık (App Store, en fazla 30 karakter)**
-Tulpar'a bin, demir dağı aş
+Kanatlı atla platform macerası
 
 **Uzun açıklama**
 Klasik bir zıpla-koş platform oyunu: Karagöz ile Hacivat, gizemli bir tamga bloğundan çıkan kanatlı tay Tulpar'a binip 1923 bölümlük yola çıkıyor. Kapadokya'nın peri bacalarından Pamukkale'nin bembeyaz travertenlerine, Van Gölü kıyısından Karadeniz yaylalarına, Ağrı Dağı'nın eteklerinden Isık Göl'e uzanan bir dünya haritası seni bekliyor.
@@ -52,7 +54,7 @@ Koş, zıpla, düşmanların üstüne bas, tamga bloklarına vur. Süre dolmadan
 Bir Mr. Anduv! yapımıdır.
 
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
-tulpar,platform,karagöz,hacivat,zıpla,retro,kapadokya,macera,klasik,koşu,tamga
+platform,karagöz,hacivat,gölge oyunu,zıpla,retro,kapadokya,kanatlı at,macera,klasik,tamga
 
 **Yenilikler (1.1.0)**
 Karagöz ile Hacivat artık oyunun kahramanları: Karagöz daha hızlı koşar, Hacivat daha yüksek zıplar. Ana ekrandan ya da Ayarlar'dan seç.
@@ -68,7 +70,7 @@ Karagöz ile Hacivat artık oyunun kahramanları: Karagöz daha hızlı koşar, 
 Karagöz and Hacivat ride Tulpar, the winged foal, in a 1923-level platformer!
 
 **Subtitle (App Store, max 30)**
-Ride the winged foal
+Winged horse platformer
 
 **Full description**
 A classic run-and-jump platformer: Karagöz and Hacivat, the beloved duo of Turkish shadow theatre, ride Tulpar, a winged foal hidden inside a mysterious tamga block, on a 1923-level journey. A world map takes you from the fairy chimneys of Cappadocia and the white terraces of Pamukkale to Lake Van, the Black Sea highlands, Mount Ararat and Lake Issyk-Kul.
@@ -101,7 +103,7 @@ Run, jump, stomp enemies and hit tamga blocks. Reach the standard before time ru
 A Mr. Anduv! production.
 
 **Keywords (max 100)**
-tulpar,platformer,karagoz,hacivat,jump,retro,cappadocia,winged horse,adventure,classic
+platformer,karagoz,hacivat,shadow play,jump,retro,cappadocia,winged horse,adventure,turkish
 
 **What's new (1.1.0)**
 Karagöz and Hacivat are now the heroes: Karagöz runs faster, Hacivat jumps higher. Pick one on the title screen or in Settings.
