@@ -7,10 +7,10 @@ async ([kind,W,H]) => {
  const A=window.__tulpar.art; const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
  await document.fonts.load('400 40px "Bungee"'); await document.fonts.load('800 40px "Rubik"');
  const sahne=(theme,s,ox,oy)=>{x.save();x.translate(ox,oy);x.scale(s,s);A(x,k=>k.drawBGV(theme,0));x.restore();};
- const binici=(cx,cy,k)=>{x.save();x.translate(cx,cy);x.scale(k,k);x.translate(-7.5,2);A(x,a=>{a.glow(7,-2,30,'255,220,140',0.55);a.drawAlp(5,7,1,{pal:0,big:false,anim:0,vx:0,air:false,sit:true});a.drawTulparHorse(-3,-2,1,2.2,'glide');});x.restore();};
+ const binici=(cx,cy,k,kar='karagoz')=>{x.save();x.translate(cx,cy);x.scale(k,k);x.translate(-7.5,2);A(x,a=>{a.glow(7,-2,30,'255,220,140',0.55);a.drawAlp(5,7,1,{kar,pal:0,big:false,anim:0,vx:0,air:false,sit:true});a.drawTulparHorse(-3,-2,1,2.2,'glide');});x.restore();};
  const yazi=(s,px,py,size,fill,font)=>{x.font=font.replace('S',size);x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.strokeStyle='#1e130b';x.lineWidth=size*0.16;x.strokeText(s,px,py);x.fillStyle=fill;x.fillText(s,px,py);};
  if(kind==='icon'){const s=H/150;sahne('steppe',s,-W*0.55,-H*0.1);const v=x.createRadialGradient(W/2,H/2,W*0.3,W/2,H/2,W*0.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(40,16,4,0.45)');x.fillStyle=v;x.fillRect(0,0,W,H);binici(W*0.52,H*0.54,W/50);}
- else if(kind==='fg'){sahne('kapadokya',H/192,0,0);binici(W*0.2,H*0.58,H/46);yazi('TULPAR',W*0.62,H*0.42,H*0.22,'#f3c85a','400 Spx "Bungee"');yazi('Bir Mr. Anduv! yapımıdır.',W*0.62,H*0.66,H*0.065,'#fff6e0','800 Spx "Rubik"');}
+ else if(kind==='fg'){sahne('kapadokya',H/168,0,-H*0.1);binici(W*0.2,H*0.5,H/48,'karagoz');x.save();x.translate(W*0.36,H*0.92);x.scale(H/72,H/72);A(x,a=>{a.glow(0,-14,22,'255,220,140',0.4);a.drawAlp(0,0,-1,{kar:'hacivat',pal:0,big:true,anim:0,vx:0,air:false});});x.restore();yazi('TULPAR',W*0.62,H*0.42,H*0.22,'#f3c85a','400 Spx "Bungee"');yazi('Bir Mr. Anduv! yapımıdır.',W*0.62,H*0.66,H*0.065,'#fff6e0','800 Spx "Rubik"');}
  else {x.fillStyle='#1c130d';x.fillRect(0,0,W,H);const g2=x.createRadialGradient(W/2,H*0.42,0,W/2,H*0.42,W*0.45);g2.addColorStop(0,'rgba(240,180,90,0.35)');g2.addColorStop(1,'rgba(240,180,90,0)');x.fillStyle=g2;x.fillRect(0,0,W,H);binici(W*0.5,H*0.38,W/95);yazi('TULPAR',W*0.5,H*0.6,W*0.09,'#f3c85a','400 Spx "Bungee"');yazi('Bir Mr. Anduv! yapımıdır.',W*0.5,H*0.88,W*0.025,'#c9a46a','800 Spx "Rubik"');}
  return c.toDataURL('image/png');
 }"""

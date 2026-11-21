@@ -45,19 +45,72 @@ function alpHead(p,hc){const s=p.skin;
  ln(0.6,hc-9.4,0.6,hc-3.4,p.band,0.6);circ(0.6,hc-9.9,0.9);fs(p.band,OL,0.3);
  rrect(-5.4,hc-3.6,11.2,2.4,1.1);fs(lg(0,hc-3.6,0,hc-1.2,[p.fur,shade(p.fur,-0.18)]),OL,0.35);
  for(let k=-4.6;k<5.4;k+=1.3){circ(k,hc-2.4+((k*7|0)%2)*0.25,0.35);g.fillStyle='rgba(150,130,100,0.45)';g.fill();}}
+/* ---------- Karagöz ve Hacivat (oynanan iki kahraman; renkler Tamga Yolu ile aynı) ---------- */
+const KAR_PAL={
+ karagoz:[{kaftan:'#a8322a',kaftanD:'#6e1c16',bork:'#7c2030',band:'#e0a83a',fur:'#f6eedc',pants:'#2c3a66',boot:'#d89a2a',skin:'#f2c08e',hair:'#1a120a',belt:'#e0a83a'},
+  {kaftan:'#ece2c8',kaftanD:'#b0a488',bork:'#c94a35',band:'#e0a83a',fur:'#ffffff',pants:'#a8322a',boot:'#d89a2a',skin:'#f2c08e',hair:'#1a120a',belt:'#c94a35'},
+  {kaftan:'#ffe27a',kaftanD:'#c8962c',bork:'#f39a2c',band:'#ffffff',fur:'#fff6d0',pants:'#c46a1a',boot:'#8a4a14',skin:'#ffd8a8',hair:'#2a1a12',belt:'#ffffff'}],
+ hacivat:[{kaftan:'#3f6b2a',kaftanD:'#26431a',bork:'#f2ead6',band:'#5a8f3a',fur:'#f6eedc',pants:'#d8c49a',boot:'#a8322a',skin:'#f2c08e',hair:'#1a120a',belt:'#e0a83a'},
+  {kaftan:'#ece2c8',kaftanD:'#b0a488',bork:'#ffffff',band:'#3f6b2a',fur:'#ffffff',pants:'#5a8f3a',boot:'#a8322a',skin:'#f2c08e',hair:'#1a120a',belt:'#5a8f3a'},
+  {kaftan:'#ffe27a',kaftanD:'#c8962c',bork:'#fff6d0',band:'#f39a2c',fur:'#fff6d0',pants:'#c46a1a',boot:'#8a4a14',skin:'#ffd8a8',hair:'#2a1a12',belt:'#ffffff'}]};
+function karKim(o){return (o&&o.kar)||((typeof KAR!=='undefined'&&KAR)||'karagoz');}
+function karHead(p,hc){const s=p.skin,B=p.hair;
+ rrect(-0.6,hc+3.4,2.6,2.3,0.6);fs(shade(s,-0.18),null);
+ circ(0.6,hc,5.2);fs(rg(-0.8,hc-2.2,0.3,6.2,[shade(s,0.2),s,shade(s,-0.22)],0.6,hc));
+ ell(-2.6,hc+0.6,1.05,1.4);fs(shade(s,-0.1),OL,0.35);
+ // yuvarlak, dolgun kara sakal
+ g.beginPath();g.moveTo(-1.8,hc+1.2);g.quadraticCurveTo(-2.8,hc+6.8,1.8,hc+7.6);g.quadraticCurveTo(6.9,hc+7.4,6.6,hc+2.4);g.quadraticCurveTo(5.2,hc+3.7,4.2,hc+3.3);g.quadraticCurveTo(2.6,hc+4.5,1.1,hc+3.2);g.quadraticCurveTo(-0.2,hc+2.3,-1.8,hc+1.2);g.closePath();fs(lg(0,hc+1,0,hc+7.6,[shade(B,0.14),B]));
+ for(const [a,b] of [[0.2,hc+5.3],[2.6,hc+6.4],[4.9,hc+5.3]]){g.beginPath();g.arc(a,b,0.85,3.6,5.8);g.strokeStyle='rgba(255,255,255,0.2)';g.lineWidth=0.35;g.stroke();}
+ g.beginPath();g.moveTo(2.3,hc+2.9);g.quadraticCurveTo(4.7,hc+1.5,6.8,hc+2.6);g.quadraticCurveTo(4.6,hc+3.5,2.3,hc+2.9);g.closePath();fs(B,null);
+ // iri kara göz
+ ell(3.1,hc-0.3,1.8,2.05);fs('#fffaf2',OL,0.32);circ(3.65,hc-0.1,1.2);fs('#120a04',null);circ(4,hc-0.65,0.42);fs('#fff',null);
+ g.beginPath();g.moveTo(1.3,hc-2.6);g.quadraticCurveTo(3.2,hc-3.9,5.1,hc-2.5);g.strokeStyle=B;g.lineWidth=0.95;g.lineCap='round';g.stroke();
+ circ(5.95,hc+0.9,1.25);fs(rg(5.6,hc+0.5,0.1,1.35,[shade(s,0.12),shade(s,-0.16)]),OL,0.3);
+ ell(1.3,hc+1.7,0.9,0.5);g.fillStyle='rgba(230,100,90,0.35)';g.fill();
+ // işlik: yuvarlak tepeli kırmızı başlık, altın bant, arkaya yatık
+ g.save();g.translate(0.4,hc-2.4);g.rotate(-0.14);
+ g.beginPath();g.moveTo(-5.2,0.3);g.quadraticCurveTo(-6.6,-8,0,-9);g.quadraticCurveTo(6.4,-8.2,5.4,0);g.closePath();fs(lg(-5,-8,5,0,[shade(p.bork,0.22),p.bork,shade(p.bork,-0.3)]));
+ for(const k of [-2.6,0,2.6]){g.beginPath();g.moveTo(k*0.9,-0.6);g.quadraticCurveTo(k*1.15,-5,k*0.45,-8.4);g.strokeStyle='rgba(0,0,0,0.2)';g.lineWidth=0.4;g.stroke();}
+ rrect(-5.7,-1.5,11.6,2.3,1);fs(lg(0,-1.5,0,0.8,[shade(p.band,0.18),shade(p.band,-0.22)]),OL,0.35);
+ circ(0.2,-9,0.95);fs(p.band,OL,0.3);
+ g.restore();}
+function hacHead(p,hc){const s=p.skin,B=p.hair;
+ rrect(-0.6,hc+3.4,2.6,2.3,0.6);fs(shade(s,-0.18),null);
+ ell(0.7,hc+0.2,5,5.3);fs(rg(-0.8,hc-2.2,0.3,6.2,[shade(s,0.2),s,shade(s,-0.22)],0.6,hc));
+ ell(-2.5,hc+0.6,1,1.35);fs(shade(s,-0.1),OL,0.35);
+ // sivri sakal
+ g.beginPath();g.moveTo(-0.2,hc+2.8);g.quadraticCurveTo(0.6,hc+6.2,3.6,hc+10.2);g.quadraticCurveTo(5,hc+6,5.8,hc+3.1);g.quadraticCurveTo(4,hc+4.1,2.3,hc+3.7);g.quadraticCurveTo(1,hc+3.5,-0.2,hc+2.8);g.closePath();fs(lg(0,hc+3,2,hc+10,[shade(B,0.14),B]));
+ ln(2.4,hc+5,3.4,hc+8.6,'rgba(255,255,255,0.18)',0.3);
+ // ince, uçları kıvrık bıyık
+ g.beginPath();g.moveTo(2.6,hc+2.7);g.quadraticCurveTo(5,hc+2.4,6.4,hc+1.1);g.quadraticCurveTo(7,hc+0.4,6.5,hc+0.2);g.strokeStyle=B;g.lineWidth=0.62;g.lineCap='round';g.stroke();
+ // badem göz, yarı kapalı kapak (kendinden emin)
+ ell(3.15,hc-0.1,1.3,1.15);fs('#fffaf2',OL,0.3);ell(3.55,hc,0.68,0.88);fs('#2a1608',null);circ(3.8,hc-0.35,0.28);fs('#fff',null);
+ g.beginPath();g.ellipse(3.15,hc-0.1,1.35,1.2,0,3.3,6.1);g.lineTo(3.15,hc-0.6);g.closePath();g.fillStyle=shade(s,-0.12);g.fill();
+ g.beginPath();g.moveTo(1.7,hc-2.4);g.quadraticCurveTo(3.4,hc-3.6,5,hc-2.9);g.strokeStyle=B;g.lineWidth=0.5;g.stroke();
+ // uzun sivri burun
+ g.beginPath();g.moveTo(5,hc-0.9);g.quadraticCurveTo(7.6,hc+1.4,7.2,hc+1.9);g.quadraticCurveTo(6.2,hc+2.2,5.3,hc+1.8);g.closePath();fs(lg(5,hc,7,hc+2,[s,shade(s,-0.14)]),OL,0.3);
+ ell(1.4,hc+1.8,0.85,0.45);g.fillStyle='rgba(230,100,90,0.3)';g.fill();
+ // uzun kavuk: krem keçe, yeşil sarık
+ g.save();g.translate(0.5,hc-3);g.rotate(-0.08);
+ rrect(-3.3,-10.9,7,10.4,2.6);fs(lg(-3.5,0,3.9,0,[shade(p.bork,0.1),p.bork,shade(p.bork,-0.24)]));
+ ln(0.2,-10.5,0.2,-2.6,'rgba(0,0,0,0.1)',0.5);
+ ell(0.2,-1,4.9,2.8);fs(lg(0,-3.8,0,1.8,[shade(p.band,0.22),p.band,shade(p.band,-0.3)]));
+ for(let k=0;k<4;k++){g.beginPath();g.ellipse(0.2,-1.6+k*0.55,4.6-k*0.3,1.5,0,0.3+k*0.6,1.9+k*0.6);g.strokeStyle='rgba(255,255,255,0.28)';g.lineWidth=0.35;g.stroke();}
+ g.restore();}
 function drawAlp(x,y,face,o){ // x,y: ayak ortası (dünya), o:{pal,big,anim,vx,air,throwT,dying,sit}
- const p=ALP_PAL[o.pal||0],t=o.anim||0,mv=Math.abs(o.vx||0)>0.2,air=o.air;
+ const kk=karKim(o),HC=kk==='hacivat',p=KAR_PAL[kk][o.pal||0],t=o.anim||0,mv=Math.abs(o.vx||0)>0.2,air=o.air;
  g.save();g.translate(x,y);g.scale(face,1);if(!o.big)g.scale(0.74,0.68);
  const bob=(!air&&mv)?-Math.abs(Math.sin(t))*0.9:0,hip=-9+bob,tH=7.4,sh=hip-tH,hc=sh-4.6;
  let fa,ba;if(o.sit){fa=-1.3;ba=-1.1;}else if(air){fa=-0.85;ba=0.5;}else if(mv){fa=-Math.sin(t)*0.75;ba=Math.sin(t)*0.75;}else{fa=-0.05;ba=0.1;}
  alpLeg(p,-1.1,hip,ba,9,false);
  const sw=(!air&&mv)?Math.sin(t)*0.65:0.25;g.save();g.translate(-1.6,sh+1.3);g.rotate(0.25+sw);cap(0,0,0,5,1.35);fs(p.kaftanD);circ(0,5.6,1.15);fs(shade(p.skin,-0.12));g.restore();
  // kaftan (etekli)
- g.beginPath();g.moveTo(-3.9,sh+1.6);g.quadraticCurveTo(-4.2,sh-0.3,-1.6,sh);g.lineTo(2.4,sh);g.quadraticCurveTo(4.2,sh-0.2,4,sh+1.6);g.lineTo(4.8,hip+3);g.lineTo(-4.6,hip+3);g.closePath();fs(lg(-4,sh,3,hip+3,[shade(p.kaftan,0.2),p.kaftan,shade(p.kaftan,-0.24)]));
+ g.beginPath();g.moveTo(-3.9,sh+1.6);g.quadraticCurveTo(-4.2,sh-0.3,-1.6,sh);g.lineTo(2.4,sh);g.quadraticCurveTo(4.2,sh-0.2,4,sh+1.6);g.lineTo(HC?5.4:4.8,hip+(HC?5.2:3));g.lineTo(HC?-5.2:-4.6,hip+(HC?5.2:3));g.closePath();fs(lg(-4,sh,3,hip+3,[shade(p.kaftan,0.2),p.kaftan,shade(p.kaftan,-0.24)]));
  ln(1.4,sh+0.4,1.8,hip+2.8,p.band,0.5);for(let k=0;k<3;k++){ln(-0.2,sh+1.6+k*1.6,2.6,sh+1.6+k*1.6,p.band,0.35);}
  rrect(-4.1,hip-1.8,8.4,1.9,0.6);fs(p.belt,OL,0.3);rrect(1,hip-2,1.8,2.3,0.4);fs('#fff3c0',OL,0.25);
  alpLeg(p,0.9,hip,fa,9,true);
- alpHead(p,hc);
+ if(HC){g.beginPath();g.moveTo(-5.2,hip+5.2);g.lineTo(5.4,hip+5.2);g.lineTo(4.8,hip+2.6);g.lineTo(-4.6,hip+2.6);g.closePath();fs(lg(0,hip+2.6,0,hip+5.2,[p.kaftan,shade(p.kaftan,-0.3)]),OL,0.4);}
+ (HC?hacHead:karHead)(p,hc);
  // ön kol (yumruk / atış)
  g.save();g.translate(1.4,sh+1.5);const ta=o.throwT>0?-1.25+(1-o.throwT/10)*1.2:(air?-1.6:(mv?-Math.sin(t)*0.55+0.1:0.35));g.rotate(ta);cap(0,0,0,5,1.45);fs(lg(-1.4,0,1.4,0,[shade(p.kaftan,0.12),shade(p.kaftan,-0.18)]));circ(0,5.7,1.3);fs(p.skin);g.restore();
  g.restore();}
@@ -350,7 +403,7 @@ drawIntro=function(){g=ctx;g.fillStyle=rg(W/2,H/2,10,W,['#2e1a0c','#0e0805']);g.
  {const [ww,ss]=wsOf(lvIdx);txt(t('world')+' '+ww+'-'+ss,W/2,40,'#f3d58a',14,'center',true);}txt(t('level')+' '+(lvIdx+1)+' / 1923',W/2,62,'#c9a46a',8,'center');txt(lv.name,W/2,78,'#fff8e8',10,'center',true);
  if(lv.bossX0)txt(t('yel'),W/2,93,'#ff8a6a',8,'center',true);if(lv.tulparOut)txt(t('gate'),W/2,150,'#8fd0ea',7,'center');
  const ax=W/2-30,ay=128;glow(ax+4,ay-8,14,'255,190,90',0.3);drawAlp(ax+4,ay,1,{pal:0,big:true,anim:0,vx:0,air:false});txt('× '+lives,ax+14,ay-14,'#fff8e8',9,'left',true);
- if(pl.mount)drawTulparHorse(W/2+18,ay-16,1,frame*0.1,'stand');txt('ALP '+String(score).padStart(6,'0'),W/2,ay+8,'#c9a46a',8,'center');
+ if(pl.mount)drawTulparHorse(W/2+18,ay-16,1,frame*0.1,'stand');txt(t('hero')+' '+String(score).padStart(6,'0'),W/2,ay+8,'#c9a46a',8,'center');
  txt('Bir Mr. Anduv! yapımıdır.',W/2,H-15,'#b89a70',7,'center');postFX('dusk');};
 drawEnding=function(){g=ctx;g.fillStyle=lg(0,0,0,H,['#2a1830','#a85a6a','#e98a58','#f8dca0']);g.fillRect(0,0,W,H);
  glow(W/2,150,70,'255,200,120',0.5);circ(W/2,150,26);fs(rg(W/2-6,144,1,28,['#fffbe8','#ffe2a0','#ffc070']),null);

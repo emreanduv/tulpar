@@ -16,16 +16,22 @@
 ## Türkçe
 
 **Kısa açıklama (Google Play, en fazla 80 karakter)**
-Kanatlı tayın Tulpar'a bin, ormandan bozkıra, demir dağa kadar zıpla!
+Karagöz ile Hacivat kanatlı Tulpar'a biniyor: 1923 bölümlük platform macerası!
 
 **Alt başlık (App Store, en fazla 30 karakter)**
 Tulpar'a bin, demir dağı aş
 
 **Uzun açıklama**
-Genç bir alp, gizemli bir tamga bloğundan çıkan kanatlı tay Tulpar'la tanışır. Birlikte Ötüken Ormanı'nın çam gölgelerinden Bozkır Rüzgârı'nın altın tepelerine, bulutların üstündeki Gök Katları'na, oradan da lavların kaynadığı Demir Dağ'ın derinliklerine uzanan 1923 bölümlük yola çıkarlar.
+Klasik bir zıpla-koş platform oyunu: Karagöz ile Hacivat, gizemli bir tamga bloğundan çıkan kanatlı tay Tulpar'a binip 1923 bölümlük yola çıkıyor. Kapadokya'nın peri bacalarından Pamukkale'nin bembeyaz travertenlerine, Van Gölü kıyısından Karadeniz yaylalarına, Ağrı Dağı'nın eteklerinden Isık Göl'e uzanan bir dünya haritası seni bekliyor.
+
+Karagöz'ü seç, daha hızlı koş; Hacivat'ı seç, daha yüksek zıpla ve Tulpar'la daha uzun süzül.
 
 Koş, zıpla, düşmanların üstüne bas, tamga bloklarına vur. Süre dolmadan tuğa ulaş; ne kadar yüksekten yakalarsan o kadar puan. Tulpar'ın sırtına zıpla. Zıplama tuşunu basılı tutunca kanatlarını açıp uçurumların üstünden süzülür, kementiyle önündeki düşmanı yakalar, dikenli düşmanların üstüne bile basar. Darbe yersen tay ürküp kaçar; birkaç saniye içinde üstüne zıplayamazsan uçup gider. Uçuruma düşerken Tulpar'ın sırtından sıçrayıp kendini kurtarabilirsin.
 
+• İki kahraman: hızlı Karagöz ya da yüksek zıplayan Hacivat
+• Dünya haritası: yollar, gizli patikalar, kale ve Kımız Otağı
+• Türkiye'nin ve Türk yurtlarının güzellikleri: Kapadokya, Pamukkale, Van Gölü, Karadeniz, Ağrı Dağı, Isık Göl
+• Rüzgârlı, karanlık, kendiliğinden kayan ve kuzgunlu bölümler
 • Kımız tası seni büyütür, tuğlaları kırarsın
 • Od kıvılcımı ile ateş fırlatırsın
 • Kut ışığı seni kısa süre dokunulmaz yapar
@@ -46,7 +52,10 @@ Koş, zıpla, düşmanların üstüne bas, tamga bloklarına vur. Süre dolmadan
 Bir Mr. Anduv! yapımıdır.
 
 **Anahtar kelimeler (App Store, en fazla 100 karakter)**
-tulpar,platform,piksel,retro,zıpla,alp,bozkır,tamga,macera,klasik,8bit,koşu
+tulpar,platform,karagöz,hacivat,zıpla,retro,kapadokya,macera,klasik,koşu,tamga
+
+**Yenilikler (1.1.0)**
+Karagöz ile Hacivat artık oyunun kahramanları: Karagöz daha hızlı koşar, Hacivat daha yüksek zıplar. Ana ekrandan ya da Ayarlar'dan seç.
 
 **Yenilikler (1.0.1)**
 İlk sürüm: 1923 bölüm, 4 dünya, Tulpar ile süzülme, Yelbegen savaşları; yol kenarında Mr. Anduv! oyunlarının çizimli tabelaları.
@@ -56,16 +65,22 @@ tulpar,platform,piksel,retro,zıpla,alp,bozkır,tamga,macera,klasik,8bit,koşu
 ## English
 
 **Short description (Google Play, max 80)**
-Ride Tulpar, the winged foal, and leap from forest to steppe to the iron mountain!
+Karagöz and Hacivat ride Tulpar, the winged foal, in a 1923-level platformer!
 
 **Subtitle (App Store, max 30)**
 Ride the winged foal
 
 **Full description**
-A young hero meets Tulpar, a winged foal hidden inside a mysterious tamga block. Together they set off on a 1923-level journey: from the pine shadows of the Ötüken Forest across the golden hills of the windy steppe, up to the Sky Realms above the clouds and deep into the lava-filled Iron Mountain.
+A classic run-and-jump platformer: Karagöz and Hacivat, the beloved duo of Turkish shadow theatre, ride Tulpar, a winged foal hidden inside a mysterious tamga block, on a 1923-level journey. A world map takes you from the fairy chimneys of Cappadocia and the white terraces of Pamukkale to Lake Van, the Black Sea highlands, Mount Ararat and Lake Issyk-Kul.
+
+Pick Karagöz to run faster, or Hacivat to jump higher and glide longer on Tulpar.
 
 Run, jump, stomp enemies and hit tamga blocks. Reach the standard before time runs out; the higher you grab it, the more points you earn. Jump onto Tulpar's back. Hold jump to glide over chasms on its wings, lasso the enemy in front of you, even stomp spiky foes. Take a hit and the foal gets spooked: jump back on within a few seconds or it flies away. Falling into a pit? Leap off Tulpar's back to save yourself.
 
+• Two heroes: speedy Karagöz or high-jumping Hacivat
+• World map with paths, secret trails, castles and the Kımız Yurt
+• Real places: Cappadocia, Pamukkale, Lake Van, the Black Sea, Mount Ararat, Issyk-Kul
+• Windy, dark, auto-scrolling and raven-filled levels
 • A bowl of kımız makes you grow and break bricks
 • The fire spark lets you throw fireballs
 • The light of Kut makes you briefly invincible
@@ -86,4 +101,7 @@ Run, jump, stomp enemies and hit tamga blocks. Reach the standard before time ru
 A Mr. Anduv! production.
 
 **Keywords (max 100)**
-tulpar,platformer,pixel,retro,jump,steppe,winged horse,adventure,classic,8bit,hero
+tulpar,platformer,karagoz,hacivat,jump,retro,cappadocia,winged horse,adventure,classic
+
+**What's new (1.1.0)**
+Karagöz and Hacivat are now the heroes: Karagöz runs faster, Hacivat jumps higher. Pick one on the title screen or in Settings.
