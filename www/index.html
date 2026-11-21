@@ -682,11 +682,11 @@ function karDegis(){KAR=KAR==='karagoz'?'hacivat':'karagoz';save.kar=KAR;persist
 on('bKar',karDegis);on('setKar',karDegis);
 on('setRate',()=>askRate());on('setTam',()=>tamEkrani(null));on('bTam',()=>tamEkrani(null));on('setRestore',async()=>{const ok=await tamGeriYukle();toast(ok?t('tamOk'):t('tamNone'));});
 on('tBuy',async()=>{const ok=await tamSatinAl();if(ok){toast(t('tamOk'));tamKapat(true);}});on('tRestore',async()=>{const ok=await tamGeriYukle();toast(ok?t('tamOk'):t('tamNone'));if(ok)tamKapat(true);});on('tLater',()=>tamKapat(false));on('setFeed',()=>feedback());
-on('setHelp',()=>{hide('ovSet');show('ovHelp');});
+let helpRet=null;on('setHelp',()=>{helpRet='ovSet';hide('ovSet');show('ovHelp');});
 on('setErase',()=>{if(!eraseArm){eraseArm=true;refreshUI();setTimeout(()=>{eraseArm=false;refreshUI();},4000);return;}try{localStorage.removeItem('tulpar_v1');}catch(e){}location.reload();});
 on('setOk',()=>{hide('ovSet');if(retTo){show(retTo);retTo=null;}});
 on('hReset',()=>{save.rh=[];persist();toast(t('guideReset'));});
-on('hOk',()=>{hide('ovHelp');if(retTo){show(retTo);retTo=null;}});
+on('hOk',()=>{hide('ovHelp');if(helpRet){show(helpRet);helpRet=null;}else if(retTo){show(retTo);retTo=null;}});
 on('wShare',()=>{const [w]=wsOf(lvIdx);shareGame(t('worldClear').replace('{w}',w));});on('wGo',()=>afterWin());
 on('rYes',()=>{askRate();goNext();});on('rIdea',()=>{feedback();goNext();});on('rLater',()=>goNext());
 /* ---------- giriş: klasik kumanda + klavye + oyun kolu (Legend Heads kumanda.js'den) ---------- */
@@ -712,7 +712,7 @@ function olay(tus){const kap=aktifKap();
  if(tus==='a'){if(!odak||!dugmeler(kap).includes(odak))return odakla(varsayilan(kap));odak.click();return;}
  if(tus==='b'||tus==='menu'){const q=GERI[kap.id];if(q){const g=kap.querySelector(q);if(g&&gorunur(g))g.click();}}}
 const kisa={};function bas(k,tus,v){if(!!kaynak[k][tus]===v)return;kaynak[k][tus]=v;if(v){kisa[tus]=true;kumandaIzi=true;initAudio();}}
-const KLAVYE={ArrowUp:'yukari',KeyW:'yukari',ArrowDown:'asagi',KeyS:'asagi',ArrowLeft:'sol',KeyA:'sol',ArrowRight:'sag',KeyD:'sag',Enter:'a',NumpadEnter:'a',Space:'a',KeyZ:'a',KeyK:'a',KeyX:'b',KeyJ:'b',Backspace:'b',Escape:'menu',KeyP:'menu'};
+const KLAVYE={ArrowUp:'yukari',KeyW:'yukari',ArrowDown:'asagi',KeyS:'asagi',ArrowLeft:'sol',KeyA:'sol',ArrowRight:'sag',KeyD:'sag',Enter:'a',NumpadEnter:'a',Space:'a',KeyZ:'a',KeyK:'a',KeyX:'b',ShiftLeft:'b',ShiftRight:'b',KeyJ:'b',Backspace:'b',Escape:'menu',KeyP:'menu'};
 addEventListener('keydown',e=>{const k=KLAVYE[e.code];if(!k)return;e.preventDefault();if(!e.repeat)bas('klavye',(aktifKap()&&e.code==='Escape')?'b':k,true);},true);
 addEventListener('keyup',e=>{const k=KLAVYE[e.code];if(!k)return;e.preventDefault();bas('klavye',k,false);if(e.code==='Escape')bas('klavye','b',false);},true);
 addEventListener('blur',()=>{for(const k in kaynak)for(const x in kaynak[k])kaynak[k][x]=false;});
