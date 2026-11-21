@@ -48,11 +48,11 @@ for loc in LOC:
 ar=api('GET',f'v1/appInfos/{IID}/ageRatingDeclaration')
 if ar:
     ARID=ar['data']['id']; cur=ar['data']['attributes']; new={}
-    BOOL={'advertising','gambling','lootBox','messagingAndChat','parentalControls','ageAssurance','healthOrWellnessTopics','unrestrictedWebAccess','userGeneratedContent','socialMedia','socialMediaAgeRestricted'}
+    BOOL={'advertising','gambling','lootBox','messagingAndChat','parentalControls','ageAssurance','healthOrWellnessTopics','unrestrictedWebAccess','userGeneratedContent','socialMedia','socialMediaAgeRestricted','datingAndRelationships','sharedLocation'}
     ATLA={'ageRatingOverride','ageRatingOverrideV2','koreaAgeRatingOverride','kidsAgeBand','developerAgeRatingInfoUrl','gracRatingClassificationNumber'}
     for k in cur:
         if k in ATLA: continue
-        new[k]=False if k in BOOL else 'NONE'
+        new[k]=False if (k in BOOL or isinstance(cur[k],bool)) else 'NONE'
     new['violenceCartoonOrFantasy']='INFREQUENT_OR_MILD'
     r=api('PATCH',f'v1/ageRatingDeclarations/{ARID}',{'data':{'type':'ageRatingDeclarations','id':ARID,'attributes':new}})
     if r is not None: ok('yaş: hafif çizgi film şiddeti')
