@@ -11,7 +11,7 @@ Fiyat (Mr. Anduv! kuralı G70, 17 Kasım 2026): **ücretsiz indir**, Dünya 1 ü
 
 ## Mr. Anduv!'un son adımları (anahtar / onay)
 1. **GitHub:** Depoda `ASC_KEY_P8` secret'ı (Malazgirt'teki Apple anahtarının aynısı).
-2. **App Store Connect:** Paid Apps sözleşmesi + banka/vergi bilgisi (bir kerelik) → "Yeni uygulama" Bundle ID `com.anduv.tulpar`, SKU `tulpar` → fiyat 0; Uygulama İçi Satın Alma → Tüketilmeyen → `com.anduv.tulpar.tamsurum`, 1,99 $ (inceleme ekran görüntüsü: Tam Sürüm ekranı).
+2. **App Store Connect:** Paid Apps sözleşmesi + banka/vergi bilgisi (bir kerelik) → "Yeni uygulama" Bundle ID `com.anduv.tulpar`, SKU `tulpar` → indirme ücretsiz; Uygulama İçi Satın Alma → Tüketilmeyen → `com.anduv.tulpar.tamsurum`, 1,99 $ (inceleme ekran görüntüsü: Tam Sürüm ekranı).
 3. **Google Play Console:** Ödeme profili (bir kerelik) → yeni uygulama "Tulpar", **Ücretli** → `.aab`'yi `imza-anahtari/tulpar-upload.jks` ile imzala ve Kapalı test'e yükle.
 4. **Steam:** Steam Direct ücreti (100 $) ödendiğinde gelen App ID ile "Masaüstü" iş akışını çalıştır.
 5. **Meta Horizon:** Geliştirici panelinde yeni 2D uygulama → Quest iş akışından çıkan APK'yı imzala ve yükle.
