@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script><script src="titresim.js"></script>
+<head><script src="ses-kurtarici.js"></script><script src="his.js"></script>
+<script src="titresim.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Karagöz ile Hacivat: Gök Yolu</title>
@@ -846,8 +847,8 @@ function bump(tx,ty){const ch=lv.g[ty][tx];const k=tx+','+ty;
  else if(ch==='B'){if(pl.size>0){lv.g[ty][tx]='.';score+=50;burst(tx*T+8,ty*T+8,['#a9542e','#5e2a14','#c8703e'],10,3);SFX.brk();}else{bumps[k]=8;SFX.bump();}}
  else SFX.bump();
  for(const e of ents){if(e.gone||e.flip||e.squash)continue;if((e.t==='a'||e.t==='d'||e.t==='b')&&Math.abs(e.y+e.h-ty*T)<3&&e.x<tx*T+T&&e.x+e.w>tx*T){killFlip(e);}}}
-function killFlip(e,pts=200){e.flip=true;e.vy=-3;e.vx=(Math.random()<.5?-1:1)*.8;SFX.stomp();addScore(pts,e.x,e.y);}
-function hurt(){if(pl.inv>0||pl.kut>0)return;
+function killFlip(e,pts=200){His.sars(.18);e.flip=true;e.vy=-3;e.vx=(Math.random()<.5?-1:1)*.8;SFX.stomp();addScore(pts,e.x,e.y);}
+function hurt(){if(pl.inv>0||pl.kut>0)return;His.olay('orta');
  if(pl.mount){pl.mount=false;const t={t:'tul',x:pl.x,y:pl.y+pl.h-14,w:14,h:14,vx:-pl.face*1.8,vy:-2,st:'loose',timer:300,grace:40,active:true,anim:0,face:-pl.face};ents.push(t);setBox();pl.inv=90;SFX.hurt();return;}
  if(pl.size>0){pl.size=0;setBox();pl.inv=120;SFX.hurt();return;}
  die();}
@@ -859,7 +860,7 @@ function eat(e){e.gone=true;tone(260,.12,'square',.07,-120);
  else if(e.t==='oneup'){lives++;SFX.oneup();parts.push({x:e.x,y:e.y,vx:0,vy:-.6,life:50,c:'#8fe07a',s:0,txt:'1UP',ng:1});}
  else if(e.t==='cpop'){addCoin();SFX.coin();}
  else{addScore(200,e.x,e.y);addCoin();}}
-function die(){if(state!=='play')return;state='dying';stateT=0;pl.vy=-5;pl.mount=false;musOn=false;SFX.die();}
+function die(){if(state!=='play')return;His.olay('buyuk');state='dying';stateT=0;pl.vy=-5;pl.mount=false;musOn=false;SFX.die();}
 
 function gimTick(){const g=lv.gim;if(!g)return;lv.gimT=(lv.gimT||0)+1;
  if(!seen(g)&&!coachOn&&lv.gimT>30){showTip(g);return;}
@@ -942,7 +943,7 @@ function collide(e){
  case'oneup':if(e.rise>0)return;e.gone=true;lives++;SFX.oneup();parts.push({x:e.x,y:e.y,vx:0,vy:-.6,life:50,c:'#8fe07a',s:0,txt:'1UP',ng:1});return;
  case'E':
   if(e.flip)return;
-  if(pl.vy>0&&pl.y+pl.h-e.y<14){if(e.inv<=0){e.hp--;e.inv=70;shake=14;SFX.boss();burst(e.x+14,e.y,['#8a9a72','#fff6d0','#e0b048'],14,3);if(e.hp<=0){e.flip=true;e.vy=-4;lv.goalOpen=true;lv.bossFight=false;addScore(5000,e.x,e.y);setTimeout(()=>SFX.power(),300);}}pl.vy=-6.5;pl.jh=0;return;}
+  if(pl.vy>0&&pl.y+pl.h-e.y<14){if(e.inv<=0){e.hp--;e.inv=70;shake=14;His.dur(.08);SFX.boss();burst(e.x+14,e.y,['#8a9a72','#fff6d0','#e0b048'],14,3);if(e.hp<=0){e.flip=true;e.vy=-4;lv.goalOpen=true;lv.bossFight=false;addScore(5000,e.x,e.y);setTimeout(()=>SFX.power(),300);}}pl.vy=-6.5;pl.jh=0;return;}
   hurt();return;
  case'rock':hurt();e.gone=true;return;
  case'pd':hurt();return;
@@ -1378,7 +1379,7 @@ function drawKandil(c){if(!lv||lv.gim!=='karanlik')return;const x0=Math.floor(c/
  const fl=1+Math.sin(frame*.3+tx)*.15;ctx.fillStyle='rgba(255,200,90,.35)';ctx.beginPath();ctx.arc(x,y,7*fl,0,7);ctx.fill();ctx.fillStyle='#ffb347';ctx.beginPath();ctx.ellipse(x,y,1.8,3.2*fl,0,0,7);ctx.fill();ctx.fillStyle='#fff6c0';ctx.beginPath();ctx.ellipse(x,y+.6,.9,1.6,0,0,7);ctx.fill();}}
 function drawGimBadge(){if(!lv||!lv.gim||state!=='play')return;const tt=lv.gimT||0;if(tt>260)return;const a=Math.min(1,(260-tt)/40,tt/20);ctx.save();ctx.globalAlpha=a;const s=t('g_'+lv.gim);ctx.font='800 7px '+FONT;const w=ctx.measureText(s).width+16;R(W/2-w/2,VH-24,w,14,'rgba(28,19,13,.85)');R(W/2-w/2,VH-24,w,1,'#e0b048');txt(s,W/2,VH-21,'#f4ecd8',7,'center',true);ctx.restore();}
 function drawIris(){const tr=lv&&lv.trans;if(!tr)return;const t=tr.t,p=t<22?1-t/22:(t-22)/24;const cx=pl.x+pl.w/2-cam,cy=pl.y+pl.h/2,r=Math.max(0,p)*Math.hypot(W,H);ctx.save();ctx.fillStyle='#000';ctx.beginPath();ctx.rect(-10,-H,W+20,H*3);ctx.moveTo(cx+r,cy);ctx.arc(cx,cy,r,0,Math.PI*2,true);ctx.fill('evenodd');ctx.restore();}
-function drawWorld(){const c=Math.round(cam);drawTop(c);ctx.save();ctx.translate(0,VH-H);if(shake>0)ctx.translate(Math.round((Math.random()-.5)*4),Math.round((Math.random()-.5)*3));
+function drawWorld(){const c=Math.round(cam);drawTop(c);ctx.save();ctx.translate(0,VH-H);if(shake>0||His.travma()>0){const _o=His.ofsetDeger(shake,20,5);ctx.translate(Math.round(_o.x),Math.round(_o.y));}
  drawLevelBG(c);drawBushes(c);for(const d of lv.deco)drawDeco(d,c);
  const x0=Math.max(0,Math.floor(c/T)),x1=Math.min(lv.w-1,x0+W/T+1);
  for(let ty=0;ty<12;ty++)for(let tx=x0;tx<=x1;tx++){const ch=lv.g[ty][tx];if(ch==='.')continue;const b=bumps[tx+','+ty];drawTile(ch,tx,ty,tx*T-c,ty*T-(b?Math.sin((8-b)/8*Math.PI)*5:0));}
@@ -1858,7 +1859,7 @@ drawDeco=function(d,c){if(d.t!=='board')return _drawDecoEski(d,c);g=ctx;
 /* ---------- loop ---------- */
 let acc=0,last=performance.now();
 function loop(now){requestAnimationFrame(loop);girisTick();let dt=now-last;last=now;if(dt>100)dt=100;acc+=dt;
- while(acc>=1000/60){acc-=1000/60;if(!uiPaused()){update();updParts();}}
+ while(acc>=1000/60){acc-=1000/60;if(!uiPaused()&&!His.durdu()){update();updParts();}}
  draw();musicTick();}
 // test/önizleme: bir dünya müziğini sessizce işler (mağaza videosu ve kontrol için)
 async function songDemo(k,secs=12){const oc=new OfflineAudioContext(1,44100*secs,44100);const sAC=AC,sM=master,sL=LEADBUS,sN=NOISE;AC=oc;master=oc.createGain();master.gain.value=.5;master.connect(oc.destination);LEADBUS=null;NOISE=null;
