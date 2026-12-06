@@ -1,0 +1,138 @@
+[
+{
+"ad": "kanca",
+"bar": 2,
+"lv": 12,
+"kar": "karagoz",
+"binik": 1,
+"kosu": 1,
+"once": 150,
+"nk": 191
+},
+{
+"ad": "karagoz",
+"bar": 1,
+"lv": 0,
+"kar": "karagoz",
+"kosu": 1,
+"once": 150,
+"nk": 102
+},
+{
+"ad": "hacivat",
+"bar": 1,
+"lv": 16,
+"kar": "hacivat",
+"once": 60,
+"nk": 102,
+"x0": 60
+},
+{
+"ad": "suzul",
+"bar": 2,
+"lv": 24,
+"kar": "karagoz",
+"binik": 1,
+"once": 60,
+"nk": 191,
+"x0": 40
+},
+{
+"ad": "van",
+"bar": 1,
+"lv": 8,
+"kar": "hacivat",
+"binik": 1,
+"once": 160,
+"nk": 102
+},
+{
+"ad": "agri",
+"bar": 1,
+"lv": 20,
+"kar": "karagoz",
+"once": 60,
+"nk": 102,
+"x0": 60,
+"binik": 1
+},
+{
+"ad": "isikgol",
+"bar": 1,
+"lv": 32,
+"kar": "hacivat",
+"once": 60,
+"nk": 102,
+"x0": 60
+},
+{
+"ad": "gece",
+"bar": 1,
+"lv": 28,
+"kar": "karagoz",
+"binik": 1,
+"once": 160,
+"nk": 102
+},
+{
+"ad": "magara",
+"bar": 1,
+"lv": 1,
+"kar": "karagoz",
+"kosu": 1,
+"once": 170,
+"nk": 102
+},
+{
+"ad": "gok",
+"bar": 1,
+"lv": 2,
+"kar": "hacivat",
+"binik": 1,
+"once": 40,
+"nk": 102
+},
+{
+"ad": "kale",
+"bar": 2,
+"lv": 3,
+"kar": "karagoz",
+"x0": 140,
+"once": 40,
+"nk": 191
+},
+{
+"ad": "harita",
+"bar": 1,
+"ekran": "harita",
+"harita": [
+3,
+2
+],
+"once": 40,
+"nk": 102
+},
+{
+"ad": "kumanda",
+"bar": 2,
+"ekran": "kumanda",
+"lv": 12,
+"kar": "hacivat",
+"binik": 1,
+"kosu": 1,
+"once": 150,
+"w": 390,
+"h": 844,
+"dsf": 2.7692,
+"nk": 191
+},
+{
+"ad": "son",
+"bar": 3,
+"lv": 36,
+"kar": "karagoz",
+"binik": 1,
+"once": 160,
+"nk": 280
+}
+]
