@@ -27,3 +27,4 @@ BildirimOrtak.kur({
   kayitAnahtari: /^tulpar_v1$/,
   renk: { zemin: '#1d1830', yazi: '#f8f4ea', vurgu: '#f0c048' }
 });
+if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'tulpar', dil: () => { try { return (JSON.parse(localStorage.getItem('tulpar_v1') || '{}').lang) === 'en' ? 'en' : 'tr'; } catch (e) { return 'tr'; } }, menuDugmesi: '#bSet', ayarSatiri: '#setHelp', renk: { zemin: '#1d1830', yazi: '#f8f4ea', vurgu: '#f0c048' } });
