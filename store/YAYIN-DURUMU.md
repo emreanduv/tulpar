@@ -18,3 +18,4 @@
 - Ortak pano: TULPAR → KARAGÖZ İLE HACİVAT (kaptan-mecit, legend-heads, kervan-yolu, yokus-yolu, demir-kagni, vitrinler, yasam-rehberi, vitrin sitesi).
 - Üretim için: en az 12 test kullanıcısı, 14 gün kapalı test. Play'de yayına çıkınca vitrin.js URUNLER'e Play paketi.
 - CI imzası için PLAY_KEYSTORE_B64 / PLAY_KEYSTORE_PASS sırları repoya eklenmeli (anahtar Emre'nin Mac'inde: Belgeler/tulpar/imza-anahtari).
+- 12 Aralık 2026: Testers Community'ye gönderildi (Starter, 15 testçi, 1 kredi; kalan 3 Starter kredisi). Katılım bağlantısı https://play.google.com/apps/testing/com.anduv.tulpar; Play incelemesi bitince testçiler başlar (16 günlük takvim).
