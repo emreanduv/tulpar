@@ -6,3 +6,12 @@
 - 22 Kasım 2026: Mağaza sayfasında "Dil: İngilizce" görünüyordu (Türkçe sayfa metinleri yerinde, ama derleme yalnız İngilizce bildiriyordu). Info.plist'e CFBundleLocalizations (tr, en) ve projeye tr bölgesi eklendi; sonraki sürümle "Türkçe, İngilizce" görünecek.
 - 22 Kasım 2026: Apple onayladı, yayında. Mağaza: https://apps.apple.com/app/id6836176481
 - 22 Kasım 2026: 1.1.1 (build 9) incelemeye gönderildi: Yelbegen kalesi kapısı düzeltmesi (eşinin bulduğu hata), Türkçe dil bildirimi, ses koruyucu. Emre TestFlight'ta denedi, onayladı.
+
+## 12 Aralık 2026 — Google Play kapalı testi başlatıldı
+- Play uygulaması: "Karagöz ile Hacivat: Gök Yolu" (en-US "Karagoz & Hacivat: Sky Road"), paket com.anduv.tulpar, varsayılan dil tr-TR, Oyun → Aksiyon; etiketler Platform, Arcade, Aksiyon-macera, Macera Oyunları, Koşucu.
+- Uygulama içeriği: gizlilik politikası (vitrin), reklam yok, veri toplanmıyor/paylaşılmıyor, hedef kitle 13+, IARC: PEGI 3, ESRB Everyone, USK 6, ClassInd 14 (kuzgunlar gerçek hayvan sayıldı), dijital satın alma: Tam Sürüm (ganimet kutusu yok).
+- Mağaza girişi TR + EN; görseller store/play/ (ekran görüntüleri 2:1'e zemin rengiyle genişletildi, öne çıkan görsel alfasız).
+- Kapalı test (Alpha): 1.1.3 (sürüm kodu 1), imzalı AAB builds/android/gokyolu-1.1.3-imzali.aab, 178 ülke + dünyanın geri kalanı, test kullanıcıları Google Grubu testers-community@googlegroups.com, geri bildirim emreanduvart@gmail.com. 18 değişiklikle Google incelemesine gönderildi.
+- Dahili test: "Mr. Anduv! Testçiler" listesi işaretli.
+- Üretim için: en az 12 test kullanıcısı, 14 gün kapalı test. Sonra: Play IAP com.anduv.tulpar.tamsurum (1,99 $), vitrin.js URUNLER'e Play paketi.
+- CI imzası için PLAY_KEYSTORE_B64 / PLAY_KEYSTORE_PASS sırları repoya eklenmeli (anahtar Emre'nin Mac'inde: Belgeler/tulpar/imza-anahtari).
