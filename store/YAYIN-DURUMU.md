@@ -13,5 +13,8 @@
 - Mağaza girişi TR + EN; görseller store/play/ (ekran görüntüleri 2:1'e zemin rengiyle genişletildi, öne çıkan görsel alfasız).
 - Kapalı test (Alpha): 1.1.3 (sürüm kodu 1), imzalı AAB builds/android/gokyolu-1.1.3-imzali.aab, 178 ülke + dünyanın geri kalanı, test kullanıcıları Google Grubu testers-community@googlegroups.com, geri bildirim emreanduvart@gmail.com. 18 değişiklikle Google incelemesine gönderildi.
 - Dahili test: "Mr. Anduv! Testçiler" listesi işaretli.
-- Üretim için: en az 12 test kullanıcısı, 14 gün kapalı test. Sonra: Play IAP com.anduv.tulpar.tamsurum (1,99 $), vitrin.js URUNLER'e Play paketi.
+- Play Tam Sürüm: com.anduv.tulpar.tamsurum (satın alma seçeneği tam-surum) 1,99 $ / 119,99 ₺ / 2,19 €, 176 ülke, etkin.
+- App Store 1.1.3 yayında (READY_FOR_SALE), SON-SURUM 1.1.3.
+- Ortak pano: TULPAR → KARAGÖZ İLE HACİVAT (kaptan-mecit, legend-heads, kervan-yolu, yokus-yolu, demir-kagni, vitrinler, yasam-rehberi, vitrin sitesi).
+- Üretim için: en az 12 test kullanıcısı, 14 gün kapalı test. Play'de yayına çıkınca vitrin.js URUNLER'e Play paketi.
 - CI imzası için PLAY_KEYSTORE_B64 / PLAY_KEYSTORE_PASS sırları repoya eklenmeli (anahtar Emre'nin Mac'inde: Belgeler/tulpar/imza-anahtari).
