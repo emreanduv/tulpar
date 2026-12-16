@@ -1,4 +1,13 @@
-# Tulpar
+# Karagöz ile Hacivat: Gök Yolu
+
+<!-- mr-anduv:bas -->
+> **Kanatlı at Tulpar'la 1923 bölümlük platform macerası. iOS ve Android.**
+>
+> [App Store](https://apps.apple.com/tr/app/id6836176481) · [Gizlilik](https://emreanduv.github.io/tulpar/gizlilik.html) · [Bütün oyunlarımız](https://emreanduv.github.io/)
+>
+> Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm), reklamsız. *Bir Mr. Anduv! yapımıdır.*
+<!-- mr-anduv:son -->
+
 
 Piksel grafikli, yandan görünümlü platform oyunu. Genç bir alp, kanatlı tay Tulpar'la birlikte Ötüken Ormanı'ndan Bozkır'a, oradan Demir Dağ'a uzanan yola çıkar. 1923 bölüm: ilk 3 bölüm el yapımı, 4–1923 arası bölüm üreticiyle (4 dünya, her 25 bölümde Yelbegen). Reklamsız, internetsiz, veri toplamaz. Fiyat: 1,99 $.
 
