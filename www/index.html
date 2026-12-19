@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js?v=5"></script><script src="his.js"></script>
+<head><script src="ses-kurtarici.js?v=5"></script><script src="web-kilit.js"></script><script src="his.js"></script>
 <script src="titresim.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -623,14 +623,16 @@ const TAM_URUN='com.anduv.tulpar.tamsurum';
 const tamSinir=()=>{if(!save.sinir23){save.sinir23=23*Math.max(1,Math.ceil((save.unlocked||1)/23));persist();}return save.sinir23;};
 const satisVar=()=>(native&&['ios','android'].includes(CAP.getPlatform&&CAP.getPlatform())&&!isQuest)||!!window.__TAM_TEST;
 const NP=()=>CAP&&CAP.Plugins&&CAP.Plugins.NativePurchases;
-const tamMi=()=>!satisVar()||!!save.tam;
+/* web (başka bilgisayar, Emre 19 Aralık 2026): 23 kuralı geçerli, satın alma yok; kilit ekranı mağaza ve MrAnduvOS bağlantılı (web-kilit.js) */
+const WEBK=()=>!!(window.WebKilit&&WebKilit.var());
+const tamMi=()=>!(satisVar()||WEBK())||!!save.tam;
 const tamAlinabilir=()=>satisVar()&&!save.tam;
 function tamAc(neden){save.tam=true;save.tamNeden=save.tamNeden||neden;persist();refreshUI();}
 let tamSonra=null,tamVaz=null,tamFiyat='';
 async function tamFiyatOku(){if(!satisVar()||!NP())return'';try{const r=await NP().getProducts({productIdentifiers:[TAM_URUN],productType:'inapp'});return(r&&r.products&&r.products[0]&&r.products[0].priceString)||'';}catch(e){return'';}}
 async function tamSatinAl(){if(!NP())return false;try{const r=await NP().purchaseProduct({productIdentifier:TAM_URUN,productType:'inapp',quantity:1});if(r&&r.transactionId){tamAc('satin');return true;}}catch(e){}return false;}
 async function tamGeriYukle(){if(!NP())return false;try{try{await NP().restorePurchases();}catch(e){}const r=await NP().getPurchases({productType:'inapp'});const v=((r&&r.purchases)||[]).some(p=>p.productIdentifier===TAM_URUN&&(p.purchaseState===undefined||p.purchaseState==='PURCHASED'||p.purchaseState==='1'||p.purchaseState===1));if(v){tamAc('geri-yukle');return true;}}catch(e){}return false;}
-function tamEkrani(sonra,bolumSonu,vazgec){tamSonra=sonra||null;tamVaz=vazgec||null;$('tamTxt').textContent=bolumSonu?t('tamTxtEnd').replace('{n}',tamSinir()):t('tamTxt');$('tBuy').textContent=t('tamBuy')+(tamFiyat?' · '+tamFiyat:'');show('ovTam');
+function tamEkrani(sonra,bolumSonu,vazgec){if(WEBK()){WebKilit.ac({n:tamSinir(),dil:LANG,ios:'6836176481',sonra:vazgec||null});return;}tamSonra=sonra||null;tamVaz=vazgec||null;$('tamTxt').textContent=bolumSonu?t('tamTxtEnd').replace('{n}',tamSinir()):t('tamTxt');$('tBuy').textContent=t('tamBuy')+(tamFiyat?' · '+tamFiyat:'');show('ovTam');
  tamFiyatOku().then(p=>{if(p){tamFiyat=p;$('tBuy').textContent=t('tamBuy')+' · '+p;}});}
 function tamKapat(acildi){hide('ovTam');const s=tamSonra,v=tamVaz;tamSonra=null;tamVaz=null;if(acildi&&s)s();else if(!acildi&&v)v();}
 const canRate=()=>native&&!isQuest&&!!(CAP.Plugins&&CAP.Plugins.InAppReview);
