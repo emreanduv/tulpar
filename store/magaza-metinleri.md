@@ -7,7 +7,7 @@
 - Paket / Bundle ID: `com.anduv.tulpar` · Steam masaüstü: `com.anduv.tulpar.desktop` · Quest: `com.anduv.tulpar.quest`
 - Geliştirici adı (mağazada görünen): **Mr. Anduv!**
 - Kategori: Oyun → Platform / Aksiyon (ikincil: Macera)
-- **Fiyat: Ücretsiz indir, ilk 23 bölüm ücretsiz oynanır; devamı uygulama içi tek seferlik Tam Sürüm 1,99 $** (App Store, Google Play; Steam ve Meta Horizon'da da aynı düzen kurulacak). Reklam yok.
+- **Fiyat: Ücretsiz indir, ilk 38 bölüm ücretsiz oynanır; devamı uygulama içi tek seferlik Tam Sürüm 1,99 $** (App Store, Google Play; Steam ve Meta Horizon'da da aynı düzen kurulacak). Reklam yok.
 - Yaş sınıflandırması: Çizgi film tarzı, kansız. Düşmanın üstüne basılır, düşman yassılır. Beklenen: PEGI 3–7, ESRB Everyone, Apple 4+/9+
 - Veri toplama: Yok (ilerleme yalnızca cihazda saklanır)
 - Dil: Türkçe ve İngilizce (açılışta sorulur)
