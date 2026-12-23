@@ -615,7 +615,7 @@ refreshUI=(f=>function(){f.apply(this,arguments);try{sigdir();}catch(e){}})(refr
  $('setLang').textContent=t('langBtn');$('setSound').textContent=save.sound?t('soundOn'):t('soundOff');$('setDisMz').hidden=true;$('setAuto').textContent=save.auto?t('autoOn'):t('autoOff');{const kt='‹\uFE0E '+t('karBtn')+karAd()+' ›\uFE0E';$('bKar').textContent=kt;$('setKar').textContent=t('karBtn')+karAd()+' · '+t('karD_'+KAR);}
  $('setErase').textContent=eraseArm?t('eraseSure'):t('erase');
  $('setRate').hidden=!canRate();
- $('helpList').innerHTML=TIP_ORDER.map(k=>`<div class="it">${TIPS[LANG][k]}</div>`).join('');
+ $('helpList').innerHTML=TIP_ORDER.map(k=>`<div class="it">${TIPS[LANG][k]}</div>`).join('')+`<div class="it"><b>${LANG==='tr'?'Lisanslar ve kaynaklar':'Licences and sources'}</b><br>${LANG==='tr'?'Çizimler, müzik ve sesler kodla bizim yaptığımız; yazı tipleri Bungee ve Rubik (SIL OFL); uygulama simgesi yapay zekâ üretimi (ElevenLabs); Capacitor (MIT).':'Art, music and sounds are made in code by us; fonts Bungee and Rubik (SIL OFL); app icon AI-generated (ElevenLabs); Capacitor (MIT).'}</div>`;
  const [sw,ss]=wsOf(titleSel);$('selLbl').textContent=`${t('worldW')} ${sw}-${ss}  ·  ${titleSel+1} / 1923`;$('selName').textContent=levelName(titleSel);
 }
 /* ---------- platform ---------- */
