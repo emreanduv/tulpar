@@ -3,7 +3,7 @@
 > Ad değişikliği (21 Kasım 2026): "Tulpar" adı oyun yazılımı sınıfında (Nice 09) Fokus Bilgisayar adına tescilli (TÜRKPATENT 2022/105250 ve öncekiler). Ürün adı bu yüzden "Karagöz ile Hacivat: Gök Yolu"; kanatlı at oyunun içinde Tulpar adıyla (destan karakteri) yaşar. Paket kimliği com.anduv.tulpar değişmez.
 
 ## Temel bilgiler
-- Uygulama adı: **Karagöz ile Hacivat: Gök Yolu** (İngilizce: Karagoz & Hacivat: Sky Road); ana ekran adı: Karagöz Hacivat
+- Uygulama adı: **Karagöz ile Hacivat: Gök Yolu** (İngilizcede de aynı ad, Tek isim kuralı); ana ekran adı: Karagöz Hacivat
 - Paket / Bundle ID: `com.anduv.tulpar` · Steam masaüstü: `com.anduv.tulpar.desktop` · Quest: `com.anduv.tulpar.quest`
 - Geliştirici adı (mağazada görünen): **Mr. Anduv!**
 - Kategori: Oyun → Platform / Aksiyon (ikincil: Macera)
