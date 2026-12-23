@@ -19,3 +19,10 @@
 - Üretim için: en az 12 test kullanıcısı, 14 gün kapalı test. Play'de yayına çıkınca vitrin.js URUNLER'e Play paketi.
 - CI imzası için PLAY_KEYSTORE_B64 / PLAY_KEYSTORE_PASS sırları repoya eklenmeli (anahtar Emre'nin Mac'inde: Belgeler/tulpar/imza-anahtari).
 - 12 Aralık 2026: Testers Community'ye gönderildi (Starter, 15 testçi, 1 kredi; kalan 3 Starter kredisi). Katılım bağlantısı https://play.google.com/apps/testing/com.anduv.tulpar; Play incelemesi bitince testçiler başlar (16 günlük takvim).
+
+## 23 Aralık 2026 — Testers Community raporu işlendi, 1.1.12
+- Rapor (geri bildirim + üretim soruları) okundu, öneriler tek tek tartıldı. Uygulananlar: ilk açılışta 3 adımlı etkileşimli rehber (G159), Android geri tuşu sorusuz kapatmaz (G158, @capacitor/app), Ayarlar'da "Arkadaşına öner" (G160), ipucu kartı mola düğmesini kapatmıyor, açıklamalı mağaza görselleri TR + EN (P19, araclar/tanitim-gorselleri.py), kısa açıklamalar ASO için yenilendi. Alınmayan: paylaşım bağlantısı izleme (veri toplamıyoruz).
+- Google Play: 1.1.12 (sürüm kodu 9) elle imzalandı (CI sırrı yok), builds/android/gokyolu-1.1.12-imzali.aab, play-yukle ile alpha'ya; TR/EN mağaza girişi değişiklikleriyle birlikte incelemede.
+- App Store: 1.1.12 (build 21) TestFlight'ta; sürüm açıldı, metinler ve 4 set × 7 açıklamalı görsel yüklendi (asc-magaza). İncelemeye gönderim Emre'nin cihaz denemesinden sonra (ios-gonder surum=1.1.12 onay=EVET).
+- SON-SURUM 1.1.11 (App Store'da yayında).
+- Üretim başvurusu taslağı: store/uretim-basvurusu.md (14 gün ≈ 27 Aralık'ta dolar).
