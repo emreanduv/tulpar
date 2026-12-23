@@ -96,8 +96,13 @@ def yukle(locid,disp,files):
 for loc in LOC:
     lid=vlocs.get(loc)
     if not lid: continue
-    ok(f'{loc} iPhone: '+yukle(lid,'APP_IPHONE_67',sorted(glob.glob('store/screenshots-ios/iphone-6.9/*.png'))))
-    ok(f'{loc} iPad: '+yukle(lid,'APP_IPAD_PRO_3GEN_129',sorted(glob.glob('store/screenshots-ios/ipad-13/*.png'))))
+    # Açıklamalı tanıtım görselleri (store/tanitim/<cihaz>/<dil>) varsa onlar, yoksa eski ham ekran görüntüleri
+    def sec(cihaz):
+        d='en-US' if loc.startswith('en') else 'tr'
+        g=sorted(glob.glob(f'store/tanitim/{cihaz}/{d}/*.png'))
+        return g or sorted(glob.glob(f'store/screenshots-ios/{cihaz}/*.png'))
+    ok(f'{loc} iPhone: '+yukle(lid,'APP_IPHONE_67',sec('iphone-6.9')))
+    ok(f'{loc} iPad: '+yukle(lid,'APP_IPAD_PRO_3GEN_129',sec('ipad-13')))
 # Fiyat 0 (kural G70: indir ücretsiz, devamı Tam Sürüm)
 noktalar=[]; yol=f'v1/apps/{AID}/appPricePoints?filter[territory]=USA&limit=200'
 while yol:
