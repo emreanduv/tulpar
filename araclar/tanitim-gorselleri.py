@@ -21,11 +21,11 @@ SHOTS = [
   ("Kapadokya'dan Isık Göl'e", "Gizli patikalar, kaleler, Kımız Otağı"),
   ("From Cappadocia to Issyk-Kul", "Secret trails, castles and the Kumis Yurt")),
  ("04-pamukkale", "t.setKar('hacivat');t.startGame(16); setTimeout(()=>{t.pl.x=8*16;},2000)", True,
-  ("1923 bölüm, 4 dünya", "Açık hava, Yeraltı Yolu, Gök Katları, Demir Kale"),
-  ("1923 levels, 4 worlds", "Outdoors, underground, sky realms, iron castles")),
- ("05-karadeniz", "t.setKar('karagoz');t.startGame(20); setTimeout(()=>{t.pl.x=40*16; t.pl.y=60;},2000)", True,
   ("Bloklara vur, güçleri topla", "Kımız büyütür, kıvılcım ateş attırır, Kut korur"),
   ("Hit blocks, grab power-ups", "Kumis makes you grow, sparks throw fire, Kut protects")),
+ ("05-karadeniz", "t.setKar('karagoz');t.startGame(20); setTimeout(()=>{t.pl.x=40*16; t.pl.y=60;},2000)", True,
+  ("1923 bölüm, 4 dünya", "Açık hava, Yeraltı Yolu, Gök Katları, Demir Kale"),
+  ("1923 levels, 4 worlds", "Outdoors, underground, sky realms, iron castles")),
  ("06-orman", "t.startGame(0);" + BIN % (44, 137), True,
   ("Her bölümde 5 büyük tamga", "Beşini topla, bir can kazan"),
   ("5 great tamgas in every level", "Collect all five for an extra life")),
@@ -35,7 +35,7 @@ SHOTS = [
 ]
 # cihaz: (son genişlik, son yükseklik, oyun karesinin CSS ölçüsü, dpr)
 DEVICES = {
- "telefon":      (1080, 2160, (440, 500), 2.4),
+ "telefon":      (1080, 1920, (440, 500), 2.4),
  "iphone-6.9":   (1320, 2868, (440, 500), 2.9),
  "ipad-13":      (2064, 2752, (640, 560), 3.0),
 }
