@@ -55,10 +55,11 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
 #ovHelp .it{background:rgba(58,38,24,.85);border:1px solid #6a4a2a;border-radius:8px;padding:7px 9px;color:var(--cream);font-size:13px;line-height:1.35}
 #ovHelp .it b{color:var(--gold)}
 #ovSel .lvl{font:800 20px "Rubik",sans-serif;color:var(--cream)}
-#coach{position:absolute;left:8px;right:8px;top:30px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 12px;background:rgba(18,11,7,.93);border:2px solid var(--gold);border-radius:10px;color:var(--cream);font-size:14px;line-height:1.4;text-align:center}
+#coach{position:absolute;left:8px;right:58px;top:30px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 12px;background:rgba(18,11,7,.93);border:2px solid var(--gold);border-radius:10px;color:var(--cream);font-size:14px;line-height:1.4;text-align:center}
 #coach[hidden]{display:none}
 #coach b{color:var(--gold)}
-#coach.soft{pointer-events:none;background:rgba(18,11,7,.8)}
+#coach.soft{pointer-events:none;background:rgba(18,11,7,.88)}
+#coach.soft a{pointer-events:auto}
 #toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(18,11,7,.92);border:1px solid var(--gold);color:var(--cream);font-size:13px;white-space:nowrap}
 #toast[hidden]{display:none}
 .tp-odak{outline:3px solid #fff3c0!important;outline-offset:3px}
@@ -135,10 +136,17 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
     <button class="mb sm" id="setTam" type="button">★ <span data-t="tamTtl"></span></button>
     <button class="mb sm" id="setRestore" type="button" data-t="tamRestore"></button>
     <button class="mb sm" id="setRate" type="button">★ <span data-t="rate"></span></button>
+    <button class="mb sm" id="setShare" type="button">📣 <span data-t="share"></span></button>
     <button class="mb sm" id="setFeed" type="button">✉ <span data-t="feedback"></span></button>
     <button class="mb sm" id="setHelp" type="button">❓ <span data-t="help"></span></button>
     <button class="mb sm" id="setErase" type="button"></button>
     <button class="mb" id="setOk" type="button" data-t="close"></button>
+  </div>
+  <div id="ovCikis" class="ov dim" hidden>
+    <h2 data-t="exitQ"></h2>
+    <p data-t="exitTxt"></p>
+    <button class="mb" id="cKal" type="button" data-t="exitStay"></button>
+    <button class="mb sm" id="cCik" type="button" data-t="exitGo"></button>
   </div>
   <div id="ovHelp" class="ov dim" hidden>
     <h2 data-t="help"></h2>
@@ -537,15 +545,15 @@ function musicTick(){if(window.SesKurtarici&&SesKurtarici.disMuzik&&SesKurtarici
   const dc=S.dr[musStep%S.dr.length];if(dc!=='.')drumAt(dc,musNext);if(pl&&pl.mount&&state==='play'&&musStep%2===0)drumAt('h',musNext+st*.5);musStep++;musNext+=st;}}finally{muzikCal=false;}}
 
 /* ---------- dil (ilk ekranda sorulur, atlanmaz) ---------- */
-const APP_VER='1.1.11';
+const APP_VER='1.1.12';
 const AR_L='◀︎',AR_R='▶︎';
 const L10={
-tr:{tamTtl:'Tam Sürüm',tamBuy:'Tam Sürümü Al',tamRestore:'Satın alımı geri yükle',tamLater:'Şimdi değil',tamTxt:'Gök Yolu\'nun tamamı: 1923 bölüm, bütün dünyalar ve Yelbegen\'in kaleleri. Bir kez al, hep senin.',tamTxtEnd:'{n} bölümü bitirdin, eline sağlık! Yolun devamı için Tam Sürüm\'ü bir kez al: 1923 bölüm, bütün dünyalar.',tamOk:'Tam Sürüm açıldı. İyi yolculuklar!',tamNone:'Geri yüklenecek satın alım bulunamadı',g_ruzgar:'Rüzgârlı bölüm: esintiye dikkat!',g_karanlik:'Karanlık bölüm: ışığın yalnız etrafında',g_kayan:'Kayan gök: ekran kendiliğinden ilerler!',g_kuzgun:'Kuzgun akını: gökten sürüler gelir',map:'Harita',mapHint:'◀︎ ▶︎ yürü · A gir · dokunarak da yürüyebilirsin',kimiz:'Kımız Otağı',kimizGot:'Kımız içtin! +1 can',kimizNo:'Bu dünyanın kımızını içtin',evTxt:'Tulpar seni bekliyor, yola çık!',evName:'Karagöz ile Hacivat\'ın Otağı',share:'Arkadaşına öner',subtitle:'Gök Yolu · Tulpar\'ın sırtında 1923 bölüm',new:'Yeni Yolculuk',cont:'Devam Et',sel:'Bölüm Seç',selLock:'🔒 Bölüm Seç · bir bölüm bitir',help:'Nasıl Oynanır',settings:'Ayarlar',select:'Bölüm Seç',start:'Başla',back:'Geri',pause:'Mola',resume:'Devam',restart:'Bölümü baştan başlat',home:'Ana menü',langBtn:'Dil: Türkçe',mzOto:'🎧 Kendi müziğim: Otomatik',mzHep:'🎧 Kendi müziğim: Her zaman',soundOn:'Ses: Açık',soundOff:'Ses: Kapalı',autoOn:'Otomatik koşu: Açık',autoOff:'Otomatik koşu: Kapalı',rate:'Puan ver',feedback:'Bize yaz',erase:'Verilerimi sil',eraseSure:'Emin misin? Tekrar dokun',close:'Kapat',ok:'Tamam',resetGuide:'Rehberi baştan göster',guideReset:'Rehber baştan gösterilecek',shareWin:'Paylaş',continue:'Devam',worldClear:'Dünya {w} tamam!',worldTxt:'Yelbegen yenildi. Tulpar\'la yol sürüyor: bölüm {n} / 1923.',rateQ:'Gök Yolu\'nu beğendin mi?',idea:'Önerim var',later:'Sonra',copied:'Bağlantı kopyalandı',shareText:'Karagöz ile Hacivat: Gök Yolu. Kanatlı Tulpar\'la 1923 bölümlük platform macerası. Bir Mr. Anduv! yapımı.',logoIle:'ile',hero:'%U',k_karagoz:'Karagöz',k_hacivat:'Hacivat',karBtn:'Kahraman: ',karD_karagoz:'hızlı koşar',karD_hacivat:'yüksek zıplar, uzun süzülür',karS_karagoz:'Ah Hacivat ah! Yine yola düştük.',karS_hacivat:'Hay hak! Yâr bana bir eğlence, medet!',world:'DÜNYA',time:'ZAMAN',auto:'OTO',level:'Bölüm',yel:'Yelbegen bekliyor!',gate:'Tulpar kale kapısında bekliyor',clear:'Bölüm tamam!',flag:'Tuğ bonusu: ',tamga:'Tamga: ',over1:'Yol bitmedi!',over2:'%K yeniden doğrulur.',over3:'A: yeniden dene',end1:'1923 bölümlük yol tamam!',end2:'Toplanan tamga: ',end3:'Tulpar, Karagöz ve Hacivat Ötüken\'e döndü.',worldW:'Dünya',
+tr:{tamTtl:'Tam Sürüm',tamBuy:'Tam Sürümü Al',tamRestore:'Satın alımı geri yükle',tamLater:'Şimdi değil',tamTxt:'Gök Yolu\'nun tamamı: 1923 bölüm, bütün dünyalar ve Yelbegen\'in kaleleri. Bir kez al, hep senin.',tamTxtEnd:'{n} bölümü bitirdin, eline sağlık! Yolun devamı için Tam Sürüm\'ü bir kez al: 1923 bölüm, bütün dünyalar.',tamOk:'Tam Sürüm açıldı. İyi yolculuklar!',tamNone:'Geri yüklenecek satın alım bulunamadı',g_ruzgar:'Rüzgârlı bölüm: esintiye dikkat!',g_karanlik:'Karanlık bölüm: ışığın yalnız etrafında',g_kayan:'Kayan gök: ekran kendiliğinden ilerler!',g_kuzgun:'Kuzgun akını: gökten sürüler gelir',map:'Harita',mapHint:'◀︎ ▶︎ yürü · A gir · dokunarak da yürüyebilirsin',kimiz:'Kımız Otağı',kimizGot:'Kımız içtin! +1 can',kimizNo:'Bu dünyanın kımızını içtin',evTxt:'Tulpar seni bekliyor, yola çık!',evName:'Karagöz ile Hacivat\'ın Otağı',share:'Arkadaşına öner',exitQ:'Oyundan çıkılsın mı?',exitTxt:'İlerlemen kayıtlı; döndüğünde kaldığın yerden sürersin.',exitStay:'Oyunda kal',exitGo:'Çık',subtitle:'Gök Yolu · Tulpar\'ın sırtında 1923 bölüm',new:'Yeni Yolculuk',cont:'Devam Et',sel:'Bölüm Seç',selLock:'🔒 Bölüm Seç · bir bölüm bitir',help:'Nasıl Oynanır',settings:'Ayarlar',select:'Bölüm Seç',start:'Başla',back:'Geri',pause:'Mola',resume:'Devam',restart:'Bölümü baştan başlat',home:'Ana menü',langBtn:'Dil: Türkçe',mzOto:'🎧 Kendi müziğim: Otomatik',mzHep:'🎧 Kendi müziğim: Her zaman',soundOn:'Ses: Açık',soundOff:'Ses: Kapalı',autoOn:'Otomatik koşu: Açık',autoOff:'Otomatik koşu: Kapalı',rate:'Puan ver',feedback:'Bize yaz',erase:'Verilerimi sil',eraseSure:'Emin misin? Tekrar dokun',close:'Kapat',ok:'Tamam',resetGuide:'Rehberi baştan göster',guideReset:'Rehber baştan gösterilecek',shareWin:'Paylaş',continue:'Devam',worldClear:'Dünya {w} tamam!',worldTxt:'Yelbegen yenildi. Tulpar\'la yol sürüyor: bölüm {n} / 1923.',rateQ:'Gök Yolu\'nu beğendin mi?',idea:'Önerim var',later:'Sonra',copied:'Bağlantı kopyalandı',shareText:'Karagöz ile Hacivat: Gök Yolu. Kanatlı Tulpar\'la 1923 bölümlük platform macerası. Bir Mr. Anduv! yapımı.',logoIle:'ile',hero:'%U',k_karagoz:'Karagöz',k_hacivat:'Hacivat',karBtn:'Kahraman: ',karD_karagoz:'hızlı koşar',karD_hacivat:'yüksek zıplar, uzun süzülür',karS_karagoz:'Ah Hacivat ah! Yine yola düştük.',karS_hacivat:'Hay hak! Yâr bana bir eğlence, medet!',world:'DÜNYA',time:'ZAMAN',auto:'OTO',level:'Bölüm',yel:'Yelbegen bekliyor!',gate:'Tulpar kale kapısında bekliyor',clear:'Bölüm tamam!',flag:'Tuğ bonusu: ',tamga:'Tamga: ',over1:'Yol bitmedi!',over2:'%K yeniden doğrulur.',over3:'A: yeniden dene',end1:'1923 bölümlük yol tamam!',end2:'Toplanan tamga: ',end3:'Tulpar, Karagöz ve Hacivat Ötüken\'e döndü.',worldW:'Dünya',
  pamukkale:'Pamukkale Travertenleri',karadeniz:'Karadeniz Yaylası',agri:'Ağrı Dağı Eteği',isikgol:'Isık Göl Kıyısı',van:'Van Gölü Kıyısı',kapadokya:'Peri Bacaları',forest:'Ötüken Ormanı',steppe:'Bozkır Rüzgârı',night:'Ay Işığı Ormanı',dusk:'Alacakaranlık Bozkırı',under:'Yeraltı Yolu',sky:'Gök Katları',kale:'Demir Kale',iron:'Demir Dağ',last:'Yolun Sonu'},
-en:{tamTtl:'Full Version',tamBuy:'Get the Full Version',tamRestore:'Restore purchase',tamLater:'Not now',tamTxt:'The whole Sky Road: 1923 levels, every world and every castle of Yelbegen. Buy once, keep forever.',tamTxtEnd:'You finished {n} levels, well done! Unlock the rest of the road once: 1923 levels, every world.',tamOk:'Full Version unlocked. Safe travels!',tamNone:'No purchase found to restore',g_ruzgar:'Windy level: mind the gusts!',g_karanlik:'Dark level: light only around you',g_kayan:'Moving sky: the screen scrolls on its own!',g_kuzgun:'Raven raid: flocks keep coming',map:'Map',mapHint:'◀︎ ▶︎ walk · A enter · or tap a level',kimiz:'Kumis Yurt',kimizGot:'You drank kumis! +1 life',kimizNo:'Already drank this world\'s kumis',evTxt:'Tulpar is waiting, hit the road!',evName:'Karagöz & Hacivat\'s Yurt',share:'Tell a friend',subtitle:'Sky Road · 1923 levels on the winged Tulpar',new:'New Journey',cont:'Continue',sel:'Select Level',selLock:'🔒 Select Level · clear a level',help:'How to Play',settings:'Settings',select:'Select Level',start:'Start',back:'Back',pause:'Paused',resume:'Resume',restart:'Restart level',home:'Main menu',langBtn:'Language: English',mzOto:'🎧 My own music: Auto',mzHep:'🎧 My own music: Always',soundOn:'Sound: On',soundOff:'Sound: Off',autoOn:'Auto-run: On',autoOff:'Auto-run: Off',rate:'Rate the game',feedback:'Write to us',erase:'Delete my data',eraseSure:'Sure? Tap again',close:'Close',ok:'OK',resetGuide:'Show the guide again',guideReset:'The guide will show again',shareWin:'Share',continue:'Continue',worldClear:'World {w} cleared!',worldTxt:'Yelbegen is defeated. The journey goes on: level {n} / 1923.',rateQ:'Enjoying Sky Road?',idea:'I have a suggestion',later:'Later',copied:'Link copied',shareText:'Karagöz & Hacivat: Sky Road. A 1923-level platformer on the winged Tulpar. A Mr. Anduv! game.',logoIle:'&',hero:'%U',k_karagoz:'Karagöz',k_hacivat:'Hacivat',karBtn:'Hero: ',karD_karagoz:'runs faster',karD_hacivat:'jumps higher, glides longer',karS_karagoz:'Oh Hacivat! On the road again.',karS_hacivat:'Hay hak! Grant me some fun, I pray!',world:'WORLD',time:'TIME',auto:'AUTO',level:'Level',yel:'Yelbegen awaits!',gate:'Tulpar waits at the castle gate',clear:'Level clear!',flag:'Standard bonus: ',tamga:'Tamga: ',over1:'The road goes on!',over2:'%K rises again.',over3:'A: try again',end1:'All 1923 levels cleared!',end2:'Tamgas collected: ',end3:'Tulpar, Karagöz and Hacivat return home.',worldW:'World',
+en:{tamTtl:'Full Version',tamBuy:'Get the Full Version',tamRestore:'Restore purchase',tamLater:'Not now',tamTxt:'The whole Sky Road: 1923 levels, every world and every castle of Yelbegen. Buy once, keep forever.',tamTxtEnd:'You finished {n} levels, well done! Unlock the rest of the road once: 1923 levels, every world.',tamOk:'Full Version unlocked. Safe travels!',tamNone:'No purchase found to restore',g_ruzgar:'Windy level: mind the gusts!',g_karanlik:'Dark level: light only around you',g_kayan:'Moving sky: the screen scrolls on its own!',g_kuzgun:'Raven raid: flocks keep coming',map:'Map',mapHint:'◀︎ ▶︎ walk · A enter · or tap a level',kimiz:'Kumis Yurt',kimizGot:'You drank kumis! +1 life',kimizNo:'Already drank this world\'s kumis',evTxt:'Tulpar is waiting, hit the road!',evName:'Karagöz & Hacivat\'s Yurt',share:'Tell a friend',exitQ:'Leave the game?',exitTxt:'Your progress is saved; you will pick up where you left off.',exitStay:'Keep playing',exitGo:'Exit',subtitle:'Sky Road · 1923 levels on the winged Tulpar',new:'New Journey',cont:'Continue',sel:'Select Level',selLock:'🔒 Select Level · clear a level',help:'How to Play',settings:'Settings',select:'Select Level',start:'Start',back:'Back',pause:'Paused',resume:'Resume',restart:'Restart level',home:'Main menu',langBtn:'Language: English',mzOto:'🎧 My own music: Auto',mzHep:'🎧 My own music: Always',soundOn:'Sound: On',soundOff:'Sound: Off',autoOn:'Auto-run: On',autoOff:'Auto-run: Off',rate:'Rate the game',feedback:'Write to us',erase:'Delete my data',eraseSure:'Sure? Tap again',close:'Close',ok:'OK',resetGuide:'Show the guide again',guideReset:'The guide will show again',shareWin:'Share',continue:'Continue',worldClear:'World {w} cleared!',worldTxt:'Yelbegen is defeated. The journey goes on: level {n} / 1923.',rateQ:'Enjoying Sky Road?',idea:'I have a suggestion',later:'Later',copied:'Link copied',shareText:'Karagöz & Hacivat: Sky Road. A 1923-level platformer on the winged Tulpar. A Mr. Anduv! game.',logoIle:'&',hero:'%U',k_karagoz:'Karagöz',k_hacivat:'Hacivat',karBtn:'Hero: ',karD_karagoz:'runs faster',karD_hacivat:'jumps higher, glides longer',karS_karagoz:'Oh Hacivat! On the road again.',karS_hacivat:'Hay hak! Grant me some fun, I pray!',world:'WORLD',time:'TIME',auto:'AUTO',level:'Level',yel:'Yelbegen awaits!',gate:'Tulpar waits at the castle gate',clear:'Level clear!',flag:'Standard bonus: ',tamga:'Tamga: ',over1:'The road goes on!',over2:'%K rises again.',over3:'A: try again',end1:'All 1923 levels cleared!',end2:'Tamgas collected: ',end3:'Tulpar, Karagöz and Hacivat return home.',worldW:'World',
  pamukkale:'Pamukkale Terraces',karadeniz:'Black Sea Highlands',agri:'Foot of Mount Ararat',isikgol:'Shores of Issyk-Kul',van:'Shores of Lake Van',kapadokya:'Fairy Chimneys',forest:'Ötüken Forest',steppe:'Windy Steppe',night:'Moonlit Forest',dusk:'Dusk Steppe',under:'Underground Path',sky:'Sky Realms',kale:'Iron Castle',iron:'Iron Mountain',last:'End of the Road'}};
 const TIPS={
-tr:{muzik:'<b>Kendi müziğin:</b> Spotify ya da YouTube dinlerken oynamak için <b>Ayarlar › Müzik › Kapalı</b> de; oyunun müziği susar, efektler müziğinle karışır.',kontrol:`<b>${AR_L} ${AR_R}</b> yürü · <b>A</b> zıpla (basılı tut: daha yüksek) · <b>B</b> basılı tut: koş`,
+tr:{muzik:'<b>Kendi müziğin:</b> Spotify ya da YouTube dinlerken oynamak için <b>Ayarlar › Müzik › Kapalı</b> de; oyunun müziği susar, efektler müziğinle karışır.',kontrol:`<b>${AR_L} ${AR_R}</b> yürü · <b>A</b> zıpla (basılı tut: daha yüksek) · <b>B</b> basılı tut: koş`,ilk1:`<b>${AR_R}</b> ile sağa yürü`,ilk2:`<b>A</b> ile zıpla · basılı tutarsan daha yükseğe`,ilk3:`<b>B</b> basılı tut, <b>${AR_R}</b> ile koş`,
  kahraman:'<b>Karagöz</b> daha hızlı koşar; <b>Hacivat</b> daha yüksek zıplar, Tulpar\'la daha uzun süzülür. Ana ekrandan ya da Ayarlar\'dan seç.',
  blok:'<b>Tamga bloğu</b>: alttan vur. Akçe, güç ya da Tulpar çıkar. 100 akçe bir can.',
  tulpar:'<b>Tulpar!</b> Üstüne zıpla, bin. Havada <b>A</b>\'yı basılı tut: süzül. <b>B</b>: kement at, öndekini yakala. <b>Aşağı + A</b>: in.',
@@ -567,7 +575,7 @@ tr:{muzik:'<b>Kendi müziğin:</b> Spotify ya da YouTube dinlerken oynamak için
  yelbegen:'<b>Yelbegen</b>: kafalarına üç kez bas. Attığı kayalara dikkat!',
  kale:'Kaleye Tulpar girmez, kapıda bekler. Çıkışta yine binersin.',
  sure:'<b>Süre azalıyor!</b> Biterse bir can gider.'},
-en:{muzik:'<b>Your own music:</b> to play while listening to Spotify or YouTube, set <b>Settings › Music › Off</b>; the game music goes quiet and the effects mix with your music.',kontrol:`<b>${AR_L} ${AR_R}</b> walk · <b>A</b> jump (hold: higher) · hold <b>B</b>: run`,
+en:{muzik:'<b>Your own music:</b> to play while listening to Spotify or YouTube, set <b>Settings › Music › Off</b>; the game music goes quiet and the effects mix with your music.',kontrol:`<b>${AR_L} ${AR_R}</b> walk · <b>A</b> jump (hold: higher) · hold <b>B</b>: run`,ilk1:`Walk right with <b>${AR_R}</b>`,ilk2:`Jump with <b>A</b> · hold it to go higher`,ilk3:`Hold <b>B</b> and press <b>${AR_R}</b> to run`,
  kahraman:'<b>Karagöz</b> runs faster; <b>Hacivat</b> jumps higher and glides longer on Tulpar. Pick one on the title screen or in Settings.',
  blok:'<b>Tamga block</b>: hit it from below for coins, power-ups or Tulpar. 100 coins = 1 life.',
  tulpar:'<b>Tulpar!</b> Jump on its back to ride. Hold <b>A</b> in the air to glide. <b>B</b>: throw the lasso. <b>Down + A</b>: hop off.',
@@ -639,7 +647,7 @@ function tamEkrani(sonra,bolumSonu,vazgec){if(WEBK()){WebKilit.ac({n:tamSinir(),
 function tamKapat(acildi){hide('ovTam');const s=tamSonra,v=tamVaz;tamSonra=null;tamVaz=null;if(acildi&&s)s();else if(!acildi&&v)v();}
 const canRate=()=>native&&!isQuest&&!!(CAP.Plugins&&CAP.Plugins.InAppReview);
 /* ---------- ekran katmanları ---------- */
-const OVS=['coach','ovTam','rateBox','ovWin','ovHelp','ovSet','ovSel','ovPause','ovLang','ovTitle'];
+const OVS=['coach','ovCikis','ovTam','rateBox','ovWin','ovHelp','ovSet','ovSel','ovPause','ovLang','ovTitle'];
 let coachOn=false,coachSoft=false,retTo=null,pendingNext=null,eraseArm=false;
 const vis=id=>{const el=$(id);return el&&!el.hidden;};
 function sigdir(){ // açık katmanlar oyun kutusuna sığmazsa orantılı küçült (hiçbir düğme kesilmesin)
@@ -647,7 +655,7 @@ function sigdir(){ // açık katmanlar oyun kutusuna sığmazsa orantılı küç
   for(let k=0;k<4;k++){const ch=el.clientHeight,sh=el.scrollHeight;if(sh<=ch+1)break;z=Math.max(.7,z*ch/sh*.98);el.style.zoom=z;}});}
 function show(id){$(id).hidden=false;refreshUI();odakSifirla();sigdir();requestAnimationFrame(sigdir);}
 function hide(id){$(id).hidden=true;odakSifirla();}
-function uiPaused(){return coachOn||['ovTam','rateBox','ovWin','ovHelp','ovSet','ovSel','ovPause','ovLang'].some(vis);}
+function uiPaused(){return coachOn||['ovCikis','ovTam','rateBox','ovWin','ovHelp','ovSet','ovSel','ovPause','ovLang'].some(vis);}
 let menuOpen=false;
 function toggleMenu(force){const open=force!==undefined?force:!vis('ovPause');if(open&&!(state==='play'||state==='intro'||state==='map'))return;if(open){$('pRestart').hidden=state==='map';$('pMap').hidden=state==='map';}menuOpen=open;if(open)show('ovPause');else{hide('ovPause');if(AC&&musOn)musNext=AC.currentTime+.05;}}
 function toast(msg){const el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200);}
@@ -656,8 +664,9 @@ function startGame(i){initAudio();lives=3;coins=0;score=0;carry={size:0,mount:fa
 /* ---------- rehber (ipucu kartları) ---------- */
 function coachTick(){
  if(state!=='play'||coachOn)return;
- if(coachSoft){if(pl.jumped&&pl.x>(pl.sx||0)+48){coachSoft=false;coachHide();markSeen('kontrol');}return;}
- if(!seen('kontrol')){coachSoft=true;pl.sx=pl.x;$('coachTxt').innerHTML=TIPS[LANG].kontrol;$('coachOk').hidden=true;$('coach').classList.add('soft');$('coach').hidden=false;return;}
+ /* İlk adımlar: 3 adımlı etkileşimli rehber (Testers Community raporu, 23 Ara 2026; G161). Her adım oyuncu yapınca geçer, "Rehberi atla" her an kapatır. */
+ if(coachSoft){const ad=ILK_ADIM[coachSoft-1];if(ad&&ad.ok()){coachSoft++;if(coachSoft>ILK_ADIM.length){coachSoft=false;coachHide();markSeen('kontrol');tone(1175,.1,'triangle',.05);}else{tone(988,.06,'triangle',.04);ilkAdimYaz();}}return;}
+ if(!seen('kontrol')){coachSoft=1;pl.sx=pl.x;pl.jumped=false;ilkKosu=0;ilkAdimYaz();$('coachOk').hidden=true;$('coach').classList.add('soft');$('coach').hidden=false;return;}
  if(frame%12)return;
  if(lv.tulparOut&&!seen('kale'))return showTip('kale');
  if(timeLeft<=100&&!seen('sure'))return showTip('sure');
@@ -665,6 +674,9 @@ function coachTick(){
  for(const e of ents){if(e.gone)continue;const k=TM[e.t];if(!k||seen(k))continue;if(k==='tug'&&!lv.goalOpen)continue;if(k==='tulpar'&&e.st==='rise')continue;const sx=(e.cx!=null?e.cx:e.x)-cam;if(sx>4&&sx<W-12)return showTip(k);}
  if(!seen('blok')){const x0=Math.floor(cam/T);for(let tx=x0;tx<=x0+Math.floor(W/T);tx++)for(let ty=0;ty<12;ty++){const c=tileAt(tx,ty);if(c==='T'||c==='M'||c==='Y'||c==='K')return showTip('blok');}}
 }
+let ilkKosu=0;
+const ILK_ADIM=[{k:'ilk1',ok:()=>pl.x>(pl.sx||0)+48},{k:'ilk2',ok:()=>pl.jumped},{k:'ilk3',ok:()=>{if(inp.b&&Math.abs(pl.vx)>1.6)ilkKosu++;return ilkKosu>40||save.auto;}}];
+function ilkAdimYaz(){const n=coachSoft,ad=ILK_ADIM[n-1];$('coachTxt').innerHTML=`<small style="opacity:.75">${LANG==='tr'?'İlk adımlar':'First steps'} ${n}/${ILK_ADIM.length}</small><br>`+TIPS[LANG][ad.k];}
 function showTip(k){coachOn=true;$('coachTxt').innerHTML=TIPS[LANG][k];$('coachOk').hidden=false;$('coach').classList.remove('soft');$('coach').hidden=false;$('coach').dataset.k=k;tone(880,.08,'triangle',.05);odakSifirla();}
 function coachHide(){$('coach').hidden=true;coachOn=false;}
 function markSeen(k){if(!seen(k)){save.rh.push(k);persist();}}
@@ -698,7 +710,7 @@ const selMove=d=>{titleSel=Math.max(0,Math.min(save.unlocked-1,titleSel+d));refr
 on('sM10',()=>selMove(-10));on('sM1',()=>selMove(-1));on('sP1',()=>selMove(1));on('sP10',()=>selMove(10));
 on('sGo',()=>startGame(titleSel));on('sBack',()=>hide('ovSel'));
 on('bHelp',()=>{retTo=null;show('ovHelp');});on('bSet',()=>{retTo=null;show('ovSet');});
-on('bShare',()=>shareGame());on('bMusic',()=>{save.sound=!save.sound;persist();refreshUI();});
+on('bShare',()=>shareGame());on('setShare',()=>shareGame());on('bMusic',()=>{save.sound=!save.sound;persist();refreshUI();});
 on('pRes',()=>toggleMenu(false));on('pRestart',()=>{toggleMenu(false);checkX=null;startLevel(lvIdx);});
 on('pHelp',()=>{retTo='ovPause';hide('ovPause');show('ovHelp');});on('pSet',()=>{retTo='ovPause';hide('ovPause');show('ovSet');});
 on('pHome',()=>goTitle());on('pMap',()=>{toggleMenu(false);goMap(Math.floor(lvIdx/4),nodeOfLevel(lvIdx));});
@@ -714,6 +726,17 @@ on('tBuy',async()=>{const ok=await tamSatinAl();if(ok){toast(t('tamOk'));tamKapa
 let helpRet=null;on('setHelp',()=>{helpRet='ovSet';hide('ovSet');show('ovHelp');});
 on('setErase',()=>{if(!eraseArm){eraseArm=true;refreshUI();setTimeout(()=>{eraseArm=false;refreshUI();},4000);return;}try{localStorage.removeItem('tulpar_v1');}catch(e){}location.reload();});
 on('setOk',()=>{hide('ovSet');if(retTo){show(retTo);retTo=null;}});
+/* Android geri tuşu (Testers Community raporu, 23 Ara 2026; Gelişim Defteri G160): açık perdeyi kapatır, oyunda molayı açar, haritada ana menüye döner, ana menüde "Oyundan çıkılsın mı?" diye sorar. Uygulama hiçbir zaman sorusuz kapanmaz. */
+function geriTusu(){
+ if(vis('ovCikis')){hide('ovCikis');return;}
+ const kap=aktifKap();
+ if(kap&&kap.id!=='ovTitle'&&kap.id!=='ovLang'){const q=GERI[kap.id],g=q&&kap.querySelector(q);if(g&&gorunur(g)){g.click();return;}}
+ if(state==='play'||state==='intro'){toggleMenu(true);return;}
+ if(state==='map'||state==='gameover'||state==='ending'){goTitle();return;}
+ show('ovCikis');}
+on('cKal',()=>hide('ovCikis'));
+on('cCik',()=>{hide('ovCikis');try{persist();}catch(e){}try{const A=CAP&&CAP.Plugins&&CAP.Plugins.App;if(A&&A.exitApp){A.exitApp();return;}}catch(e){}try{window.close();}catch(e){}});
+try{const A=CAP&&CAP.Plugins&&CAP.Plugins.App;if(native&&A&&A.addListener)A.addListener('backButton',()=>geriTusu());}catch(e){}
 on('hReset',()=>{save.rh=[];persist();toast(t('guideReset'));});
 on('hOk',()=>{hide('ovHelp');if(helpRet){show(helpRet);helpRet=null;}else if(retTo){show(retTo);retTo=null;}});
 on('wShare',()=>{const [w]=wsOf(lvIdx);shareGame(t('worldClear').replace('{w}',w));});on('wGo',()=>afterWin());
@@ -725,9 +748,9 @@ const kaynak={pad:{},klavye:{},kol:{}};let onceki={},odak=null,kumandaIzi=false;
 function aktifKap(){for(const id of OVS){if(id==='coach'){if(coachOn&&vis('coach'))return $('coach');continue;}if(vis(id))return $(id);}return null;}
 const gorunur=el=>!!el&&!el.hidden&&el.offsetParent!==null&&el.getBoundingClientRect().width>0;
 const dugmeler=kap=>[...kap.querySelectorAll('button:not([disabled])')].filter(gorunur);
-const VARS='#tBuy,#coachOk,#lTr,#bCont:not([disabled]),#bNew,#pRes,#sGo,#setOk,#hOk,#wGo,#rLater';
+const VARS='#cKal,#tBuy,#coachOk,#lTr,#bCont:not([disabled]),#bNew,#pRes,#sGo,#setOk,#hOk,#wGo,#rLater';
 function varsayilan(kap){const l=dugmeler(kap);for(const q of VARS.split(',')){const b=l.find(x=>x.matches(q));if(b)return b;}return l[0]||null;}
-const GERI={ovTam:'#tLater',ovPause:'#pRes',ovSet:'#setOk',ovHelp:'#hOk',ovSel:'#sBack',ovWin:'#wGo',rateBox:'#rLater',coach:'#coachOk'};
+const GERI={ovCikis:'#cKal',ovTam:'#tLater',ovPause:'#pRes',ovSet:'#setOk',ovHelp:'#hOk',ovSel:'#sBack',ovWin:'#wGo',rateBox:'#rLater',coach:'#coachOk'};
 function odakla(b){document.querySelectorAll('.tp-odak').forEach(x=>x.classList.remove('tp-odak'));odak=b;if(b&&kumandaIzi){b.classList.add('tp-odak');try{b.scrollIntoView({block:'nearest'});}catch(e){}}}
 function odakSifirla(){odak=null;document.querySelectorAll('.tp-odak').forEach(x=>x.classList.remove('tp-odak'));}
 function odakTasi(kap,yon){const l=dugmeler(kap);if(!odak||!l.includes(odak))return odakla(varsayilan(kap));
@@ -1884,7 +1907,7 @@ async function songDemo(k,secs=12){const oc=new OfflineAudioContext(1,44100*secs
  const S=SONGS[k],mul=S.lo?.5:1;let t=.05,i=0;while(t<secs-.5){const n=S.lead[i%S.lead.length];if(n)leadAt(NT[n]*mul,t,S.st*1.6,S.w,S.w==='sawtooth'?.025:S.w==='square'?.03:.06);const b=S.bass[i%S.bass.length];if(b)noteAt(NT[b],t,S.st*1.7,'triangle',.09);const dc=S.dr[i%S.dr.length];if(dc!=='.')drumAt(dc,t);i++;t+=S.st;}
  const buf=await oc.startRendering();AC=sAC;master=sM;LEADBUS=sL;NOISE=sN;return Array.from(buf.getChannelData(0));}
 if(tamAlinabilir())setTimeout(()=>{tamGeriYukle();},2500);
-window.__tulpar={setKar(k){KAR=k;save.kar=k;refreshUI();},get KAR(){return KAR;},get art(){return drawArtHook;},songDemo,goMap,get M(){return M;},get state(){return state;},get ents(){return ents;},get score(){return score;},get pl(){return pl;},get lv(){return lv;},startLevel,inp,get cam(){return cam;},getLevel,startGame,goTitle,showTip,get save(){return save;},kaynak,GEN,levelName,spr:{TUL,PS,STAMGA,THEMES}};
+window.__tulpar={geriTusu:()=>geriTusu(),get coachSoft(){return coachSoft;},setKar(k){KAR=k;save.kar=k;refreshUI();},get KAR(){return KAR;},get art(){return drawArtHook;},songDemo,goMap,get M(){return M;},get state(){return state;},get ents(){return ents;},get score(){return score;},get pl(){return pl;},get lv(){return lv;},startLevel,inp,get cam(){return cam;},getLevel,startGame,goTitle,showTip,get save(){return save;},kaynak,GEN,levelName,spr:{TUL,PS,STAMGA,THEMES}};
 function boot(){applyLang();yerlesTekrar();if(!save.lang)show('ovLang');else goTitle();requestAnimationFrame(loop);}
 (document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('500 8px "Rubik"','ıİşŞğĞçÇöÖüÜ0123456789'),document.fonts.load('800 8px "Rubik"','ıİşŞğĞçÇöÖüÜ0123456789'),document.fonts.load('8px "Bungee"','TULPARİŞĞÇÖÜ')]),new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(boot,boot);
 })();

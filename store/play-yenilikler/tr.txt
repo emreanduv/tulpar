@@ -1,3 +1,5 @@
-Müzik açıkken yaşanan takılma giderildi, oyun yeniden akıcı.
-
-İlk 38 bölüm artık ücretsiz: Tam Sürüm'den önce oyunu daha uzun dene. 38'i çoktan geçtiysen kaldığın yerin üstündeki ilk 38 katına kadar sürersin. Tam Sürüm'ü alanlar için hiçbir şey değişmedi.
+Test oyuncularımızın önerileriyle:
+- İlk açılışta 3 adımlı etkileşimli rehber: yürü, zıpla, koş. Her adım sen yapınca geçer; "Rehberi atla" her an kapatır.
+- Android'de geri tuşu artık oyunu sorusuz kapatmaz: oyunda molayı açar, ana menüde "Oyundan çıkılsın mı?" diye sorar.
+- Ayarlar'a "Arkadaşına öner" eklendi.
+- Rehber kartı mola düğmesinin üstüne binmiyor.
