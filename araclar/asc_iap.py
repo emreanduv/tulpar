@@ -17,7 +17,7 @@ var=[x for x in (api('GET',f'v1/apps/{A}/inAppPurchasesV2?limit=50') or {}).get(
 if var: I=var[0]['id']; ok('ürün zaten var: %s (%s)'%(I,var[0]['attributes'].get('state')))
 else:
     r=api('POST','v2/inAppPurchases',{'data':{'type':'inAppPurchases','attributes':{'name':'Tam Sürüm','productId':URUN,'inAppPurchaseType':'NON_CONSUMABLE','familySharable':False,
-        'reviewNote':"Oyun ücretsiz indirilir. Dünya 1 (1-1'den 1-4 Yelbegen kalesine) ücretsizdir; 1-4 kalesini geçince ya da 2-1'e girmek isteyince Tam Sürüm ekranı açılır. Ana menüdeki '★ Tam Sürüm' düğmesinden ve Ayarlar'dan da açılır; 'Satın alımı geri yükle' Ayarlar'dadır. / Free to download; World 1 (levels 1-1 to 1-4) is free. After the 1-4 castle the Full Version screen appears; it is also on the title screen and in Settings, with Restore purchase. Buying unlocks all 1923 levels."},
+        'reviewNote':"Oyun ücretsiz indirilir. İlk 38 bölüm ücretsizdir; 38. bölüm bitince bölüm sonunda Tam Sürüm ekranı açılır. Ana menüdeki '★ Tam Sürüm' düğmesinden ve Ayarlar'dan da açılır; 'Satın alımı geri yükle' Ayarlar'dadır. / Free to download; The first 38 levels are free. After level 38 the Full Version screen appears at the end of the level; it is also on the title screen and in Settings, with Restore purchase. Buying unlocks all 1923 levels."},
         'relationships':{'app':{'data':{'type':'apps','id':A}}}}})
     if not r: raise SystemExit(open('/tmp/rapor.txt','w').write('\n'.join(out)) and 1)
     I=r['data']['id']; ok('ürün oluşturuldu '+I)
