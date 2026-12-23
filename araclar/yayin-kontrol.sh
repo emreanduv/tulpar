@@ -17,9 +17,9 @@ kontrol www/index.html 'InAppReview' 'Uygulama içi puan'
 kontrol www/index.html 'tp-kabuk' 'Klasik kumanda (Kurt Yolu ölçüsü)'
 kontrol package.json '@capacitor-community/in-app-review' 'In-App Review eklentisi'
 kontrol package.json '@capacitor/share' 'Paylaş eklentisi'
-kontrol package.json '@capacitor/app' 'Android geri tuşu eklentisi (G160)'
-kontrol www/index.html "addListener('backButton'" 'Android geri tuşu: sorusuz çıkış yok (G160)'
-kontrol www/index.html 'id="setShare"' 'Arkadaşına öner (Ayarlar, G162)'
+kontrol package.json '@capacitor/app' 'Android geri tuşu eklentisi (G158)'
+kontrol www/index.html "addListener('backButton'" 'Android geri tuşu: sorusuz çıkış yok (G158)'
+kontrol www/index.html 'id="setShare"' 'Arkadaşına öner (Ayarlar, G160)'
 if [ -n "${SURUM:-}" ] && [ -f store/SON-SURUM ]; then
   son=$(cat store/SON-SURUM)
   if [ "$(printf '%s\n%s\n' "$son" "$SURUM" | sort -V | head -1)" != "$son" ]; then echo "::error::Sürüm geri gidiyor: $SURUM < $son"; hata=1; else echo "✓ Sürüm $SURUM ≥ $son"; fi

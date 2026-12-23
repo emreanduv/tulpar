@@ -664,7 +664,7 @@ function startGame(i){initAudio();lives=3;coins=0;score=0;carry={size:0,mount:fa
 /* ---------- rehber (ipucu kartları) ---------- */
 function coachTick(){
  if(state!=='play'||coachOn)return;
- /* İlk adımlar: 3 adımlı etkileşimli rehber (Testers Community raporu, 23 Ara 2026; G161). Her adım oyuncu yapınca geçer, "Rehberi atla" her an kapatır. */
+ /* İlk adımlar: 3 adımlı etkileşimli rehber (Testers Community raporu, 23 Ara 2026; G159). Her adım oyuncu yapınca geçer, "Rehberi atla" her an kapatır. */
  if(coachSoft){const ad=ILK_ADIM[coachSoft-1];if(ad&&ad.ok()){coachSoft++;if(coachSoft>ILK_ADIM.length){coachSoft=false;coachHide();markSeen('kontrol');tone(1175,.1,'triangle',.05);}else{tone(988,.06,'triangle',.04);ilkAdimYaz();}}return;}
  if(!seen('kontrol')){coachSoft=1;pl.sx=pl.x;pl.jumped=false;ilkKosu=0;ilkAdimYaz();$('coachOk').hidden=true;$('coach').classList.add('soft');$('coach').hidden=false;return;}
  if(frame%12)return;
@@ -726,7 +726,7 @@ on('tBuy',async()=>{const ok=await tamSatinAl();if(ok){toast(t('tamOk'));tamKapa
 let helpRet=null;on('setHelp',()=>{helpRet='ovSet';hide('ovSet');show('ovHelp');});
 on('setErase',()=>{if(!eraseArm){eraseArm=true;refreshUI();setTimeout(()=>{eraseArm=false;refreshUI();},4000);return;}try{localStorage.removeItem('tulpar_v1');}catch(e){}location.reload();});
 on('setOk',()=>{hide('ovSet');if(retTo){show(retTo);retTo=null;}});
-/* Android geri tuşu (Testers Community raporu, 23 Ara 2026; Gelişim Defteri G160): açık perdeyi kapatır, oyunda molayı açar, haritada ana menüye döner, ana menüde "Oyundan çıkılsın mı?" diye sorar. Uygulama hiçbir zaman sorusuz kapanmaz. */
+/* Android geri tuşu (Testers Community raporu, 23 Ara 2026; Gelişim Defteri G158): açık perdeyi kapatır, oyunda molayı açar, haritada ana menüye döner, ana menüde "Oyundan çıkılsın mı?" diye sorar. Uygulama hiçbir zaman sorusuz kapanmaz. */
 function geriTusu(){
  if(vis('ovCikis')){hide('ovCikis');return;}
  const kap=aktifKap();
