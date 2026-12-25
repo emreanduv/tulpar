@@ -8,9 +8,12 @@ on:
 env:
   ASC_KEY_ID: DJSHKK6T3P
   ASC_ISSUER_ID: f4943ef8-df6f-42c8-a561-58554097ea35
+permissions:
+  contents: read
 jobs:
   kontrol:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - run: pip install -q pyjwt cryptography requests
       - name: Uygulamaları ve paket kimliklerini listele
