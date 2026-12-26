@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="grafik-ayar.js"></script><script src="web-kilit.js"></script><script src="his.js"></script>
+<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="ornek-ses.js"></script><script src="grafik-ayar.js"></script><script src="web-kilit.js"></script><script src="his.js"></script>
 <script src="titresim.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -503,12 +503,14 @@ function groundY(tx){for(let ty=11;ty>=1;ty--){const c=tileAt(tx,ty);if((SOLID.h
 
 /* ---------- audio ---------- */
 let AC=null,master=null;
-function initAudio(){if(AC){if(AC.state==='suspended')AC.resume();return;}try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);}catch(e){AC=null;}}
+function initAudio(){if(AC){if(AC.state==='suspended')AC.resume();return;}try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);if(window.OrnekSes)OrnekSes.kur({ac:()=>AC,sfx:()=>master,kok:'sesler/',takim:{vurus:['vurus1','vurus2','vurus3','vurus4'],akce:['akce1','akce2','akce3'],tahta:['tahta1','tahta2','tahta3'],kilic:['kilic1','kilic2','kilic3']}});}catch(e){AC=null;}}
 // Ayarlar › Müzik / Ses efektleri ayrı ayrı kapanır (ortak ses-ayar.js, G150); müzik çalınırken muzikCal=true
 let muzikCal=false;const sesIzin=()=>!window.SesAyar||(muzikCal?SesAyar.muzik():SesAyar.efekt());
 function noteAt(f,t,d,type,v,slide){if(!AC||!save.sound||!sesIzin())return;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02);}
 function tone(f,d,type='square',v=.1,slide=0,delay=0){if(!AC)return;noteAt(f,AC.currentTime+delay,d,type,v,slide);}
 const SFX={jump:()=>{tone(330,.15,'square',.05,330);tone(660,.1,'triangle',.04,440);},coin:()=>{tone(988,.06,'square',.06);tone(1319,.16,'square',.06,0,.06);},stomp:()=>{tone(220,.12,'square',.08,-140);if(AC)drumAt('k',AC.currentTime);},power:()=>[392,494,587,784].forEach((f,i)=>tone(f,.1,'square',.06,0,i*.07)),hurt:()=>tone(240,.3,'sawtooth',.07,-160),fire:()=>tone(760,.08,'square',.04,-420),bump:()=>{tone(120,.08,'square',.08);if(AC)drumAt('k',AC.currentTime);},brk:()=>{tone(160,.15,'sawtooth',.06,-90);if(AC){drumAt('s',AC.currentTime);drumAt('s',AC.currentTime+.05);}},mount:()=>{tone(523,.08,'triangle',.12);tone(784,.15,'triangle',.12,0,.08);},flutter:()=>tone(620,.04,'triangle',.035,220),die:()=>[440,370,311,293].forEach((f,i)=>tone(f,.18,'triangle',.1,0,i*.16)),clear:()=>[293.66,369.99,440,587.33,523.25,587.33].forEach((f,i)=>tone(f,.2,'triangle',.1,0,i*.13)),tink:()=>tone(1500,.05,'square',.03),boss:()=>{tone(95,.45,'sawtooth',.11,-40);if(AC){drumAt('k',AC.currentTime);drumAt('s',AC.currentTime+.08);}},oneup:()=>[587,740,880,1175].forEach((f,i)=>tone(f,.09,'square',.05,0,i*.08))};
+// Gerçek CC0 kayıtlar (www/sesler, ortak ornek-ses.js; kaynaklar sesler/LISANSLAR-SES.md). Yüklenmezse çip sesi yedek çalar.
+(function(){const M={coin:['akce',{ses:.7,ara:.04}],stomp:['vurus',{ses:.9,ara:.05}],brk:['tahta',{ses:.9}],tink:['kilic',{ses:.6}]};for(const k in M){const eski=SFX[k];SFX[k]=(...a)=>{if(AC&&save.sound&&window.OrnekSes&&OrnekSes.cal(M[k][0],M[k][1]))return;return eski(...a);};}})();
 const NTF=n=>{const m=/^([A-G])(b|s)?(\d)$/.exec(n);const st={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='s'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(st-9)/12+(+m[3]-4));};
 const NT=new Proxy({},{get:(o,k)=>o[k]||(o[k]=NTF(k))});
 // dünya müzikleri: üç ses (ezgi, bas, davul); hicaz ve bozkır havası
@@ -615,7 +617,7 @@ refreshUI=(f=>function(){f.apply(this,arguments);try{sigdir();}catch(e){}})(refr
  $('setLang').textContent=t('langBtn');$('setSound').textContent=save.sound?t('soundOn'):t('soundOff');$('setDisMz').hidden=true;$('setAuto').textContent=save.auto?t('autoOn'):t('autoOff');{const kt='‹\uFE0E '+t('karBtn')+karAd()+' ›\uFE0E';$('bKar').textContent=kt;$('setKar').textContent=t('karBtn')+karAd()+' · '+t('karD_'+KAR);}
  $('setErase').textContent=eraseArm?t('eraseSure'):t('erase');
  $('setRate').hidden=!canRate();
- $('helpList').innerHTML=TIP_ORDER.map(k=>`<div class="it">${TIPS[LANG][k]}</div>`).join('')+`<div class="it"><b>${LANG==='tr'?'Lisanslar ve kaynaklar':'Licences and sources'}</b><br>${LANG==='tr'?'Çizimler, müzik ve sesler kodla bizim yaptığımız; yazı tipleri Bungee ve Rubik (SIL OFL); uygulama simgesi yapay zekâ üretimi (ElevenLabs); Capacitor (MIT).':'Art, music and sounds are made in code by us; fonts Bungee and Rubik (SIL OFL); app icon AI-generated (ElevenLabs); Capacitor (MIT).'}</div>`;
+ $('helpList').innerHTML=TIP_ORDER.map(k=>`<div class="it">${TIPS[LANG][k]}</div>`).join('')+`<div class="it"><b>${LANG==='tr'?'Lisanslar ve kaynaklar':'Licences and sources'}</b><br>${LANG==='tr'?'Çizimler, müzik ve sentez sesleri kodla bizim yaptığımız; ses efektleri OpenGameArt CC0 (artisticdude, rubberduck); yazı tipleri Bungee ve Rubik (SIL OFL); uygulama simgesi yapay zekâ üretimi (ElevenLabs); Capacitor (MIT).':'Art, music and synth sounds are made in code by us; sound effects OpenGameArt CC0 (artisticdude, rubberduck); fonts Bungee and Rubik (SIL OFL); app icon AI-generated (ElevenLabs); Capacitor (MIT).'}</div>`;
  const [sw,ss]=wsOf(titleSel);$('selLbl').textContent=`${t('worldW')} ${sw}-${ss}  ·  ${titleSel+1} / 1923`;$('selName').textContent=levelName(titleSel);
 }
 /* ---------- platform ---------- */
