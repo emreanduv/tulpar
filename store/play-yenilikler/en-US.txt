@@ -1,5 +1,4 @@
-Shaped by our testers:
-- A 3-step interactive guide on first launch: walk, jump, run. Each step moves on when you do it; "Skip guide" closes it any time.
-- On Android the Back button no longer quits without asking: it pauses during play and asks "Leave the game?" on the main menu.
-- "Tell a friend" added to Settings.
-- The guide card no longer covers the pause button.
+- Signs, scores and in-game text are larger and easier to read.
+- The First steps card and the on-screen display no longer cover the pause screen or its buttons.
+- Delete my data now asks first: rushed taps cannot erase your progress, and you keep the Full Version.
+- Faint text and buttons in menus are clearer.
