@@ -1,15 +1,10 @@
-name: iOS incelemeye gönder (elle)
+name: iOS başvurusunu geri çek (elle)
+# İncelemeye gönderim burada yok: malazgirt-akincilari > magaza-gonder. Yapılamayan iş kırmızı biter.
 on:
   workflow_dispatch:
     inputs:
-      surum:
-        description: "Gönderilecek App Store sürümü"
-        default: "1.1.0"
-      iptal:
-        description: "1 = incelemedeki başvuruyu geri çek"
-        default: "0"
       onay:
-        description: "Emre onayladı mı? Göndermek için EVET yaz"
+        description: "Emre onayladı mı? Geri çekmek için EVET yaz"
         default: ""
 env:
   ASC_KEY_ID: DJSHKK6T3P
@@ -17,7 +12,7 @@ env:
 permissions:
   contents: write
 jobs:
-  gonder:
+  geri-cek:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -26,11 +21,11 @@ jobs:
         env: { P8: "${{ secrets.ASC_KEY_P8 }}" }
         run: mkdir -p ~/private_keys && printf '%s' "$P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
       - run: pip3 install --quiet pyjwt cryptography
-      - env: { SURUM: "${{ inputs.surum }}", ONAY: "${{ inputs.onay }}", IPTAL: "${{ inputs.iptal }}" }
-        run: python3 araclar/asc_gonder.py
+      - env: { ONAY: "${{ inputs.onay }}" }
+        run: python3 araclar/asc_geri_cek.py
       - name: Raporu rapor dalına koy
         if: always()
         run: |
-          mkdir -p /tmp/r && cp /tmp/rapor.txt /tmp/r/gonder.txt && cd /tmp/r
+          mkdir -p /tmp/r && cp /tmp/rapor.txt /tmp/r/geri-cek.txt && cd /tmp/r
           git init -q -b rapor && git config user.name "github-actions" && git config user.email "actions@github.com"
           git add . && git commit -qm rapor && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" rapor
