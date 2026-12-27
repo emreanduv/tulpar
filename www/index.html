@@ -183,6 +183,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
   <div id="coach" hidden><div id="coachTxt"></div><button class="mb sm" id="coachOk" type="button" data-t="ok"></button><a id="coachAtla" href="#" style="color:#d8c79a;font-size:12px;text-decoration:underline;margin-top:2px">Rehberi atla</a></div>
   <div id="toast" hidden></div>
 </div></div>
+<script src="oyun-kolu.js"></script><script>/* Oynarken kol koparsa mola: ortak çekirdek burada yalnız kopmayı dinler. Tuşları oyunun kendi kodu okur; çekirdeğin taklit tuşları oyuna ulaşmadan durdurulur. */(function(){if(!window.OyunKolu)return;var esle={};['a','b','x','y','lb','rb','lt','rt','geri','baslat'].forEach(function(k){esle[k]='Unidentified'});['keydown','keyup'].forEach(function(t){addEventListener(t,function(e){if(e._oyunKolu)e.stopImmediatePropagation()},true)});OyunKolu.kur({esle:esle,koptu:function(){if(window.kolKoptu)window.kolKoptu()}})})();</script>
 <script src="pano.js"></script>
 <script>
 (()=>{
@@ -784,8 +785,11 @@ const KLAVYE={ArrowUp:'yukari',KeyW:'yukari',ArrowDown:'asagi',KeyS:'asagi',Arro
 addEventListener('keydown',e=>{const k=KLAVYE[e.code];if(!k)return;e.preventDefault();if(!e.repeat)bas('klavye',(aktifKap()&&e.code==='Escape')?'b':k,true);},true);
 addEventListener('keyup',e=>{const k=KLAVYE[e.code];if(!k)return;e.preventDefault();bas('klavye',k,false);if(e.code==='Escape')bas('klavye','b',false);},true);
 addEventListener('blur',()=>{for(const k in kaynak)for(const x in kaynak[k])kaynak[k][x]=false;});
+/* Kol oyunda koparsa (oyun-kolu.js bildirir) basılı tuşlar bırakılır, mola açılır. Dönen kolu uyandıran basış seçim yapmaz: bütün düğmeler bırakılana kadar kol okunmaz. */
+let kolBekle=false;window.kolKoptu=()=>{kolBekle=true;kaynak.kol={};if((state==='play'||state==='intro')&&!aktifKap())toggleMenu(true);};
 function kolOku(){const kollar=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];if(!kollar.length)return;
  const k=kollar[0],b=i=>!!(k.buttons[i]&&k.buttons[i].pressed),ax=k.axes[0]||0,ay=k.axes[1]||0;
+ if(kolBekle){if(k.buttons.some(x=>x.pressed)||Math.abs(ax)>.5||Math.abs(ay)>.5)return;kolBekle=false;}
  const d={yukari:b(12)||ay<-.5,asagi:b(13)||ay>.5,sol:b(14)||ax<-.5,sag:b(15)||ax>.5,a:b(0),b:b(1)||b(2)||b(3),menu:b(9)||b(8)};
  for(const[x,v]of Object.entries(d))bas('kol',x,v);}
 let tapA=0;
