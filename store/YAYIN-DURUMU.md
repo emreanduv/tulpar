@@ -26,3 +26,6 @@
 - App Store: 1.1.12 (build 21) TestFlight'ta; sürüm açıldı, metinler ve 4 set × 7 açıklamalı görsel yüklendi (asc-magaza). İncelemeye gönderim Emre'nin cihaz denemesinden sonra (ios-gonder surum=1.1.12 onay=EVET).
 - SON-SURUM 1.1.11 (App Store'da yayında).
 - Üretim başvurusu taslağı: store/uretim-basvurusu.md (14 gün ≈ 27 Aralık'ta dolar).
+
+## 27 Aralık 2026 — Google Play üretim erişimi başvurusu gönderildi
+- 14 gün / 12 testçi ölçütleri tamamlandı. Başvuru 10:10ta gönderildi (cevaplar store/uretim-basvurusu.md ile aynı içerik, 300 karaktere kısaltıldı; beklenen yükleme 10 bin-100 bin, test kullanıcısı bulmak: Kolay). Google genelde 7 gün içinde e-postayla bildirir. Onay gelince 1.1.12 üretime çıkar, vitrin.js URUNLER e Play paketi eklenir.
