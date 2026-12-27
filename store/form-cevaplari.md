@@ -1,7 +1,7 @@
 # Tulpar — Mağaza formlarının hazır cevapları
 
 ## Ücretli uygulama için bir kerelik şartlar (Mr. Anduv! hesabında daha önce yapılmadıysa)
-- **App Store Connect:** Business → "Paid Apps" sözleşmesi imzalanmış, banka ve vergi (W-8BEN) bilgileri girilmiş olmalı (uygulama içi satın alma için de şart). Uygulama fiyatı **0 (ücretsiz)**; Uygulama içi satın alma: **Tam Sürüm** (`com.anduv.tulpar.tamsurum`, tüketilmeyen/non-consumable, 1,99 $). Dünya 1 (1-1…1-4) ücretsiz; Dünya 2 ve sonrası Tam Sürüm ile açılır. Ana ekranda ★ Tam Sürüm, Ayarlar'da satın al ve "Satın alımı geri yükle".
+- **App Store Connect:** Business → "Paid Apps" sözleşmesi imzalanmış, banka ve vergi (W-8BEN) bilgileri girilmiş olmalı (uygulama içi satın alma için de şart). Uygulama fiyatı **0 (ücretsiz)**; Uygulama içi satın alma: **Tam Sürüm** (`com.anduv.tulpar.tamsurum`, tüketilmeyen/non-consumable, 1,99 $). İlk 38 bölüm ücretsiz; 39–1923 Tam Sürüm ile açılır. Ana ekranda ★ Tam Sürüm, Ayarlar'da satın al ve "Satın alımı geri yükle".
 - **Google Play Console:** Ödeme profili (Payments profile) açılmış ve hesaba bağlanmış olmalı.
 - **Google Play:** Uygulama **Ücretsiz** açılır (Mr. Anduv! kuralı G70: doğrudan paralı ürün yok). Ödemeler profili gerekir; Para kazanma → Uygulama içi ürünler → `com.anduv.tulpar.tamsurum` (1,99 $).
 
@@ -14,7 +14,7 @@
   - Şiddet: Evet, çizgi film tarzı. Düşmanın üstüne basılır, düşman yassılır ya da ekrandan düşer. Kan yok.
   - Korku, cinsellik, çıplaklık, küfür, uyuşturucu/alkol/tütün, kumar: Hayır
   - Kullanıcı etkileşimi, sohbet, paylaşım, konum: Hayır
-  - Dijital satın alma (uygulama içi): Hayır
+  - Dijital satın alma: Evet (tek seferlik Tam Sürüm, 1,99 $; rastgele içerik yok)
 - **Hedef kitle:** 13 yaş ve üzeri (13–15, 16–17, 18+). Çocuklara özel tasarlanmadı.
 - **Veri güvenliği:** Veri toplanmıyor, paylaşılmıyor → "Hayır", form biter.
 - **Gizlilik politikası URL'si:** https://emreanduv.github.io/tulpar/gizlilik.html
