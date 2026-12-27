@@ -23,7 +23,6 @@ BildirimOrtak.kur({
     ]
   },
   ayarSatiri: '#setHelp',
-  silDugmesi: '#setErase',
   kayitAnahtari: /^tulpar_v1$/,
   renk: { zemin: '#1d1830', yazi: '#f8f4ea', vurgu: '#f0c048' }
 });
