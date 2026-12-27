@@ -29,16 +29,16 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
 .ov>*{flex-shrink:0}
 .ov[hidden]{display:none!important}
 .ov.dim{background:rgba(18,11,7,.96)}
-#ovTitle>.mb,#ovSel>.mb,#ovTam>.mb,#ovWin>.mb{width:min(290px,84%);min-width:0}
+#ovTitle>.mb,#ovSel>.mb,#ovTam>.mb,#ovWin>.mb,#ovSil>#silVaz{width:min(290px,84%);min-width:0}
 #ovTitle>.mb.kar{width:min(250px,72%)}
-.ov h2{font:400 22px "Bungee",sans-serif;color:var(--gold);text-shadow:2px 2px 0 var(--ink)}
+.ov h2{text-transform:uppercase;font:400 22px "Bungee",sans-serif;color:var(--gold);text-shadow:2px 2px 0 var(--ink)}
 .ov p{color:var(--cream);font-size:13px;line-height:1.4;max-width:320px}
 .mb{min-width:62%;max-width:340px;padding:11px 14px;border:2px solid var(--gold);border-radius:10px;background:rgba(58,38,24,.92);color:#f3d48e;font:800 19px "Rubik",sans-serif;box-shadow:0 3px 0 var(--ink)}
 .mb.sm{font-size:15px;padding:9px 12px;min-width:0}
-.mb[disabled]{opacity:.5;border-color:#7a6040;color:#c9a46a}
+.mb[disabled]{border-color:#7a6040;color:#c9a46a;box-shadow:none}
 .mb:active{transform:translateY(2px)}
 .row2{display:flex;gap:10px;justify-content:center;width:100%;max-width:420px}
-.row2 .mb{flex:1;min-width:0}
+.row2 .mb{flex:1;min-width:0;padding-left:6px;padding-right:6px}
 #ovTitle{justify-content:flex-start;padding-top:10px;gap:8px}
 #ovTitle .top{display:flex;justify-content:space-between;align-items:stretch;gap:6px;width:100%}
 #ovTitle .top .mb{font-size:13px;padding:7px 10px;white-space:nowrap}
@@ -46,7 +46,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
 #ovTitle .logo{margin-top:auto;font:400 36px/1.04 "Bungee",sans-serif;text-align:center;color:var(--gold);letter-spacing:2px;text-shadow:3px 3px 0 var(--ink),0 0 18px rgba(224,176,72,.35)}
 #ovTitle .logo small{display:block;font:800 14px/1 "Rubik",sans-serif;letter-spacing:.5px;color:var(--cream);margin:-1px 0 1px;text-shadow:1px 1px 0 var(--ink)}
 #ovTitle .sub{font:500 14px "Rubik",sans-serif;color:var(--cream);margin-top:-2px;margin-bottom:auto;text-shadow:1px 1px 0 var(--ink)}
-#ovTitle .imza{font-size:12px;color:var(--gold);opacity:.85;margin-top:2px}
+#ovTitle .imza{font-size:12px;color:var(--gold);margin-top:2px;padding:1px 10px;border-radius:9px;background:rgba(18,11,7,.72)}
 .lnk{position:absolute;bottom:8px;right:10px;font-size:11px;color:var(--gold);opacity:.7}
 #ovHelp{justify-content:flex-start;overflow:auto}
 #ovHelp{justify-content:flex-start;overflow:hidden}
@@ -60,6 +60,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
 #coach b{color:var(--gold)}
 #coach.soft{pointer-events:none;background:rgba(18,11,7,.88)}
 #coach.soft a{pointer-events:auto}
+.ov:not([hidden])~#coach.soft{display:none}
 #toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(18,11,7,.92);border:1px solid var(--gold);color:var(--cream);font-size:13px;white-space:nowrap}
 #toast[hidden]{display:none}
 .tp-odak{outline:3px solid #fff3c0!important;outline-offset:3px}
@@ -69,7 +70,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
 .tp-kabuk[hidden]{display:none}
 #frame{z-index:1}
 .tp-ad{position:absolute;color:var(--gold);font:800 14px "Rubik",sans-serif;letter-spacing:3px;white-space:nowrap;opacity:.9;text-shadow:1px 1px 0 var(--ink)}
-.tp-imza{position:absolute;color:var(--gold);opacity:.75;font:400 12px "Rubik",sans-serif;white-space:nowrap;pointer-events:none}
+.tp-imza{position:absolute;color:var(--gold);font:400 12px "Rubik",sans-serif;white-space:nowrap;pointer-events:none}
 .tp-hac{position:absolute;width:130px;height:130px;transform-origin:0 0}
 .tp-hac i{position:absolute;background:#1c130d;border:2px solid #5a3a22;box-sizing:border-box}
 .tp-hac i.d{left:43px;top:0;width:44px;height:130px;border-radius:9px}
@@ -148,6 +149,12 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
     <button class="mb" id="cKal" type="button" data-t="exitStay"></button>
     <button class="mb sm" id="cCik" type="button" data-t="exitGo"></button>
   </div>
+  <div id="ovSil" class="ov dim" hidden>
+    <h2 data-t="erQ"></h2>
+    <p data-t="erTxt"></p>
+    <button class="mb sm" id="silEvet" type="button" data-t="erGo"></button>
+    <button class="mb" id="silVaz" type="button" data-t="erNo"></button>
+  </div>
   <div id="ovHelp" class="ov dim" hidden>
     <h2 data-t="help"></h2>
     <div class="list" id="helpList"></div>
@@ -186,7 +193,8 @@ let ctx=cv.getContext('2d');ctx.setTransform(SC,0,0,SC,0,0);ctx.imageSmoothingEn
 const FONT='"Rubik",sans-serif';
 
 /* ---------- save ---------- */
-let save={unlocked:1,auto:false,sound:true,tamga:{},kar:'karagoz'};
+const YENI_KAYIT=()=>({unlocked:1,auto:false,sound:true,tamga:{},kar:'karagoz'});
+let save=YENI_KAYIT();
 try{const s=JSON.parse(localStorage.getItem('tulpar_v1')||'null');if(s)save=Object.assign(save,s);}catch(e){}
 let KAR=save.kar==='hacivat'?'hacivat':'karagoz';
 function persist(){try{localStorage.setItem('tulpar_v1',JSON.stringify(save));}catch(e){}}
@@ -550,9 +558,9 @@ function musicTick(){if(window.SesKurtarici&&SesKurtarici.disMuzik&&SesKurtarici
 const APP_VER='1.1.13';
 const AR_L='◀︎',AR_R='▶︎';
 const L10={
-tr:{tamTtl:'Tam Sürüm',tamBuy:'Tam Sürümü Al',tamRestore:'Satın alımı geri yükle',tamLater:'Şimdi değil',tamTxt:'Gök Yolu\'nun tamamı: 1923 bölüm, bütün dünyalar ve Yelbegen\'in kaleleri. Bir kez al, hep senin.',tamTxtEnd:'{n} bölümü bitirdin, eline sağlık! Yolun devamı için Tam Sürüm\'ü bir kez al: 1923 bölüm, bütün dünyalar.',tamOk:'Tam Sürüm açıldı. İyi yolculuklar!',tamNone:'Geri yüklenecek satın alım bulunamadı',g_ruzgar:'Rüzgârlı bölüm: esintiye dikkat!',g_karanlik:'Karanlık bölüm: ışığın yalnız etrafında',g_kayan:'Kayan gök: ekran kendiliğinden ilerler!',g_kuzgun:'Kuzgun akını: gökten sürüler gelir',map:'Harita',mapHint:'◀︎ ▶︎ yürü · A gir · dokunarak da yürüyebilirsin',kimiz:'Kımız Otağı',kimizGot:'Kımız içtin! +1 can',kimizNo:'Bu dünyanın kımızını içtin',evTxt:'Tulpar seni bekliyor, yola çık!',evName:'Karagöz ile Hacivat\'ın Otağı',share:'Arkadaşına öner',exitQ:'Oyundan çıkılsın mı?',exitTxt:'İlerlemen kayıtlı; döndüğünde kaldığın yerden sürersin.',exitStay:'Oyunda kal',exitGo:'Çık',subtitle:'Gök Yolu · Tulpar\'ın sırtında 1923 bölüm',new:'Yeni Yolculuk',cont:'Devam Et',sel:'Bölüm Seç',selLock:'🔒 Bölüm Seç · bir bölüm bitir',help:'Nasıl Oynanır',settings:'Ayarlar',select:'Bölüm Seç',start:'Başla',back:'Geri',pause:'Mola',resume:'Devam',restart:'Bölümü baştan başlat',home:'Ana menü',langBtn:'Dil: Türkçe',mzOto:'🎧 Kendi müziğim: Otomatik',mzHep:'🎧 Kendi müziğim: Her zaman',soundOn:'Ses: Açık',soundOff:'Ses: Kapalı',autoOn:'Otomatik koşu: Açık',autoOff:'Otomatik koşu: Kapalı',rate:'Puan ver',feedback:'Bize yaz',erase:'Verilerimi sil',eraseSure:'Emin misin? Tekrar dokun',close:'Kapat',ok:'Tamam',resetGuide:'Rehberi baştan göster',guideReset:'Rehber baştan gösterilecek',shareWin:'Paylaş',continue:'Devam',worldClear:'Dünya {w} tamam!',worldTxt:'Yelbegen yenildi. Tulpar\'la yol sürüyor: bölüm {n} / 1923.',rateQ:'Gök Yolu\'nu beğendin mi?',idea:'Önerim var',later:'Sonra',copied:'Bağlantı kopyalandı',shareText:'Karagöz ile Hacivat: Gök Yolu. Kanatlı Tulpar\'la 1923 bölümlük platform macerası. Bir Mr. Anduv! yapımı.',logoIle:'ile',hero:'%U',k_karagoz:'Karagöz',k_hacivat:'Hacivat',karBtn:'Kahraman: ',karD_karagoz:'hızlı koşar',karD_hacivat:'yüksek zıplar, uzun süzülür',karS_karagoz:'Ah Hacivat ah! Yine yola düştük.',karS_hacivat:'Hay hak! Yâr bana bir eğlence, medet!',world:'DÜNYA',time:'ZAMAN',auto:'OTO',level:'Bölüm',yel:'Yelbegen bekliyor!',gate:'Tulpar kale kapısında bekliyor',clear:'Bölüm tamam!',flag:'Tuğ bonusu: ',tamga:'Tamga: ',over1:'Yol bitmedi!',over2:'%K yeniden doğrulur.',over3:'A: yeniden dene',end1:'1923 bölümlük yol tamam!',end2:'Toplanan tamga: ',end3:'Tulpar, Karagöz ve Hacivat Ötüken\'e döndü.',worldW:'Dünya',
+tr:{tamTtl:'Tam Sürüm',tamBuy:'Tam Sürümü Al',tamRestore:'Satın alımı geri yükle',tamLater:'Şimdi değil',tamTxt:'Gök Yolu\'nun tamamı: 1923 bölüm, bütün dünyalar ve Yelbegen\'in kaleleri. Bir kez al, hep senin.',tamTxtEnd:'{n} bölümü bitirdin, eline sağlık! Yolun devamı için Tam Sürüm\'ü bir kez al: 1923 bölüm, bütün dünyalar.',tamOk:'Tam Sürüm açıldı. İyi yolculuklar!',tamNone:'Geri yüklenecek satın alım bulunamadı',g_ruzgar:'Rüzgârlı bölüm: esintiye dikkat!',g_karanlik:'Karanlık bölüm: ışığın yalnız etrafında',g_kayan:'Kayan gök: ekran kendiliğinden ilerler!',g_kuzgun:'Kuzgun akını: gökten sürüler gelir',map:'Harita',mapHint:'◀︎ ▶︎ yürü · A gir · dokunarak da yürüyebilirsin',kimiz:'Kımız Otağı',kimizGot:'Kımız içtin! +1 can',kimizNo:'Bu dünyanın kımızını içtin',evTxt:'Tulpar seni bekliyor, yola çık!',evName:'Karagöz ile Hacivat\'ın Otağı',share:'Arkadaşına öner',exitQ:'Oyundan çıkılsın mı?',exitTxt:'İlerlemen kayıtlı; döndüğünde kaldığın yerden sürersin.',exitStay:'Oyunda kal',exitGo:'Çık',subtitle:'Gök Yolu · Tulpar\'ın sırtında 1923 bölüm',new:'Yeni Yolculuk',cont:'Devam Et',sel:'Bölüm Seç',selLock:'🔒 Bölüm Seç · bir bölüm bitir',help:'Nasıl Oynanır',settings:'Ayarlar',select:'Bölüm Seç',start:'Başla',back:'Geri',pause:'Mola',resume:'Devam',restart:'Bölümü baştan başlat',home:'Ana menü',langBtn:'Dil: Türkçe',mzOto:'🎧 Kendi müziğim: Otomatik',mzHep:'🎧 Kendi müziğim: Her zaman',soundOn:'Ses: Açık',soundOff:'Ses: Kapalı',autoOn:'Otomatik koşu: Açık',autoOff:'Otomatik koşu: Kapalı',rate:'Puan ver',feedback:'Bize yaz',erase:'Verilerimi sil',erQ:'Verilerin silinsin mi?',erTxt:'İlerlemen, tamgaların ve oyun seçimlerin silinir, geri gelmez. Tam Sürüm satın alımın kalır.',erGo:'Evet, sil',erNo:'Vazgeç',close:'Kapat',ok:'Tamam',resetGuide:'Rehberi baştan göster',guideReset:'Rehber baştan gösterilecek',shareWin:'Paylaş',continue:'Devam',worldClear:'Dünya {w} tamam!',worldTxt:'Yelbegen yenildi. Tulpar\'la yol sürüyor: bölüm {n} / 1923.',rateQ:'Gök Yolu\'nu beğendin mi?',idea:'Önerim var',later:'Sonra',copied:'Bağlantı kopyalandı',shareText:'Karagöz ile Hacivat: Gök Yolu. Kanatlı Tulpar\'la 1923 bölümlük platform macerası. Bir Mr. Anduv! yapımı.',logoIle:'ile',hero:'%U',k_karagoz:'Karagöz',k_hacivat:'Hacivat',karBtn:'Kahraman: ',karD_karagoz:'hızlı koşar',karD_hacivat:'yüksek zıplar, uzun süzülür',karS_karagoz:'Ah Hacivat ah! Yine yola düştük.',karS_hacivat:'Hay hak! Yâr bana bir eğlence, medet!',world:'DÜNYA',time:'ZAMAN',auto:'OTO',level:'Bölüm',yel:'Yelbegen bekliyor!',gate:'Tulpar kale kapısında bekliyor',clear:'Bölüm tamam!',flag:'Tuğ bonusu: ',tamga:'Tamga: ',over1:'Yol bitmedi!',over2:'%K yeniden doğrulur.',over3:'A: yeniden dene',end1:'1923 bölümlük yol tamam!',end2:'Toplanan tamga: ',end3:'Tulpar, Karagöz ve Hacivat Ötüken\'e döndü.',worldW:'Dünya',
  pamukkale:'Pamukkale Travertenleri',karadeniz:'Karadeniz Yaylası',agri:'Ağrı Dağı Eteği',isikgol:'Isık Göl Kıyısı',van:'Van Gölü Kıyısı',kapadokya:'Peri Bacaları',forest:'Ötüken Ormanı',steppe:'Bozkır Rüzgârı',night:'Ay Işığı Ormanı',dusk:'Alacakaranlık Bozkırı',under:'Yeraltı Yolu',sky:'Gök Katları',kale:'Demir Kale',iron:'Demir Dağ',last:'Yolun Sonu'},
-en:{tamTtl:'Full Version',tamBuy:'Get the Full Version',tamRestore:'Restore purchase',tamLater:'Not now',tamTxt:'The whole Sky Road: 1923 levels, every world and every castle of Yelbegen. Buy once, keep forever.',tamTxtEnd:'You finished {n} levels, well done! Unlock the rest of the road once: 1923 levels, every world.',tamOk:'Full Version unlocked. Safe travels!',tamNone:'No purchase found to restore',g_ruzgar:'Windy level: mind the gusts!',g_karanlik:'Dark level: light only around you',g_kayan:'Moving sky: the screen scrolls on its own!',g_kuzgun:'Raven raid: flocks keep coming',map:'Map',mapHint:'◀︎ ▶︎ walk · A enter · or tap a level',kimiz:'Kumis Yurt',kimizGot:'You drank kumis! +1 life',kimizNo:'Already drank this world\'s kumis',evTxt:'Tulpar is waiting, hit the road!',evName:'Karagöz & Hacivat\'s Yurt',share:'Tell a friend',exitQ:'Leave the game?',exitTxt:'Your progress is saved; you will pick up where you left off.',exitStay:'Keep playing',exitGo:'Exit',subtitle:'Sky Road · 1923 levels on the winged Tulpar',new:'New Journey',cont:'Continue',sel:'Select Level',selLock:'🔒 Select Level · clear a level',help:'How to Play',settings:'Settings',select:'Select Level',start:'Start',back:'Back',pause:'Paused',resume:'Resume',restart:'Restart level',home:'Main menu',langBtn:'Language: English',mzOto:'🎧 My own music: Auto',mzHep:'🎧 My own music: Always',soundOn:'Sound: On',soundOff:'Sound: Off',autoOn:'Auto-run: On',autoOff:'Auto-run: Off',rate:'Rate the game',feedback:'Write to us',erase:'Delete my data',eraseSure:'Sure? Tap again',close:'Close',ok:'OK',resetGuide:'Show the guide again',guideReset:'The guide will show again',shareWin:'Share',continue:'Continue',worldClear:'World {w} cleared!',worldTxt:'Yelbegen is defeated. The journey goes on: level {n} / 1923.',rateQ:'Enjoying Sky Road?',idea:'I have a suggestion',later:'Later',copied:'Link copied',shareText:'Karagöz & Hacivat: Sky Road. A 1923-level platformer on the winged Tulpar. A Mr. Anduv! game.',logoIle:'&',hero:'%U',k_karagoz:'Karagöz',k_hacivat:'Hacivat',karBtn:'Hero: ',karD_karagoz:'runs faster',karD_hacivat:'jumps higher, glides longer',karS_karagoz:'Oh Hacivat! On the road again.',karS_hacivat:'Hay hak! Grant me some fun, I pray!',world:'WORLD',time:'TIME',auto:'AUTO',level:'Level',yel:'Yelbegen awaits!',gate:'Tulpar waits at the castle gate',clear:'Level clear!',flag:'Standard bonus: ',tamga:'Tamga: ',over1:'The road goes on!',over2:'%K rises again.',over3:'A: try again',end1:'All 1923 levels cleared!',end2:'Tamgas collected: ',end3:'Tulpar, Karagöz and Hacivat return home.',worldW:'World',
+en:{tamTtl:'Full Version',tamBuy:'Get the Full Version',tamRestore:'Restore purchase',tamLater:'Not now',tamTxt:'The whole Sky Road: 1923 levels, every world and every castle of Yelbegen. Buy once, keep forever.',tamTxtEnd:'You finished {n} levels, well done! Unlock the rest of the road once: 1923 levels, every world.',tamOk:'Full Version unlocked. Safe travels!',tamNone:'No purchase found to restore',g_ruzgar:'Windy level: mind the gusts!',g_karanlik:'Dark level: light only around you',g_kayan:'Moving sky: the screen scrolls on its own!',g_kuzgun:'Raven raid: flocks keep coming',map:'Map',mapHint:'◀︎ ▶︎ walk · A enter · or tap a level',kimiz:'Kumis Yurt',kimizGot:'You drank kumis! +1 life',kimizNo:'Already drank this world\'s kumis',evTxt:'Tulpar is waiting, hit the road!',evName:'Karagöz & Hacivat\'s Yurt',share:'Tell a friend',exitQ:'Leave the game?',exitTxt:'Your progress is saved; you will pick up where you left off.',exitStay:'Keep playing',exitGo:'Exit',subtitle:'Sky Road · 1923 levels on the winged Tulpar',new:'New Journey',cont:'Continue',sel:'Select Level',selLock:'🔒 Select Level · clear a level',help:'How to Play',settings:'Settings',select:'Select Level',start:'Start',back:'Back',pause:'Paused',resume:'Resume',restart:'Restart level',home:'Main menu',langBtn:'Language: English',mzOto:'🎧 My own music: Auto',mzHep:'🎧 My own music: Always',soundOn:'Sound: On',soundOff:'Sound: Off',autoOn:'Auto-run: On',autoOff:'Auto-run: Off',rate:'Rate the game',feedback:'Write to us',erase:'Delete my data',erQ:'Delete your data?',erTxt:'Your progress, tamgas and game choices will be deleted for good. Your Full Version purchase stays.',erGo:'Yes, delete',erNo:'Cancel',close:'Close',ok:'OK',resetGuide:'Show the guide again',guideReset:'The guide will show again',shareWin:'Share',continue:'Continue',worldClear:'World {w} cleared!',worldTxt:'Yelbegen is defeated. The journey goes on: level {n} / 1923.',rateQ:'Enjoying Sky Road?',idea:'I have a suggestion',later:'Later',copied:'Link copied',shareText:'Karagöz & Hacivat: Sky Road. A 1923-level platformer on the winged Tulpar. A Mr. Anduv! game.',logoIle:'&',hero:'%U',k_karagoz:'Karagöz',k_hacivat:'Hacivat',karBtn:'Hero: ',karD_karagoz:'runs faster',karD_hacivat:'jumps higher, glides longer',karS_karagoz:'Oh Hacivat! On the road again.',karS_hacivat:'Hay hak! Grant me some fun, I pray!',world:'WORLD',time:'TIME',auto:'AUTO',level:'Level',yel:'Yelbegen awaits!',gate:'Tulpar waits at the castle gate',clear:'Level clear!',flag:'Standard bonus: ',tamga:'Tamga: ',over1:'The road goes on!',over2:'%K rises again.',over3:'A: try again',end1:'All 1923 levels cleared!',end2:'Tamgas collected: ',end3:'Tulpar, Karagöz and Hacivat return home.',worldW:'World',
  pamukkale:'Pamukkale Terraces',karadeniz:'Black Sea Highlands',agri:'Foot of Mount Ararat',isikgol:'Shores of Issyk-Kul',van:'Shores of Lake Van',kapadokya:'Fairy Chimneys',forest:'Ötüken Forest',steppe:'Windy Steppe',night:'Moonlit Forest',dusk:'Dusk Steppe',under:'Underground Path',sky:'Sky Realms',kale:'Iron Castle',iron:'Iron Mountain',last:'End of the Road'}};
 const TIPS={
 tr:{muzik:'<b>Kendi müziğin:</b> Spotify ya da YouTube dinlerken oynamak için <b>Ayarlar › Müzik › Kapalı</b> de; oyunun müziği susar, efektler müziğinle karışır.',kontrol:`<b>${AR_L} ${AR_R}</b> yürü · <b>A</b> zıpla (basılı tut: daha yüksek) · <b>B</b> basılı tut: koş`,ilk1:`<b>${AR_R}</b> ile sağa yürü`,ilk2:`<b>A</b> ile zıpla · basılı tutarsan daha yükseğe`,ilk3:`<b>B</b> basılı tut, <b>${AR_R}</b> ile koş`,
@@ -615,7 +623,7 @@ refreshUI=(f=>function(){f.apply(this,arguments);try{sigdir();}catch(e){}})(refr
  const canSel=save.unlocked>1;$('bSel').textContent=canSel?t('sel'):t('selLock');$('bSel').disabled=!canSel;
  $('bMusic').textContent=save.sound?'♪':'✕';
  $('setLang').textContent=t('langBtn');$('setSound').textContent=save.sound?t('soundOn'):t('soundOff');$('setDisMz').hidden=true;$('setAuto').textContent=save.auto?t('autoOn'):t('autoOff');{const kt='‹\uFE0E '+t('karBtn')+karAd()+' ›\uFE0E';$('bKar').textContent=kt;$('setKar').textContent=t('karBtn')+karAd()+' · '+t('karD_'+KAR);}
- $('setErase').textContent=eraseArm?t('eraseSure'):t('erase');
+ $('setErase').textContent=t('erase');
  $('setRate').hidden=!canRate();
  $('helpList').innerHTML=TIP_ORDER.map(k=>`<div class="it">${TIPS[LANG][k]}</div>`).join('')+`<div class="it"><b>${LANG==='tr'?'Lisanslar ve kaynaklar':'Licences and sources'}</b><br>${LANG==='tr'?'Çizimler, müzik ve sentez sesleri kodla bizim yaptığımız; ses efektleri OpenGameArt CC0 (artisticdude, rubberduck); yazı tipleri Bungee ve Rubik (SIL OFL); uygulama simgesi yapay zekâ üretimi (ElevenLabs); Capacitor (MIT).':'Art, music and synth sounds are made in code by us; sound effects OpenGameArt CC0 (artisticdude, rubberduck); fonts Bungee and Rubik (SIL OFL); app icon AI-generated (ElevenLabs); Capacitor (MIT).'}</div>`;
  const [sw,ss]=wsOf(titleSel);$('selLbl').textContent=`${t('worldW')} ${sw}-${ss}  ·  ${titleSel+1} / 1923`;$('selName').textContent=levelName(titleSel);
@@ -649,19 +657,19 @@ function tamEkrani(sonra,bolumSonu,vazgec){if(WEBK()){WebKilit.ac({n:tamSinir(),
 function tamKapat(acildi){hide('ovTam');const s=tamSonra,v=tamVaz;tamSonra=null;tamVaz=null;if(acildi&&s)s();else if(!acildi&&v)v();}
 const canRate=()=>native&&!isQuest&&!!(CAP.Plugins&&CAP.Plugins.InAppReview);
 /* ---------- ekran katmanları ---------- */
-const OVS=['coach','ovCikis','ovTam','rateBox','ovWin','ovHelp','ovSet','ovSel','ovPause','ovLang','ovTitle'];
-let coachOn=false,coachSoft=false,retTo=null,pendingNext=null,eraseArm=false;
+const OVS=['coach','ovSil','ovCikis','ovTam','rateBox','ovWin','ovHelp','ovSet','ovSel','ovPause','ovLang','ovTitle'];
+let coachOn=false,coachSoft=false,retTo=null,pendingNext=null,silAn=0;
 const vis=id=>{const el=$(id);return el&&!el.hidden;};
 function sigdir(){ // açık katmanlar oyun kutusuna sığmazsa orantılı küçült (hiçbir düğme kesilmesin)
  document.querySelectorAll('.ov').forEach(el=>{if(el.hidden||el.id==='ovHelp')return;el.style.zoom='';let z=1;
   for(let k=0;k<4;k++){const ch=el.clientHeight,sh=el.scrollHeight;if(sh<=ch+1)break;z=Math.max(.7,z*ch/sh*.98);el.style.zoom=z;}});}
 function show(id){$(id).hidden=false;refreshUI();odakSifirla();sigdir();requestAnimationFrame(sigdir);}
 function hide(id){$(id).hidden=true;odakSifirla();}
-function uiPaused(){return coachOn||['ovCikis','ovTam','rateBox','ovWin','ovHelp','ovSet','ovSel','ovPause','ovLang'].some(vis);}
+function uiPaused(){return coachOn||['ovSil','ovCikis','ovTam','rateBox','ovWin','ovHelp','ovSet','ovSel','ovPause','ovLang'].some(vis);}
 let menuOpen=false;
 function toggleMenu(force){const open=force!==undefined?force:!vis('ovPause');if(open&&!(state==='play'||state==='intro'||state==='map'))return;if(open){$('pRestart').hidden=state==='map';$('pMap').hidden=state==='map';}menuOpen=open;if(open)show('ovPause');else{hide('ovPause');if(AC&&musOn)musNext=AC.currentTime+.05;}}
 function toast(msg){const el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200);}
-function goTitle(){musOn=false;state='title';menuOpen=false;['ovPause','ovSet','ovHelp','ovWin','rateBox','ovSel'].forEach(id=>$(id).hidden=true);coachHide();coachSoft=false;show('ovTitle');}
+function goTitle(){musOn=false;state='title';menuOpen=false;['ovPause','ovSil','ovSet','ovHelp','ovWin','rateBox','ovSel'].forEach(id=>$(id).hidden=true);coachHide();coachSoft=false;show('ovTitle');}
 function startGame(i){initAudio();lives=3;coins=0;score=0;carry={size:0,mount:false};checkX=null;hide('ovTitle');hide('ovSel');startLevel(i);}
 /* ---------- rehber (ipucu kartları) ---------- */
 function coachTick(){
@@ -726,7 +734,13 @@ on('bKar',karDegis);on('setKar',karDegis);
 on('setRate',()=>askRate());on('setTam',()=>tamEkrani(null));on('bTam',()=>tamEkrani(null));on('setRestore',async()=>{const ok=await tamGeriYukle();toast(ok?t('tamOk'):t('tamNone'));});
 on('tBuy',async()=>{const ok=await tamSatinAl();if(ok){toast(t('tamOk'));tamKapat(true);}});on('tRestore',async()=>{const ok=await tamGeriYukle();toast(ok?t('tamOk'):t('tamNone'));if(ok)tamKapat(true);});on('tLater',()=>tamKapat(false));on('setFeed',()=>feedback());
 let helpRet=null;on('setHelp',()=>{helpRet='ovSet';hide('ovSet');show('ovHelp');});
-on('setErase',()=>{if(!eraseArm){eraseArm=true;refreshUI();setTimeout(()=>{eraseArm=false;refreshUI();},4000);return;}try{localStorage.removeItem('tulpar_v1');}catch(e){}location.reload();});
+/* Verilerimi sil: görünen soru. Vazgeç, "Verilerimi sil"e basılan yere gelir: aceleyle ikinci kez dokunan hiçbir şey silmez. */
+on('setErase',()=>{const o=y=>{const r=$(y).getBoundingClientRect();return r.top+r.height/2;},hedef=o('setErase');hide('ovSet');const k=$('ovSil');k.style.paddingTop=k.style.paddingBottom='';show('ovSil');silAn=Date.now();
+ const s=k.getBoundingClientRect(),ust=$('silVaz').getBoundingClientRect().bottom-k.firstElementChild.getBoundingClientRect().top,v=$('silVaz').getBoundingClientRect().height/2;
+ const alt=Math.max(0,Math.min(s.bottom-hedef-v,s.height-ust-8));k.style.justifyContent='flex-end';k.style.paddingTop='0';k.style.paddingBottom=alt+'px';});
+on('silVaz',()=>{hide('ovSil');show('ovSet');});
+/* Kayıt silinir (ortak çekirdekler silmeyi duyup bildirimleri iptal eder); satın alınmış Tam Sürüm geri yazılır, hiçbir zaman düşmez. */
+on('silEvet',()=>{if(Date.now()-silAn<600)return;const tam=save.tam?{tam:true,tamNeden:save.tamNeden}:null;save=Object.assign(YENI_KAYIT(),tam);try{localStorage.removeItem('tulpar_v1');}catch(e){}if(tam)persist();location.reload();});
 on('setOk',()=>{hide('ovSet');if(retTo){show(retTo);retTo=null;}});
 /* Android geri tuşu (Testers Community raporu, 23 Ara 2026; Gelişim Defteri G158): açık perdeyi kapatır, oyunda molayı açar, haritada ana menüye döner, ana menüde "Oyundan çıkılsın mı?" diye sorar. Uygulama hiçbir zaman sorusuz kapanmaz. */
 function geriTusu(){
@@ -750,9 +764,9 @@ const kaynak={pad:{},klavye:{},kol:{}};let onceki={},odak=null,kumandaIzi=false;
 function aktifKap(){for(const id of OVS){if(id==='coach'){if(coachOn&&vis('coach'))return $('coach');continue;}if(vis(id))return $(id);}return null;}
 const gorunur=el=>!!el&&!el.hidden&&el.offsetParent!==null&&el.getBoundingClientRect().width>0;
 const dugmeler=kap=>[...kap.querySelectorAll('button:not([disabled])')].filter(gorunur);
-const VARS='#cKal,#tBuy,#coachOk,#lTr,#bCont:not([disabled]),#bNew,#pRes,#sGo,#setOk,#hOk,#wGo,#rLater';
+const VARS='#silVaz,#cKal,#tBuy,#coachOk,#lTr,#bCont:not([disabled]),#bNew,#pRes,#sGo,#setOk,#hOk,#wGo,#rLater';
 function varsayilan(kap){const l=dugmeler(kap);for(const q of VARS.split(',')){const b=l.find(x=>x.matches(q));if(b)return b;}return l[0]||null;}
-const GERI={ovCikis:'#cKal',ovTam:'#tLater',ovPause:'#pRes',ovSet:'#setOk',ovHelp:'#hOk',ovSel:'#sBack',ovWin:'#wGo',rateBox:'#rLater',coach:'#coachOk'};
+const GERI={ovSil:'#silVaz',ovCikis:'#cKal',ovTam:'#tLater',ovPause:'#pRes',ovSet:'#setOk',ovHelp:'#hOk',ovSel:'#sBack',ovWin:'#wGo',rateBox:'#rLater',coach:'#coachOk'};
 function odakla(b){document.querySelectorAll('.tp-odak').forEach(x=>x.classList.remove('tp-odak'));odak=b;if(b&&kumandaIzi){b.classList.add('tp-odak');try{b.scrollIntoView({block:'nearest'});}catch(e){}}}
 function odakSifirla(){odak=null;document.querySelectorAll('.tp-odak').forEach(x=>x.classList.remove('tp-odak'));}
 function odakTasi(kap,yon){const l=dugmeler(kap);if(!odak||!l.includes(odak))return odakla(varsayilan(kap));
@@ -824,16 +838,16 @@ function yerles(){const fr=$('frame'),vw=innerWidth,vh=innerHeight,g=guvenli();
    yer(A,{right:18+g.sag+'px',top:P+36*z+'px',transform:sc});
    yer(B,{right:18+g.sag+82*z+'px',top:P+86*z+'px',transform:sc});
    yer(menu,{left:'50%',top:P+178*z+'px',transform:'translateX(-50%) '+sc});
-   yer(imza,{right:10+g.sag+'px',top:P+212*z+'px'});
+   yer(imza,{right:10+g.sag+'px',top:P+217*z+'px'});
   }else{const S=Math.round(Math.min(190,Math.max(150,vw*.18)));
    yer(fr,{left:g.sol+S+'px',right:g.sag+S+'px',top:Math.max(6,g.ust)+'px',bottom:Math.max(6,g.alt)+'px'});
    const ort=vh/2;
-   yer(ad,{left:g.sol+S/2+'px',top:Math.max(8,g.ust+6)+'px',transform:'translateX(-50%) scale(.8)'});
+   yer(ad,{left:g.sol+S/2+'px',top:Math.max(8,g.ust+6)+'px',transform:`translateX(-50%) scale(${Math.min(.8,(S-14)/ad.offsetWidth).toFixed(3)})`});
    yer(hac,{left:g.sol+(S-130)/2+'px',top:ort-65+'px'});
    yer(A,{right:g.sag+14+'px',top:ort-80+'px'});yer(B,{right:g.sag+S-80+'px',top:ort-8+'px'});
    yer(menu,{left:g.sol+S/2+'px',bottom:Math.max(10,g.alt+8)+'px',transform:'translateX(-50%)'});
    yer(imza,{right:g.sag+S/2+'px',bottom:Math.max(12,g.alt+10)+'px',transform:'translateX(50%)'});}}
- const sc=$('screen').getBoundingClientRect();setView(Math.round(sc.width),Math.round(sc.height));}
+ const sc=$('screen').getBoundingClientRect();setView(Math.round(sc.width),Math.round(sc.height));$('screen').style.setProperty('--hudH',Math.max(46,Math.ceil(sc.height*21/VH))+'px');}   // mola düğmesi göstergenin altında kalır
 function yerlesTekrar(){yerles();requestAnimationFrame(()=>{yerles();sigdir();});[60,250,700,1500].forEach(x=>setTimeout(()=>{yerles();sigdir();},x));}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>sigdir());
 addEventListener('resize',yerlesTekrar);addEventListener('orientationchange',yerlesTekrar);if(window.visualViewport)visualViewport.addEventListener('resize',yerlesTekrar);
@@ -1198,14 +1212,14 @@ function drawMap(){if(!M)return;const w=M.w,th=mapTheme(w),P=ADA[th]||ADA.forest
  // düğümler
  n.forEach((d,i)=>{if(!nodeOpen(d)||(M.reveal&&M.reveal.b===i&&M.reveal.t<.95))return;const x=d.x,y=d.y;
   if(d.k==='ev'){mapYurt(x,y,1.1,'#f0e4c4');return;}
-  if(d.k==='kimiz'){mapYurt(x,y,.9,'#f0a070');ctx.fillStyle='rgba(255,255,255,.7)';for(let k=0;k<3;k++){const yy=y-14-((frame*.3+k*6)%14);ctx.beginPath();ctx.arc(x+2+Math.sin((frame+k*20)*.06)*2,yy,1.4+k*.2,0,7);ctx.fill();}if(save.kimiz&&save.kimiz[w]){ctx.fillStyle='#e0b048';ctx.font='800 7px '+FONT;ctx.textAlign='center';ctx.fillText('✓',x+8,y-10);}return;}
+  if(d.k==='kimiz'){mapYurt(x,y,.9,'#f0a070');ctx.fillStyle='rgba(255,255,255,.7)';for(let k=0;k<3;k++){const yy=y-14-((frame*.3+k*6)%14);ctx.beginPath();ctx.arc(x+2+Math.sin((frame+k*20)*.06)*2,yy,1.4+k*.2,0,7);ctx.fill();}if(save.kimiz&&save.kimiz[w]){txtK('✓',x+10,y-17,'#e0b048',8);}return;}
   if(d.k==='kale'){mapCastle(x,y,bitti(d.lvl));return;}
   const done=bitti(d.lvl),pulse=!done&&i===M.node?Math.sin(frame*.15)*.6:0;
   ctx.fillStyle='#1e130b';ctx.beginPath();ctx.ellipse(x,y+1,7.5+pulse,5.5+pulse,0,0,7);ctx.fill();
   const gr=ctx.createRadialGradient(x-2,y-2,1,x,y,7);gr.addColorStop(0,done?'#fff2b0':'#ff8a6a');gr.addColorStop(1,done?'#e0a020':'#c0302a');ctx.fillStyle=gr;ctx.beginPath();ctx.ellipse(x,y,6.5+pulse,4.6+pulse,0,0,7);ctx.fill();
   ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(x-2,y-1.6,2.2,1,0,0,7);ctx.fill();
   const gm=gimOf(d.lvl);if(gm)mapGimIcon(x+8,y-7,gm);
-  const got=save.tamga&&save.tamga[d.lvl]||0;if(got>=5){ctx.fillStyle='#fff6c0';ctx.font='800 6px '+FONT;ctx.textAlign='center';ctx.fillText('★',x,y-8);}});
+  const got=save.tamga&&save.tamga[d.lvl]||0;if(got>=5&&(i!==M.node||M.mv)){txtK('★',x,y-15,'#fff6c0',7);}});
  // dünyalar arası oklar
  const ls=mapLevels(w);if(bitti(ls[ls.length-1])&&w+1<mapWorlds()){mapArrow(W-12,VH/2,1);}if(w>0)mapArrow(12,VH/2,-1);
  // alp
@@ -1219,7 +1233,7 @@ function drawMap(){if(!M)return;const w=M.w,th=mapTheme(w),P=ADA[th]||ADA.forest
  txt(sub,6,16,'#f4ecd8',7,'left');
  if(cur.lvl!=null){const got=save.tamga&&save.tamga[cur.lvl]||0;for(let k=0;k<5;k++){ctx.fillStyle=k<got?'#e0b048':'rgba(255,255,255,.18)';ctx.beginPath();ctx.arc(W-40+k*7,20,2.4,0,7);ctx.fill();}}
  // alt ipucu
- R(0,VH-18,W,18,'rgba(28,19,13,.8)');txt(t('mapHint'),W/2,VH-14,'#c9a46a',6.5,'center');
+ R(0,VH-18,W,18,'rgba(28,19,13,.92)');txt(t('mapHint'),W/2,VH-13,'#dcbb84',EN_AZ,'center');
  if(M.toast){const a=Math.min(1,M.toast.t/20);ctx.globalAlpha=a;R(W/2-90,VH/2-14,180,26,'rgba(28,19,13,.92)');R(W/2-90,VH/2-14,180,1,'#e0b048');txt(M.toast.s,W/2,VH/2-7,'#f4ecd8',7.5,'center',true);ctx.globalAlpha=1;}
  if(M.fade>0){ctx.fillStyle=`rgba(0,0,0,${M.fade/18})`;ctx.fillRect(0,0,W,VH);}}
 function mapYurt(x,y,s,col){const OLc='#1e130b';ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x,y+1,9*s,2.5*s,0,0,7);ctx.fill();ctx.fillStyle=OLc;ctx.beginPath();ctx.moveTo(x-9*s,y+1);ctx.lineTo(x-9*s,y-6*s);ctx.quadraticCurveTo(x,y-17*s,x+9*s,y-6*s);ctx.lineTo(x+9*s,y+1);ctx.fill();
@@ -1241,6 +1255,10 @@ function mapArrow(x,y,d){const a=.6+Math.sin(frame*.12)*.3;ctx.globalAlpha=a;ctx
 /* ---------- drawing ---------- */
 function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);}
 function txt(s,x,y,col='#f4ecd8',size=8,align='left',bold=false){ctx.font=(bold?'800 ':'500 ')+size+'px '+FONT;ctx.textAlign=align;ctx.textBaseline='top';ctx.fillStyle='#1a0f0a';ctx.fillText(s,x+.7,y+.7);ctx.fillStyle=col;ctx.fillText(s,x,y);}
+/* Telefonda okunan en küçük tuval yazısı (oyun birimi; en dar telefonda 9 px) */
+const EN_AZ=6.8;
+/* Manzaranın üstündeki yazı: koyu konturlu, her gökte okunur */
+function txtK(s,x,y,col,size=8,align='center'){ctx.font='800 '+size+'px '+FONT;ctx.textAlign=align;ctx.textBaseline='top';ctx.lineJoin='round';ctx.lineWidth=3.2;ctx.strokeStyle='#1a0f0a';ctx.strokeText(s,x,y);ctx.fillStyle=col;ctx.fillText(s,x,y);}
 function tri(x1,y1,x2,y2,x3,y3,c){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.closePath();ctx.fill();}
 const md=(a,n)=>((a%n)+n)%n;
 function cloud(x,y){R(x+6,y,18,4,'#fff');R(x,y+4,32,6,'#fff');R(x+4,y+10,26,3,'#e6f2f6');}
@@ -1416,7 +1434,7 @@ function drawGim(c){const g=lv.gim;if(!g)return;
   const x0=Math.floor(c/T),x1=x0+Math.ceil(W/T)+1;for(let tx=x0;tx<=x1;tx++){if(tx%11===5){const gy=groundY(tx);if(gy>4*T)hole(tx*T+8-c,gy-40,30+Math.sin(frame*.2+tx)*2,.85);}for(let ty=1;ty<11;ty++)if(tileAt(tx,ty)==='o')hole(tx*T+8-c,ty*T+8,10,.6);}
   for(const f of fires){const fx=f.x-c,fy=f.y;const fg=ctx.createRadialGradient(fx,fy,1,fx,fy,22);fg.addColorStop(0,'rgba(0,0,0,.8)');fg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=fg;ctx.fillRect(fx-22,fy-22,44,44);}ctx.restore();}
  if(g==='ruzgar'&&Math.abs(lv.wind||0)>.05){const d=lv.wind>0?1:-1,a=Math.min(1,Math.abs(lv.wind));ctx.save();ctx.globalAlpha=.35*a;ctx.strokeStyle='#ffffff';ctx.lineWidth=1;for(let k=0;k<7;k++){const y=20+k*24+Math.sin(frame*.05+k)*4,x0=md(frame*4*d+k*53,W+60)-30;ctx.beginPath();ctx.moveTo(x0,y);ctx.quadraticCurveTo(x0+d*14,y-3,x0+d*28,y);ctx.stroke();}ctx.restore();}
- if(g==='kayan'&&lv.gimT<200&&lv.gimT>0){ctx.save();ctx.globalAlpha=.5+Math.sin(frame*.2)*.3;txt('» » »',W-34,H/2-6,'#fff6d0',10,'center',true);ctx.restore();}}
+ if(g==='kayan'&&lv.gimT<200&&lv.gimT>0){ctx.save();txtK('» » »',W-34+Math.sin(frame*.2)*3,H/2-6,'#fff6d0',10);ctx.restore();}}
 function drawKandil(c){if(!lv||lv.gim!=='karanlik')return;const x0=Math.floor(c/T),x1=x0+Math.ceil(W/T)+1;for(let tx=x0;tx<=x1;tx++){if(tx%11!==5)continue;const gy=groundY(tx);if(gy<=4*T)continue;const x=tx*T+8-c,y=gy-40;
  ctx.fillStyle='#3a2414';ctx.fillRect(x-.5,y+5,1,8);ctx.fillStyle='#1e130b';ctx.beginPath();ctx.ellipse(x,y+4,4.6,2.4,0,0,7);ctx.fill();ctx.fillStyle='#c9a46a';ctx.beginPath();ctx.ellipse(x,y+3.6,3.8,1.8,0,0,7);ctx.fill();
  const fl=1+Math.sin(frame*.3+tx)*.15;ctx.fillStyle='rgba(255,200,90,.35)';ctx.beginPath();ctx.arc(x,y,7*fl,0,7);ctx.fill();ctx.fillStyle='#ffb347';ctx.beginPath();ctx.ellipse(x,y,1.8,3.2*fl,0,0,7);ctx.fill();ctx.fillStyle='#fff6c0';ctx.beginPath();ctx.ellipse(x,y+.6,.9,1.6,0,0,7);ctx.fill();}}
@@ -1429,9 +1447,10 @@ function drawWorld(){const c=Math.round(cam);drawTop(c);ctx.save();ctx.translate
  for(const e of ents){if(e.gone)continue;if(e.x>c+W+40||e.x+e.w<c-40)continue;drawEnt(e,Math.round(e.x-c));}
  drawGecit(c);drawKandil(c);drawPlayer(c);
  for(const f of fires){const fx=Math.round(f.x-c),fy=Math.round(f.y);R(fx,fy,6,6,(frame>>2)%2?'#ff9a2c':'#ffe066');R(fx+1,fy+1,4,4,'#fff8e0');}
- for(const p of parts){if(p.txt)txt(p.txt,p.x-c,p.y,p.c,6,'center');else R(p.x-c,p.y,p.s,p.s,p.c);}
+ for(const p of parts)if(!p.txt)R(p.x-c,p.y,p.s,p.s,p.c);
+ for(const p of parts)if(p.txt)txtK(p.txt,Math.max(12,p.x-c),p.y,p.c,7.5);   // yazı parçacıkların üstünde
  drawGim(c);drawIris();
- if(state==='clear'&&clr.phase===2){txt(t('clear'),W/2,60,'#e0b048',14,'center',true);txt(t('flag')+clr.bonus,W/2,82,'#f4ecd8',8,'center');txt(t('tamga')+lv.got.reduce((a,b)=>a+b,0)+'/5',W/2,96,'#f4ecd8',8,'center');}
+ if(state==='clear'&&clr.phase===2){R(W/2-80,53,160,56,'#1c130d');R(W/2-80,53,160,1,'#e0b048');R(W/2-80,108,160,1,'#e0b048');txt(t('clear'),W/2,60,'#e0b048',14,'center',true);txt(t('flag')+clr.bonus,W/2,82,'#f4ecd8',8,'center');txt(t('tamga')+lv.got.reduce((a,b)=>a+b,0)+'/5',W/2,96,'#f4ecd8',8,'center');}
  ctx.restore();drawHUD();}
 function updParts(){for(const p of parts){p.x+=p.vx;p.y+=p.vy;if(!p.ng)p.vy+=.22;p.life--;}parts=parts.filter(p=>p.life>0);}
 function drawTitle(){const top=VH-H;R(0,0,W,top+2,THEMES.night.sky[0]);for(let i=0;i<60;i++)R(md(i*53,W),md(i*37,Math.max(1,top+60)),1,1,i%3?'#cfd8ff':'#fff6c0');ctx.save();ctx.translate(0,top);drawBG('night',titleCam);{const o=md(Math.round(titleCam),16),b=Math.floor(titleCam/16);for(let i=0;i*16-o<W;i++)for(let j=0;j<3;j++)ctx.drawImage(groundT(THEMES.night,'night',b+i,10+j,j===0,false,false),i*16-o,152+j*16);}
@@ -1826,7 +1845,7 @@ drawEnt=function(e,sx){g=ctx;const y=e.y;
  case'C':drawBayrak(e,sx);return;
  case'E':drawYelbegen(e,sx);return;
  case'tul':{if(e.st==='loose'&&e.timer<90&&(frame>>2)%2)return;const st=e.st==='fly'?'glide':(!e.onG?'air':(Math.abs(e.vx)>0.1?'run':'stand'));const bob=e.st==='wait'?Math.sin(frame*0.1):0;feetShadow(sx+7,e.y+e.h,8);drawTulparHorse(sx-3,e.y+bob-2,e.face||1,(e.anim||frame)*0.3,st);
-  if(e.st==='wait'&&(frame>>4)%2){glow(sx+7,e.y-9,6,'255,210,90',0.5);txt('!',sx+7,e.y-14,'#e0b048',9,'center',true);}return;}
+  if(e.st==='wait'&&(frame>>4)%2){glow(sx+7,e.y-9,6,'255,210,90',0.5);txtK('!',sx+7,e.y-14,'#e0b048',9);}return;}
  }
  _drawEnt(e,sx);};
 drawPlayer=function(c){g=ctx;if(pl.hidden)return;if(pl.inv>0&&(frame>>2)%2&&state==='play')return;
@@ -1844,12 +1863,12 @@ const _drawHUD=drawHUD;
 drawHUD=function(){g=ctx;postFX(lv?lv.theme:'night');
  g.fillStyle=lg(0,0,0,21,['rgba(40,22,10,0.88)','rgba(16,8,3,0.82)']);g.fillRect(0,0,W,20);g.fillStyle='#d79a4a';g.fillRect(0,20,W,0.7);g.fillStyle='rgba(255,230,180,0.18)';g.fillRect(0,1.2,W,0.4);
  const p2=n=>String(n).padStart(2,'0'),u=(W-256)/4;
- txt(t('hero'),6,1.5,'#f3d58a',6.4,'left',true);txt(String(score).padStart(6,'0'),6,9.5,'#fff8e8',7.4,'left',true);
+ txt(t('hero'),6,1.3,'#f3d58a',EN_AZ,'left',true);txt(String(score).padStart(6,'0'),6,9.5,'#fff8e8',7.4,'left',true);
  drawCoinAt(61+u,13,frame*0.06);txt('×'+p2(coins),66+u,9.5,'#fff8e8',7.4,'left',true);
- {const [ww,ss]=wsOf(lvIdx);txt(t('world')+' '+ww+'-'+ss,100+u*2,1.5,'#f3d58a',6.4,'left',true);txt((lvIdx+1)+'/1923',100+u*2,9.5,'#fff8e8',7.4,'left',true);}
- txt(t('time'),156+u*3,1.5,'#f3d58a',6.4,'left',true);txt(String(timeLeft).padStart(3,'0'),156+u*3,9.5,timeLeft<=100&&(frame>>4)%2?'#ff7a5a':'#fff8e8',7.4,'left',true);
- for(let i=0;i<5;i++){const x=W-50+i*9.5,y=10.5;circ(x,y,3.8);fs(lv.got[i]?rg(x-1,y-1.2,0.3,4.4,['#fff6c8','#f0c040','#a8742a']):'rgba(60,40,25,0.9)','#5a3418',0.45);if(lv.got[i]){ln(x-1.4,y-1.8,x,y-0.3,'#7a3a12',0.6);ln(x+1.4,y-1.8,x,y-0.3,'#7a3a12',0.6);ln(x,y-0.3,x,y+2,'#7a3a12',0.6);}}
- if(save.auto)txt(t('auto'),W-54,1.5,'#8fd0ea',5.6);};
+ {const [ww,ss]=wsOf(lvIdx);txt(t('world')+' '+ww+'-'+ss,100+u*2,1.3,'#f3d58a',EN_AZ,'left',true);txt((lvIdx+1)+'/1923',100+u*2,9.5,'#fff8e8',7.4,'left',true);}
+ txt(t('time'),156+u*3,1.3,'#f3d58a',EN_AZ,'left',true);txt(String(timeLeft).padStart(3,'0'),156+u*3,9.5,timeLeft<=100&&(frame>>4)%2?'#ff7a5a':'#fff8e8',7.4,'left',true);
+ for(let i=0;i<5;i++){const x=W-50+i*9.5,y=save.auto?13.4:10.5;circ(x,y,3.8);fs(lv.got[i]?rg(x-1,y-1.2,0.3,4.4,['#fff6c8','#f0c040','#a8742a']):'rgba(60,40,25,0.9)','#5a3418',0.45);if(lv.got[i]){ln(x-1.4,y-1.8,x,y-0.3,'#7a3a12',0.6);ln(x+1.4,y-1.8,x,y-0.3,'#7a3a12',0.6);ln(x,y-0.3,x,y+2,'#7a3a12',0.6);}}
+ if(save.auto)txt(t('auto'),W-54,1.3,'#8fd0ea',EN_AZ,'left',true);};
 // başlık / bölüm kartı / son: vektör Alp ve Tulpar
 drawTitle=(function(){return function(){g=ctx;const top=VH-H;g.fillStyle=THEMES.night.sky[0];g.fillRect(0,0,W,top+2);const r=srand(9);for(let i=0;i<70;i++){circ(r()*W,r()*Math.max(1,top+60),0.3+r()*0.4);g.fillStyle=`rgba(240,240,255,${0.3+r()*0.6})`;g.fill();}
  g.save();g.translate(0,top);drawBGV('night',titleCam);{const o=md(titleCam,16),b=Math.floor(titleCam/16);const th=THEMES.night;for(let i=0;i*16-o<W+16;i++)for(let j=0;j<3;j++)g.drawImage(tileCanvas('night',th,'#',(j===0?2:0)+((b+i)&1)),i*16-o,152+j*16,16,16);}
@@ -1857,29 +1876,31 @@ drawTitle=(function(){return function(){g=ctx;const top=VH-H;g.fillStyle=THEMES.
  postFX('night');g.restore();};})();
 drawIntro=function(){g=ctx;g.fillStyle=rg(W/2,H/2,10,W,['#2e1a0c','#0e0805']);g.fillRect(0,0,W,H);
  for(let x=0;x<W;x+=8){poly([x,0,x+4,4,x+8,0]);g.fillStyle='#8a1e12';g.fill();poly([x,H,x+4,H-4,x+8,H]);g.fill();}
- {const [ww,ss]=wsOf(lvIdx);txt(t('world')+' '+ww+'-'+ss,W/2,40,'#f3d58a',14,'center',true);}txt(t('level')+' '+(lvIdx+1)+' / 1923',W/2,62,'#c9a46a',8,'center');txt(lv.name,W/2,78,'#fff8e8',10,'center',true);
- if(lv.bossX0)txt(t('yel'),W/2,93,'#ff8a6a',8,'center',true);if(lv.tulparOut)txt(t('gate'),W/2,150,'#8fd0ea',7,'center');
- const ax=W/2-30,ay=128;glow(ax+4,ay-8,14,'255,190,90',0.3);drawAlp(ax+4,ay,1,{pal:0,big:true,anim:0,vx:0,air:false});txt('× '+lives,ax+14,ay-14,'#fff8e8',9,'left',true);
- if(pl.mount)drawTulparHorse(W/2+18,ay-16,1,frame*0.1,'stand');txt(t('hero')+' '+String(score).padStart(6,'0'),W/2,ay+8,'#c9a46a',8,'center');
+ {const [ww,ss]=wsOf(lvIdx);txt(t('world')+' '+ww+'-'+ss,W/2,40,'#f3d58a',14,'center',true);}txt(t('level')+' '+(lvIdx+1)+' / 1923',W/2,62,'#dcbb84',8,'center');txt(lv.name,W/2,78,'#fff8e8',10,'center',true);
+ if(lv.bossX0)txt(t('yel'),W/2,93,'#ff8a6a',8,'center',true);const ay=lv.bossX0?138:128;   // kale kartında "Yelbegen bekliyor!" satırı var: kahraman üstüne binmesin
+ if(lv.tulparOut)txt(t('gate'),W/2,ay+22,'#8fd0ea',7,'center');
+ const ax=W/2-30;glow(ax+4,ay-8,14,'255,190,90',0.3);drawAlp(ax+4,ay,1,{pal:0,big:true,anim:0,vx:0,air:false});txt('× '+lives,ax+14,ay-14,'#fff8e8',9,'left',true);
+ if(pl.mount)drawTulparHorse(W/2+18,ay-16,1,frame*0.1,'stand');txt(t('hero')+' '+String(score).padStart(6,'0'),W/2,ay+8,'#dcbb84',8,'center');
  txt('Bir Mr. Anduv! yapımıdır.',W/2,H-15,'#b89a70',7,'center');postFX('dusk');};
 drawEnding=function(){g=ctx;g.fillStyle=lg(0,0,0,H,['#2a1830','#a85a6a','#e98a58','#f8dca0']);g.fillRect(0,0,W,H);
  glow(W/2,150,70,'255,200,120',0.5);circ(W/2,150,26);fs(rg(W/2-6,144,1,28,['#fffbe8','#ffe2a0','#ffc070']),null);
  g.imageSmoothingEnabled=true;const S=sceneOf('dusk');tileImg(S.far,512,110,frame*0.2,60);tileImg(S.mid,512,80,frame*0.5,104);g.imageSmoothingEnabled=false;
- txt(t('end1'),W/2,26,'#fff8e8',11,'center',true);
+ txtK(t('end1'),W/2,26,'#fff8e8',11);
  const fx=W/2-10+Math.sin(frame*0.04)*30,fy2=92+Math.sin(frame*0.07)*4;glow(fx+10,fy2+6,20,'200,230,255',0.35);drawAlp(fx+8,fy2+7,1,{pal:0,big:false,anim:0,vx:0,sit:true});drawTulparHorse(fx,fy2,1,frame*0.2,'glide');
- const tot=Object.values(save.tamga).reduce((a,b)=>a+b,0);txt(t('end2')+tot+' / '+TOTAL*5,W/2,48,'#fff8e8',8,'center');txt(t('end3'),W/2,62,'#f3d58a',9,'center',true);
+ const tot=Object.values(save.tamga).reduce((a,b)=>a+b,0);txtK(t('end2')+tot+' / '+TOTAL*5,W/2,48,'#fff8e8',8);txtK(t('end3'),W/2,62,'#f3d58a',9);
  g.fillStyle='rgba(20,12,8,0.8)';g.fillRect(0,H-15,W,15);txt('Bir Mr. Anduv! yapımıdır.',W/2,H-12,'#f3d58a',8,'center',true);postFX('dusk');};
 drawAlpHook=(x,y,f,o)=>{g=ctx;drawAlp(x,y,f,o);};
 drawArtHook=(cx,fn)=>{const old=g;g=cx;try{fn({drawAlp,drawTulparHorse,drawBGV,glow,circ,ell,rrect,lg,rg,fs,shade});}finally{g=old;}};
 
 /* ---------- çizimli afiş tabelası (Çizim Planı F3) ----------
-   Eski 48×18 yazılı tabela yerine iki ayaklı ahşap çerçevede 72×24 afiş: solda oyunun küçük sahnesi, ad, söz (pano.js, MrPano).
+   Eski 48×18 yazılı tabela yerine iki ayaklı ahşap çerçevede 108×44 afiş: solda oyunun küçük sahnesi, ad, söz (pano.js, MrPano).
+   Ölçü telefonda okunan en küçük harfe (EN_AZ) göredir; afiş blokların üstünde kalır, bölümün sol kenarından taşmaz.
    Afişi olmayan panolar (Twitch, Kick…) aynı çerçevede yazılı kalır. Alt kenar eskisiyle aynı yerde; yalnız süs, çarpışma yok. */
 const AFIS_AD={};AFISLER.forEach(a=>AFIS_AD[a[0]]=a);
 const _drawDecoEski=drawDeco;
 drawDeco=function(d,c){if(d.t!=='board')return _drawDecoEski(d,c);g=ctx;
- const sx=d.x*T-c,by=d.y*T;if(sx>W+16||sx<-80)return;
- const bw=72,bh=24,x0=sx+24-bw/2,y0=by+18-bh,gy=160,A=window.MrPano?AFIS_AD[d.text.replace(' / ',' · ')]:null;
+ const bw=108,bh=44,x0=Math.max(4,d.x*T+24-bw/2)-c,y0=d.y*T+12-bh;if(x0>W+4||x0+bw<-4)return;
+ const gy=160,A=window.MrPano?AFIS_AD[d.text.replace(' / ',' · ')]:null;
  // ayaklar ve çapraz destek
  for(const px of[x0+13,x0+bw-16.5]){feetShadow(px+1.7,gy,4.2,0.28);rrect(px,y0+bh-2,3.4,gy-(y0+bh)+2,0.9);fs(lg(px,0,px+3.4,0,['#9a6a3a','#6a4426','#3a2414']),OL,0.5);
   ln(px+1,y0+bh+6,px+1,gy-3,'rgba(255,230,190,0.18)',0.4);}
@@ -1887,13 +1908,13 @@ drawDeco=function(d,c){if(d.t!=='board')return _drawDecoEski(d,c);g=ctx;
  // çerçeve
  rrect(x0-2,y0-2,bw+4,bh+4,1.8);fs(lg(0,y0-2,0,y0+bh+2,['#b07a44','#7a4e2a','#4a2c16']),OL,0.6);
  g.save();rrect(x0,y0,bw,bh,0.8);g.clip();
- if(A)MrPano.ciz(g,A,x0,y0,bw,bh,{olcek:BS,en:LANG==='en',yaziFont:FB,sozFont:FR});
+ if(A)MrPano.ciz(g,A,x0,y0,bw,bh,{olcek:BS,en:LANG==='en',yaziFont:FB,sozFont:FR,sozKalin:'800 ',enAz:EN_AZ});
  else{const pr=PANO_RENK[d.text]||['#a8743c','#fff4d0'];g.fillStyle=lg(x0,y0,x0+bw,y0+bh,[pr[0],shade(pr[0],-0.35)]);g.fillRect(x0,y0,bw,bh);
-  const lns=d.text.includes(' / ')?d.text.split(' / '):[d.text];let s=lns.length>1?8:10;const f=()=>{g.font=s+'px '+FB;return lns.every(l=>g.measureText(l).width<=bw-8);};while(!f()&&s>4)s-=0.5;
-  g.textAlign='center';g.textBaseline='middle';lns.forEach((l,i)=>{const yy=y0+bh/2+(i-(lns.length-1)/2)*(s+1.5);g.fillStyle='rgba(0,0,0,0.45)';g.fillText(l,x0+bw/2+0.5,yy+0.5);g.fillStyle=pr[1];g.fillText(l,x0+bw/2,yy);});}
+  const lns=d.text.includes(' / ')?d.text.split(' / '):[d.text];let s=11;const f=()=>{g.font=s+'px '+FB;return lns.every(l=>g.measureText(l).width<=bw-8);};while(!f()&&s>EN_AZ)s-=0.25;
+  g.textAlign='center';g.textBaseline='middle';lns.forEach((l,i)=>{const yy=y0+bh/2+(i-(lns.length-1)/2)*(s+3);MrPano.yaz(g,l,x0+bw/2,yy,pr[1]);});}
  // üstten vuran ışık ve camsı parıltı
  g.fillStyle=lg(0,y0,0,y0+bh,['rgba(255,240,200,0.22)','rgba(255,240,200,0)','rgba(0,0,0,0.18)']);g.fillRect(x0,y0,bw,bh);
- const sw=((frame+d.x*37)%420)/420;if(sw<0.16){const xx=x0-20+(sw/0.16)*(bw+40);g.fillStyle=lg(xx-10,0,xx+10,0,['rgba(255,255,255,0)','rgba(255,255,255,0.35)','rgba(255,255,255,0)']);g.fillRect(x0,y0,bw,bh);}
+ const sw=((frame+d.x*37)%420)/420;if(sw<0.16){const xx=x0-20+(sw/0.16)*(bw+40);g.fillStyle=lg(xx-10,0,xx+10,0,['rgba(255,255,255,0)','rgba(255,255,255,0.14)','rgba(255,255,255,0)']);g.fillRect(x0,y0,bw,bh);}
  g.restore();
  // iki küçük lamba
  for(const lx of[x0+14,x0+bw-14]){rrect(lx-2.6,y0-4.4,5.2,2.4,0.8);fs('#2a2a30',OL,0.4);glow(lx,y0-1.5,7,'255,226,150',0.45);}

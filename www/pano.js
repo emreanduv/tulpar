@@ -470,29 +470,48 @@ if(G.document&&document.fonts&&document.fonts.addEventListener)document.fonts.ad
 
 function sigdir(c,t,boy,maxW,font,kal){let fs=boy;do{c.font=(kal||'')+fs+'px '+font;}while(c.measureText(t).width>maxW&&(fs-=0.25)>Math.min(4,boy*0.34));return fs;}   // dar tabelada (Tulpar) söz 4 pikselin altına da iner
 
+/* Konturlu yazı: ışık süpürmesi ve parlaklık altında da okunur. Koyu yazıya açık kontur. */
+const koyuMu=r=>{const n=parseInt(r.slice(1),16);return (n>>16&255)*0.3+(n>>8&255)*0.59+(n&255)*0.11<90;};
+function yaz(c,t,x,y,renk){c.lineJoin='round';c.lineWidth=3.2;c.strokeStyle=koyuMu(renk)?'#f4ecd8':'#120b07';c.strokeText(t,x,y);c.fillStyle=renk;c.fillText(t,x,y);}
+/* Sözcüklerden maxW'ye sığan satırlar; tek sözcük sığmıyorsa null */
+function bol(c,t,maxW){const l=[];for(const s of t.split(' ')){const son=l.length?l[l.length-1]+' '+s:s;if(l.length&&c.measureText(son).width<=maxW)l[l.length-1]=son;else if(c.measureText(s).width<=maxW)l.push(s);else return null;}return l;}
+/* Okunan tabela: ad (en büyük sığan boy) ve söz alt alta, ortalı; hiçbir harf enAz'ın altına inmez */
+function okunanYazi(c,ad,soz,x,w,h,enAz,A,af,sf){const pay=h*0.05;
+  for(let fs=h*0.3;;fs-=0.25){const f1=Math.max(enAz,fs),f2=Math.max(enAz,Math.min(h*0.19,f1*0.85)),son=f1===enAz;
+    c.font=af(f1);const p=ad.split(' · ').map(t=>bol(c,t,w)),a=p.every(Boolean)?p.flat():son?[ad]:null;c.font=sf(f2);const s=bol(c,soz,w)||(son?[soz]:null);if(!a||!s)continue;
+    const boy=a.length*f1*1.08+pay+s.length*f2*1.2;if(boy>h*0.92&&!son)continue;
+    let y=(h-boy)/2;c.textBaseline='middle';c.textAlign='center';
+    c.font=af(f1);a.forEach(t=>{yaz(c,t,x+w/2,y+f1*0.54,A[5]);y+=f1*1.08;});y+=pay;
+    c.font=sf(f2);s.forEach(t=>{yaz(c,t,x+w/2,y+f2*0.6,A[6]);y+=f2*1.2;});return;}}
 /* A: [ad, sözTR, sözEN, zemin1, zemin2, yazı, vurgu, simge]; w,h: mantıksal ölçü; o.olcek: piksel/mantıksal; o.en: İngilizce
+   o.enAz: okunabilir en küçük harf (mantıksal ölçü; Tulpar gibi küçük tabelada): ad ve söz küçülmek yerine satıra bölünür, okunmayan köşe imzası çizilmez
    o.yaziFont / o.sozFont: oyunun yazı tipleri; o.yaziKalin / o.sozKalin: kalınlık ön eki (ör. '900 '; sistem yazısında); o.imza: köşede "MR. ANDUV!" (varsayılan açık) */
 function afisTuval(A,w,h,o){
   o=o||{};const olcek=o.olcek||1,en=!!o.en;
   const pw=Math.max(1,Math.round(w*olcek)),ph=Math.max(1,Math.round(h*olcek));
-  const k=A[0]+'|'+pw+'x'+ph+'|'+(en?1:0)+'|'+fontDamga+'|'+(o.yaziFont||'')+(o.yaziKalin||'');
+  const k=A[0]+'|'+pw+'x'+ph+'|'+(en?1:0)+'|'+fontDamga+'|'+(o.yaziFont||'')+(o.yaziKalin||'')+'|'+(o.enAz||'');
   let cv=onbellek.get(k);if(cv)return cv;
   cv=document.createElement('canvas');cv.width=pw;cv.height=ph;
   const c=cv.getContext('2d');c.scale(pw/w,ph/h);
   const yf=o.yaziFont||'Bungee, Impact, sans-serif',sf=o.sozFont||'"Baloo 2", "Trebuchet MS", sans-serif',yk=o.yaziKalin||'',sk=o.sozKalin||'';
   // zemin
   c.fillStyle=dg(c,0,0,w,h,[[0,A[3]],[1,A[4]]]);c.fillRect(0,0,w,h);
-  const sh=Math.min(h*1.75,w*0.36);       // sahne kutusu
+  const sh=o.enAz?w*0.26:Math.min(h*1.75,w*0.36);       // sahne kutusu
   c.fillStyle=rg(c,sh*0.5,h*0.5,0,sh*0.9,[[0,rgba(A[6],0.28)],[1,rgba(A[6],0)]]);c.fillRect(0,0,sh*1.4,h);
   // sahne
   c.save();c.beginPath();c.rect(0,0,sh,h);c.clip();
-  c.translate(sh/2,h/2);c.scale(h/2*0.92,h/2*0.92);
+  const so=(o.enAz?Math.min(h,sh*1.1):h)/2*0.92;c.translate(sh/2,h/2);c.scale(so,so);
   (SAHNE[A[7]]||SAHNE.imza)(c,A);
   c.restore();
   cizgi(c,[[sh+h*0.05,h*0.16],[sh+h*0.05,h*0.84]],rgba(A[6],0.45),Math.max(0.6,h*0.03));
   // yazılar
   const tx=sh+h*0.2,tw=w-tx-h*0.25;
   const ad=A[0],soz=en?A[2]:A[1],imzali=o.imza!==false&&A[7]!=='imza'&&A[0].indexOf('MR. ANDUV')<0;
+  // LED dokusu ve parlaklık (okunan tabelada yazının altında kalır)
+  const isik=()=>{c.fillStyle='rgba(255,255,255,0.10)';c.fillRect(0,0,w,h*0.08);
+    c.fillStyle='rgba(0,0,0,0.25)';c.fillRect(0,h*0.93,w,h*0.07);
+    const ad2=Math.max(1.2,h/14);c.fillStyle='rgba(0,0,0,0.10)';for(let y=0;y<h;y+=ad2)c.fillRect(0,y,w,ad2*0.3);};
+  if(o.enAz){isik();okunanYazi(c,ad,soz,sh+3.5,w-sh-6,h,o.enAz,A,b=>yk+b+'px '+yf,b=>sk+b+'px '+sf);if(onbellek.size>80)onbellek.clear();onbellek.set(k,cv);return cv;}
   c.textBaseline='alphabetic';c.textAlign='left';
   const dar=w/h<5;   // dar tabela (Tulpar 3:1): imza küçülür ve adın satırından çekilir, ad öne çıkar
   const iB=dar?h*0.11:h*0.17,adY=dar?h*0.56:h*0.5;
@@ -504,14 +523,11 @@ function afisTuval(A,w,h,o){
   fs=sigdir(c,soz,Math.min(h*0.32,adFs*(dar?0.8:1.2)),tw,sf,sk);
   c.globalAlpha=0.95;c.fillStyle=A[6];c.fillText(soz,tx,h*0.86);c.globalAlpha=1;
   if(imzali){c.font=yk+iB+'px '+yf;c.textAlign='right';c.fillStyle='rgba(255,255,255,0.55)';c.fillText('MR. ANDUV!',w-h*0.12,dar?h*0.16:h*0.22);}
-  // LED dokusu ve parlaklık
-  c.fillStyle='rgba(255,255,255,0.10)';c.fillRect(0,0,w,h*0.08);
-  c.fillStyle='rgba(0,0,0,0.25)';c.fillRect(0,h*0.93,w,h*0.07);
-  const ad2=Math.max(1.2,h/14);c.fillStyle='rgba(0,0,0,0.10)';for(let y=0;y<h;y+=ad2)c.fillRect(0,y,w,ad2*0.3);
+  isik();
   if(onbellek.size>80)onbellek.clear();
   onbellek.set(k,cv);return cv;
 }
 function ciz(ctx,A,x,y,w,h,o){const cv=afisTuval(A,w,h,o);ctx.drawImage(cv,x,y,w,h);}
 
-G.MrPano={afisTuval,ciz,SAHNE,simgeler:Object.keys(SAHNE)};
+G.MrPano={afisTuval,ciz,yaz,SAHNE,simgeler:Object.keys(SAHNE)};
 })(typeof window!=='undefined'?window:globalThis);

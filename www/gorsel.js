@@ -369,7 +369,7 @@ drawEnt=function(e,sx){g=ctx;const y=e.y;
  case'C':drawBayrak(e,sx);return;
  case'E':drawYelbegen(e,sx);return;
  case'tul':{if(e.st==='loose'&&e.timer<90&&(frame>>2)%2)return;const st=e.st==='fly'?'glide':(!e.onG?'air':(Math.abs(e.vx)>0.1?'run':'stand'));const bob=e.st==='wait'?Math.sin(frame*0.1):0;feetShadow(sx+7,e.y+e.h,8);drawTulparHorse(sx-3,e.y+bob-2,e.face||1,(e.anim||frame)*0.3,st);
-  if(e.st==='wait'&&(frame>>4)%2){glow(sx+7,e.y-9,6,'255,210,90',0.5);txt('!',sx+7,e.y-14,'#e0b048',9,'center',true);}return;}
+  if(e.st==='wait'&&(frame>>4)%2){glow(sx+7,e.y-9,6,'255,210,90',0.5);txtK('!',sx+7,e.y-14,'#e0b048',9);}return;}
  }
  _drawEnt(e,sx);};
 drawPlayer=function(c){g=ctx;if(pl.hidden)return;if(pl.inv>0&&(frame>>2)%2&&state==='play')return;
@@ -387,12 +387,12 @@ const _drawHUD=drawHUD;
 drawHUD=function(){g=ctx;postFX(lv?lv.theme:'night');
  g.fillStyle=lg(0,0,0,21,['rgba(40,22,10,0.88)','rgba(16,8,3,0.82)']);g.fillRect(0,0,W,20);g.fillStyle='#d79a4a';g.fillRect(0,20,W,0.7);g.fillStyle='rgba(255,230,180,0.18)';g.fillRect(0,1.2,W,0.4);
  const p2=n=>String(n).padStart(2,'0'),u=(W-256)/4;
- txt(t('hero'),6,1.5,'#f3d58a',6.4,'left',true);txt(String(score).padStart(6,'0'),6,9.5,'#fff8e8',7.4,'left',true);
+ txt(t('hero'),6,1.3,'#f3d58a',EN_AZ,'left',true);txt(String(score).padStart(6,'0'),6,9.5,'#fff8e8',7.4,'left',true);
  drawCoinAt(61+u,13,frame*0.06);txt('×'+p2(coins),66+u,9.5,'#fff8e8',7.4,'left',true);
- {const [ww,ss]=wsOf(lvIdx);txt(t('world')+' '+ww+'-'+ss,100+u*2,1.5,'#f3d58a',6.4,'left',true);txt((lvIdx+1)+'/1923',100+u*2,9.5,'#fff8e8',7.4,'left',true);}
- txt(t('time'),156+u*3,1.5,'#f3d58a',6.4,'left',true);txt(String(timeLeft).padStart(3,'0'),156+u*3,9.5,timeLeft<=100&&(frame>>4)%2?'#ff7a5a':'#fff8e8',7.4,'left',true);
- for(let i=0;i<5;i++){const x=W-50+i*9.5,y=10.5;circ(x,y,3.8);fs(lv.got[i]?rg(x-1,y-1.2,0.3,4.4,['#fff6c8','#f0c040','#a8742a']):'rgba(60,40,25,0.9)','#5a3418',0.45);if(lv.got[i]){ln(x-1.4,y-1.8,x,y-0.3,'#7a3a12',0.6);ln(x+1.4,y-1.8,x,y-0.3,'#7a3a12',0.6);ln(x,y-0.3,x,y+2,'#7a3a12',0.6);}}
- if(save.auto)txt(t('auto'),W-54,1.5,'#8fd0ea',5.6);};
+ {const [ww,ss]=wsOf(lvIdx);txt(t('world')+' '+ww+'-'+ss,100+u*2,1.3,'#f3d58a',EN_AZ,'left',true);txt((lvIdx+1)+'/1923',100+u*2,9.5,'#fff8e8',7.4,'left',true);}
+ txt(t('time'),156+u*3,1.3,'#f3d58a',EN_AZ,'left',true);txt(String(timeLeft).padStart(3,'0'),156+u*3,9.5,timeLeft<=100&&(frame>>4)%2?'#ff7a5a':'#fff8e8',7.4,'left',true);
+ for(let i=0;i<5;i++){const x=W-50+i*9.5,y=save.auto?13.4:10.5;circ(x,y,3.8);fs(lv.got[i]?rg(x-1,y-1.2,0.3,4.4,['#fff6c8','#f0c040','#a8742a']):'rgba(60,40,25,0.9)','#5a3418',0.45);if(lv.got[i]){ln(x-1.4,y-1.8,x,y-0.3,'#7a3a12',0.6);ln(x+1.4,y-1.8,x,y-0.3,'#7a3a12',0.6);ln(x,y-0.3,x,y+2,'#7a3a12',0.6);}}
+ if(save.auto)txt(t('auto'),W-54,1.3,'#8fd0ea',EN_AZ,'left',true);};
 // başlık / bölüm kartı / son: vektör Alp ve Tulpar
 drawTitle=(function(){return function(){g=ctx;const top=VH-H;g.fillStyle=THEMES.night.sky[0];g.fillRect(0,0,W,top+2);const r=srand(9);for(let i=0;i<70;i++){circ(r()*W,r()*Math.max(1,top+60),0.3+r()*0.4);g.fillStyle=`rgba(240,240,255,${0.3+r()*0.6})`;g.fill();}
  g.save();g.translate(0,top);drawBGV('night',titleCam);{const o=md(titleCam,16),b=Math.floor(titleCam/16);const th=THEMES.night;for(let i=0;i*16-o<W+16;i++)for(let j=0;j<3;j++)g.drawImage(tileCanvas('night',th,'#',(j===0?2:0)+((b+i)&1)),i*16-o,152+j*16,16,16);}
@@ -400,28 +400,30 @@ drawTitle=(function(){return function(){g=ctx;const top=VH-H;g.fillStyle=THEMES.
  postFX('night');g.restore();};})();
 drawIntro=function(){g=ctx;g.fillStyle=rg(W/2,H/2,10,W,['#2e1a0c','#0e0805']);g.fillRect(0,0,W,H);
  for(let x=0;x<W;x+=8){poly([x,0,x+4,4,x+8,0]);g.fillStyle='#8a1e12';g.fill();poly([x,H,x+4,H-4,x+8,H]);g.fill();}
- {const [ww,ss]=wsOf(lvIdx);txt(t('world')+' '+ww+'-'+ss,W/2,40,'#f3d58a',14,'center',true);}txt(t('level')+' '+(lvIdx+1)+' / 1923',W/2,62,'#c9a46a',8,'center');txt(lv.name,W/2,78,'#fff8e8',10,'center',true);
- if(lv.bossX0)txt(t('yel'),W/2,93,'#ff8a6a',8,'center',true);if(lv.tulparOut)txt(t('gate'),W/2,150,'#8fd0ea',7,'center');
- const ax=W/2-30,ay=128;glow(ax+4,ay-8,14,'255,190,90',0.3);drawAlp(ax+4,ay,1,{pal:0,big:true,anim:0,vx:0,air:false});txt('× '+lives,ax+14,ay-14,'#fff8e8',9,'left',true);
- if(pl.mount)drawTulparHorse(W/2+18,ay-16,1,frame*0.1,'stand');txt(t('hero')+' '+String(score).padStart(6,'0'),W/2,ay+8,'#c9a46a',8,'center');
+ {const [ww,ss]=wsOf(lvIdx);txt(t('world')+' '+ww+'-'+ss,W/2,40,'#f3d58a',14,'center',true);}txt(t('level')+' '+(lvIdx+1)+' / 1923',W/2,62,'#dcbb84',8,'center');txt(lv.name,W/2,78,'#fff8e8',10,'center',true);
+ if(lv.bossX0)txt(t('yel'),W/2,93,'#ff8a6a',8,'center',true);const ay=lv.bossX0?138:128;   // kale kartında "Yelbegen bekliyor!" satırı var: kahraman üstüne binmesin
+ if(lv.tulparOut)txt(t('gate'),W/2,ay+22,'#8fd0ea',7,'center');
+ const ax=W/2-30;glow(ax+4,ay-8,14,'255,190,90',0.3);drawAlp(ax+4,ay,1,{pal:0,big:true,anim:0,vx:0,air:false});txt('× '+lives,ax+14,ay-14,'#fff8e8',9,'left',true);
+ if(pl.mount)drawTulparHorse(W/2+18,ay-16,1,frame*0.1,'stand');txt(t('hero')+' '+String(score).padStart(6,'0'),W/2,ay+8,'#dcbb84',8,'center');
  txt('Bir Mr. Anduv! yapımıdır.',W/2,H-15,'#b89a70',7,'center');postFX('dusk');};
 drawEnding=function(){g=ctx;g.fillStyle=lg(0,0,0,H,['#2a1830','#a85a6a','#e98a58','#f8dca0']);g.fillRect(0,0,W,H);
  glow(W/2,150,70,'255,200,120',0.5);circ(W/2,150,26);fs(rg(W/2-6,144,1,28,['#fffbe8','#ffe2a0','#ffc070']),null);
  g.imageSmoothingEnabled=true;const S=sceneOf('dusk');tileImg(S.far,512,110,frame*0.2,60);tileImg(S.mid,512,80,frame*0.5,104);g.imageSmoothingEnabled=false;
- txt(t('end1'),W/2,26,'#fff8e8',11,'center',true);
+ txtK(t('end1'),W/2,26,'#fff8e8',11);
  const fx=W/2-10+Math.sin(frame*0.04)*30,fy2=92+Math.sin(frame*0.07)*4;glow(fx+10,fy2+6,20,'200,230,255',0.35);drawAlp(fx+8,fy2+7,1,{pal:0,big:false,anim:0,vx:0,sit:true});drawTulparHorse(fx,fy2,1,frame*0.2,'glide');
- const tot=Object.values(save.tamga).reduce((a,b)=>a+b,0);txt(t('end2')+tot+' / '+TOTAL*5,W/2,48,'#fff8e8',8,'center');txt(t('end3'),W/2,62,'#f3d58a',9,'center',true);
+ const tot=Object.values(save.tamga).reduce((a,b)=>a+b,0);txtK(t('end2')+tot+' / '+TOTAL*5,W/2,48,'#fff8e8',8);txtK(t('end3'),W/2,62,'#f3d58a',9);
  g.fillStyle='rgba(20,12,8,0.8)';g.fillRect(0,H-15,W,15);txt('Bir Mr. Anduv! yapımıdır.',W/2,H-12,'#f3d58a',8,'center',true);postFX('dusk');};
 drawAlpHook=(x,y,f,o)=>{g=ctx;drawAlp(x,y,f,o);};
 drawArtHook=(cx,fn)=>{const old=g;g=cx;try{fn({drawAlp,drawTulparHorse,drawBGV,glow,circ,ell,rrect,lg,rg,fs,shade});}finally{g=old;}};
 /* ---------- çizimli afiş tabelası (Çizim Planı F3) ----------
-   Eski 48×18 yazılı tabela yerine iki ayaklı ahşap çerçevede 72×24 afiş: solda oyunun küçük sahnesi, ad, söz (pano.js, MrPano).
+   Eski 48×18 yazılı tabela yerine iki ayaklı ahşap çerçevede 108×44 afiş: solda oyunun küçük sahnesi, ad, söz (pano.js, MrPano).
+   Ölçü telefonda okunan en küçük harfe (EN_AZ) göredir; afiş blokların üstünde kalır, bölümün sol kenarından taşmaz.
    Afişi olmayan panolar (Twitch, Kick…) aynı çerçevede yazılı kalır. Alt kenar eskisiyle aynı yerde; yalnız süs, çarpışma yok. */
 const AFIS_AD={};AFISLER.forEach(a=>AFIS_AD[a[0]]=a);
 const _drawDecoEski=drawDeco;
 drawDeco=function(d,c){if(d.t!=='board')return _drawDecoEski(d,c);g=ctx;
- const sx=d.x*T-c,by=d.y*T;if(sx>W+16||sx<-80)return;
- const bw=72,bh=24,x0=sx+24-bw/2,y0=by+18-bh,gy=160,A=window.MrPano?AFIS_AD[d.text.replace(' / ',' · ')]:null;
+ const bw=108,bh=44,x0=Math.max(4,d.x*T+24-bw/2)-c,y0=d.y*T+12-bh;if(x0>W+4||x0+bw<-4)return;
+ const gy=160,A=window.MrPano?AFIS_AD[d.text.replace(' / ',' · ')]:null;
  // ayaklar ve çapraz destek
  for(const px of[x0+13,x0+bw-16.5]){feetShadow(px+1.7,gy,4.2,0.28);rrect(px,y0+bh-2,3.4,gy-(y0+bh)+2,0.9);fs(lg(px,0,px+3.4,0,['#9a6a3a','#6a4426','#3a2414']),OL,0.5);
   ln(px+1,y0+bh+6,px+1,gy-3,'rgba(255,230,190,0.18)',0.4);}
@@ -429,13 +431,13 @@ drawDeco=function(d,c){if(d.t!=='board')return _drawDecoEski(d,c);g=ctx;
  // çerçeve
  rrect(x0-2,y0-2,bw+4,bh+4,1.8);fs(lg(0,y0-2,0,y0+bh+2,['#b07a44','#7a4e2a','#4a2c16']),OL,0.6);
  g.save();rrect(x0,y0,bw,bh,0.8);g.clip();
- if(A)MrPano.ciz(g,A,x0,y0,bw,bh,{olcek:BS,en:LANG==='en',yaziFont:FB,sozFont:FR});
+ if(A)MrPano.ciz(g,A,x0,y0,bw,bh,{olcek:BS,en:LANG==='en',yaziFont:FB,sozFont:FR,sozKalin:'800 ',enAz:EN_AZ});
  else{const pr=PANO_RENK[d.text]||['#a8743c','#fff4d0'];g.fillStyle=lg(x0,y0,x0+bw,y0+bh,[pr[0],shade(pr[0],-0.35)]);g.fillRect(x0,y0,bw,bh);
-  const lns=d.text.includes(' / ')?d.text.split(' / '):[d.text];let s=lns.length>1?8:10;const f=()=>{g.font=s+'px '+FB;return lns.every(l=>g.measureText(l).width<=bw-8);};while(!f()&&s>4)s-=0.5;
-  g.textAlign='center';g.textBaseline='middle';lns.forEach((l,i)=>{const yy=y0+bh/2+(i-(lns.length-1)/2)*(s+1.5);g.fillStyle='rgba(0,0,0,0.45)';g.fillText(l,x0+bw/2+0.5,yy+0.5);g.fillStyle=pr[1];g.fillText(l,x0+bw/2,yy);});}
+  const lns=d.text.includes(' / ')?d.text.split(' / '):[d.text];let s=11;const f=()=>{g.font=s+'px '+FB;return lns.every(l=>g.measureText(l).width<=bw-8);};while(!f()&&s>EN_AZ)s-=0.25;
+  g.textAlign='center';g.textBaseline='middle';lns.forEach((l,i)=>{const yy=y0+bh/2+(i-(lns.length-1)/2)*(s+3);MrPano.yaz(g,l,x0+bw/2,yy,pr[1]);});}
  // üstten vuran ışık ve camsı parıltı
  g.fillStyle=lg(0,y0,0,y0+bh,['rgba(255,240,200,0.22)','rgba(255,240,200,0)','rgba(0,0,0,0.18)']);g.fillRect(x0,y0,bw,bh);
- const sw=((frame+d.x*37)%420)/420;if(sw<0.16){const xx=x0-20+(sw/0.16)*(bw+40);g.fillStyle=lg(xx-10,0,xx+10,0,['rgba(255,255,255,0)','rgba(255,255,255,0.35)','rgba(255,255,255,0)']);g.fillRect(x0,y0,bw,bh);}
+ const sw=((frame+d.x*37)%420)/420;if(sw<0.16){const xx=x0-20+(sw/0.16)*(bw+40);g.fillStyle=lg(xx-10,0,xx+10,0,['rgba(255,255,255,0)','rgba(255,255,255,0.14)','rgba(255,255,255,0)']);g.fillRect(x0,y0,bw,bh);}
  g.restore();
  // iki küçük lamba
  for(const lx of[x0+14,x0+bw-14]){rrect(lx-2.6,y0-4.4,5.2,2.4,0.8);fs('#2a2a30',OL,0.4);glow(lx,y0-1.5,7,'255,226,150',0.45);}
