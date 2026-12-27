@@ -23,7 +23,7 @@ Fiyat (Mr. Anduv! kuralı G70, 17 Kasım 2026): **ücretsiz indir**, Dünya 1 ü
 - Yedek: Google Drive → "Tulpar — Yedekler"
 
 ## Yol haritası
-- 1.0: 1923 bölüm, 4 dünya (şimdiki)
+- 1.0: 1923 bölüm (çıktı)
 - 1.0 Meta Horizon: Quest'te 2D pencere (panel) sürümü, 1,99 $
 - 1.1: VR maket modu (bölüm masanın üstünde 3D maket, alp ve Tulpar içinde koşar, süzülürken kanatlar oyuncunun etrafında); İngilizce arayüz; Steam başarımları; yeni dünya (Kutlu Göl: su altı bölümleri)
 - 1.2: "Tamga Ustası" bölüm editörü (1923 bölüm hedefi oyuncu bölümleriyle dolar)
